@@ -311,20 +311,20 @@ footer p{margin:4px 0}
   <div class="ctrl" style="margin-top:10px;align-items:flex-end">
     <label class="field">ชื่อ (ไม่บังคับ)<input type="text" id="nName" maxlength="40" class="tin"></label>
     <input type="hidden" id="nDate">
-    <div class="field">วันเกิด<div class="bdate"><select id="nDd" aria-label="วัน"></select><select id="nMm" aria-label="เดือน"></select><input type="number" id="nYy" class="tin" aria-label="ปีเกิด" placeholder="ปี" min="1900" max="2700" style="width:6em"></div><span class="note" id="nDateEcho"></span></div>
+    <div class="field">วันเกิด<div class="bdate"><select id="nDd" aria-label="วัน"></select><select id="nMm" aria-label="เดือน"></select><input type="number" id="nYy" class="tin" aria-label="ปีเกิด" placeholder="ปี" min="1600" max="2800" style="width:6em"></div><span class="note" id="nDateEcho"></span></div>
     <label class="field">เวลาเกิด<input type="time" id="nTime" class="tin"></label>
     <label class="field" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="nNoTime"> ไม่ทราบเวลาเกิด</label>
     <label class="field">สถานที่เกิด<select id="nPlace"></select></label>
     <label class="field" id="nLatW" hidden>ละติจูด<input type="number" id="nLat" step="0.0001" min="-66" max="66" style="width:7em"></label>
     <label class="field" id="nLonW" hidden>ลองจิจูด<input type="number" id="nLon" step="0.0001" min="-180" max="180" style="width:7em"></label>
-    <label class="field">เขตเวลา (UTC+)<input type="number" id="nTz" value="7" step="0.5" min="-12" max="14"></label>
+    <label class="field">เขตเวลา (UTC+)<input type="number" id="nTz" value="7" step="any" min="-12" max="14"></label>
     <label class="field">เพศ (ไม่บังคับ)<select id="nSex"><option value="">ไม่ระบุ</option><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
     <label class="field">ระบบเรือน<select id="nHsys"><option value="whole">ตามราศี (แบบไทย)</option><option value="equal">เท่ากันจากลัคนา</option></select></label>
     <label class="field" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="nShowTr" checked> แสดงดาวจร</label>
   </div>
   <div class="ctrl savedrow" style="margin-top:10px;align-items:flex-end">
     <label class="field">ดวงที่บันทึกไว้<select id="nSaved"></select></label>
-    <button id="nLoad">โหลด</button><button id="nSave">บันทึกดวงนี้</button><button id="nDel">ลบ</button>
+    <label class="field">ดวงสำเร็จรูป<select id="nPreset"><option value="">เลือก…</option><option value="th2325">ดวงเมืองไทย: ตั้งกรุงรัตนโกสินทร์ 21 เม.ย. 2325</option><option value="th2475">ดวงเมืองไทย: เปลี่ยนแปลงการปกครอง 24 มิ.ย. 2475</option></select></label><button id="nLoad">โหลด</button><button id="nSave">บันทึกดวงนี้</button><button id="nDel">ลบ</button>
     <button id="nPdf" class="pdfbtn">📄 โหลดคำทำนาย (PDF)</button><label class="field">สี PDF<select id="nPdfTheme"><option value="dark" selected>โหมดมืด</option><option value="light">พื้นขาว (ประหยัดหมึก)</option></select></label><label class="field">ใน PDF<select id="nPdfOpt"><option value="plain">คำทำนายหลัก</option><option value="plus" selected>คำทำนายหลัก + ส่วนพิเศษ 5 เรื่อง</option><option value="full">ทั้งหมด + ข้อมูลดาวท้ายเล่ม</option></select></label><button id="nExp">ส่งออกไฟล์</button><label class="btnlike">นำเข้าไฟล์<input type="file" id="nImpF" accept=".json,application/json" hidden></label>
     <span class="note" id="nSavedMsg"></span>
   </div>
@@ -2109,6 +2109,7 @@ function ayuPair(s1,s2){ const a=s1%3,b=s2%3; const k=[a,b].sort().join(""); ret
 const AYU_TXT=["ต้องดูแลมากกว่าคนทั่วไป","ปานกลาง","อายุยืน"];
 const AYU_RANGE=["ราว 65–75 ปี ถ้าดูแลดีอยู่ได้นานกว่านั้น","ราว 72–82 ปี","ราว 80–90 ปีขึ้นไป"];
 function lifespanHtml(N0, Y, nowAge){
+  if(nowAge>110) return `<p class="note">ดวงนี้มีอายุเกิน 110 ปีแล้ว น่าจะเป็นดวงเมือง ดวงองค์กร หรือดวงเหตุการณ์ จึงไม่คำนวณอายุขัยแบบคน</p>`;
   const P=k=>N0.P.find(p=>p.k===k), sg=z=>Math.floor(z/30), th=k=>nbody(k).th;
   const sex=$("nSex")?$("nSex").value:""; const sexTh=sex==="M"?"ผู้ชาย":sex==="F"?"ผู้หญิง":"คน";
   // tradition
@@ -2255,7 +2256,7 @@ function drawLife(N0){
       return `<tr class="${now?"lifenow":sel?"lifesel":""}"><td class="mono">${p.a}–${p.b} ปี${now?`<br><span class="nowtag">อายุตอนนี้ ${nowAge}</span>`:sel?`<br><span class="muted">วันที่เลือก ${selAge}</span>`:""}</td><td><span class="evl ${LVL_CLS[L]}">${LVL_WORD[L]}</span></td>
         <td><b class="up">${TOPIC_NAME[p.best]}</b> ${TOPIC_TXT[p.best][lvl(p.sc[p.best]*1.5)]}${rb?` <span class="muted">เพราะ${rb}</span>`:""}</td>
         <td><b class="down">${TOPIC_NAME[p.worst]}</b> ${TOPIC_TXT[p.worst][lvl(p.sc[p.worst]*1.5)]}${rw?` <span class="muted">เพราะ${rw}</span>`:""}</td></tr>`; }).join("");
-    stableScroll(()=>{ box.innerHTML=`${nowAge>=0&&nowAge<LIFE_MAX?`<p class="lifenowline"><span class="nowsw"></span>แถบสีทองในกราฟคืออายุตอนนี้ <b>${nowAge} ปี</b> · ${HS?"แถบเขียวคือช่วงที่ดวงส่งเสริม แถบแดงคือช่วงที่ต้องระวัง สีเข้มคือแรงมาก กดตรงไหนก็ได้เพื่ออ่านคำทำนายของอายุนั้น ใช้ปุ่มลูกศรซ้ายขวาเลื่อนทีละปีได้":"กดที่แท่งปีไหนก็ได้เพื่ออ่านคำทำนายปีนั้น"}</p>`:""}${HS?HS.svg:`<svg viewBox="0 0 ${W} ${H}" class="lifesvg" role="img" aria-label="กราฟชีวิตตามอายุ">${s}<g id="lifePick" pointer-events="none"></g></svg>`}
+    stableScroll(()=>{ box.innerHTML=`${nowAge>=LIFE_MAX?`<p class="lifenowline">ดวงนี้มีอายุ ${nowAge} ปีแล้ว กราฟแสดงช่วง 90 ปีแรกนับจากวันเกิด ถ้าเป็นดวงเมืองหรือดวงองค์กร ให้อ่านเชิงเปรียบเทียบ เช่น การเงิน = เศรษฐกิจ ความรัก = ความสัมพันธ์กับต่างชาติและประชาชน</p>`:""}${nowAge>=0&&nowAge<LIFE_MAX?`<p class="lifenowline"><span class="nowsw"></span>แถบสีทองในกราฟคืออายุตอนนี้ <b>${nowAge} ปี</b> · ${HS?"แถบเขียวคือช่วงที่ดวงส่งเสริม แถบแดงคือช่วงที่ต้องระวัง สีเข้มคือแรงมาก กดตรงไหนก็ได้เพื่ออ่านคำทำนายของอายุนั้น ใช้ปุ่มลูกศรซ้ายขวาเลื่อนทีละปีได้":"กดที่แท่งปีไหนก็ได้เพื่ออ่านคำทำนายปีนั้น"}</p>`:""}${HS?HS.svg:`<svg viewBox="0 0 ${W} ${H}" class="lifesvg" role="img" aria-label="กราฟชีวิตตามอายุ">${s}<g id="lifePick" pointer-events="none"></g></svg>`}
       <div id="lifeDet" class="lifedet"></div>
       <p class="note">แท่งเขียวคือปีที่ดวงส่งเสริม แท่งแดงคือปีที่ดวงกดดัน เส้นดำคือแนวโน้มเฉลี่ย จุดสีทองคือหลักไมล์ เช่น เสาร์เข้า หรือรอบพฤหัส ไอคอนด้านบนคือ "ที่สุด" ฝั่งดี ด้านล่างคือฝั่งหนัก ตัวเลขข้างไอคอนคืออายุ กดที่แท่งหรือไอคอนเพื่ออ่านปีนั้น</p>
       <div class="eyebrow" style="margin-top:14px">Life highlights</div><h3 style="margin:0">ที่สุดของชีวิต</h3>
@@ -2833,7 +2834,7 @@ function nfInvestHtml(N0){
 
 /* ---------- 5) couple compatibility ---------- */
 function coupleGet(){ try{ return JSON.parse(localStorage.getItem(COUPLE_KEY)||"null"); }catch(e){ return null; } }
-function coupleParse(c){ if(!c||!c.d) return null; const m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(c.d.trim()); if(!m) return null; let y=+m[3]; if(y>=2300) y-=543; const iso=`${String(y).padStart(4,"0")}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; const p=PLACES.find(x=>x[0]===c.pl)||PLACES[0];
+function coupleParse(c){ if(!c||!c.d) return null; const m=/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/.exec(c.d.trim()); if(!m) return null; let y=+m[3]; if(y>=2200) y-=543; const iso=`${String(y).padStart(4,"0")}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; const p=PLACES.find(x=>x[0]===c.pl)||PLACES[0];
   return {name:c.n||"", date:iso, time:c.t||"", hasTime:!!c.t, tz:7, lat:p[1], lon:p[2], place:p[0], hsys:natalInput().hsys}; }
 const SYN=[ // [a, b, areas, plain good, plain hard]
   ["Venus","Mars",{love:1.2},"แรงดึงดูดสูง อยู่ใกล้กันแล้วมีเคมี","ดึงดูดกันแรงแต่ก็ปะทะกันง่าย"],
@@ -2924,12 +2925,12 @@ function setMode(m){
   if(natal){ drawNatal(); if(location.hash!=="#natal") history.replaceState(null,"","#natal"); }
   else { if(location.hash==="#natal") history.replaceState(null,"",location.pathname+location.search); drawPrices(); }
 }
-/* birth date: Thai B.E. year by default; years >= 2400 are B.E., smaller are C.E. */
-const fixBE = iso => { if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso; const y=+iso.slice(0,4); return y>=2300? String(y-543).padStart(4,"0")+iso.slice(4) : iso; };
+/* birth date: Thai B.E. year by default; years >= 2200 are B.E. (B.E. 2200 = 1657 C.E.), smaller are C.E. */
+const fixBE = iso => { if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso; const y=+iso.slice(0,4); return y>=2200? String(y-543).padStart(4,"0")+iso.slice(4) : iso; };
 const thBirth = iso => { if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return `${d} ${TH_MS[m-1]} ${YR(y)}`; };
 function dateToParts(){ const iso=$("nDate").value; if(!iso) return; const [y,m,d]=iso.split("-").map(Number); $("nDd").value=String(d); $("nMm").value=String(m); $("nYy").value=String(YR(y)); $("nYy").placeholder=ERA(); echoDate(); }
 function echoDate(){ const iso=$("nDate").value; const y=iso?+iso.slice(0,4):0; $("nDateEcho").textContent = iso? `= ${thBirth(iso)} (${ERA()}) · ${isBE()?"ค.ศ. "+y:"พ.ศ. "+(y+543)}` : "ใส่ปีเป็น พ.ศ. หรือ ค.ศ. ก็ได้"; }
-function partsToDate(){ let y=+$("nYy").value, m=+$("nMm").value, d=+$("nDd").value; if(!y||!m||!d) return false; if(y>=2300) y-=543; if(y<1800||y>2200) { $("nDateEcho").textContent="ปีไม่ถูกต้อง"; return false; }
+function partsToDate(){ let y=+$("nYy").value, m=+$("nMm").value, d=+$("nDd").value; if(!y||!m||!d) return false; if(y>=2200) y-=543; if(y<1600||y>2199) { $("nDateEcho").textContent="ปีไม่ถูกต้อง ใช้ พ.ศ. 2200 ขึ้นไป หรือ ค.ศ. 1600 ขึ้นไป"; return false; }
   const dim=new Date(Date.UTC(y,m,0)).getUTCDate(); if(d>dim){ d=dim; $("nDd").value=String(d); }
   $("nDate").value=`${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`; echoDate(); return true; }
 function initBirthFields(){
@@ -2953,6 +2954,9 @@ function initSaved(){
   $("nLoad").onclick=()=>{ const a=getSaved(); const x=a[+$("nSaved").value]; if(!x) return; applyNatal(x); lifeSel=null; drawNatal(); msg("โหลด "+(x.name||x.date)+" แล้ว"); };
   $("nDel").onclick=()=>{ const a=getSaved(); const i=+$("nSaved").value; if(!a[i]) return; const nm=a[i].name||a[i].date; a.splice(i,1); putSaved(a); refreshSaved(); msg("ลบ "+nm+" แล้ว"); };
   $("nPdf").onclick=()=>natalPdf(); nfInit();
+  $("nPreset").onchange=e=>{ const P={th2325:{name:"ดวงเมืองไทย (ตั้งกรุงรัตนโกสินทร์)",date:"1782-04-21",time:"06:45",hasTime:true,tz:6.7,place:"กรุงเทพมหานคร",hsys:"whole"},
+      th2475:{name:"ดวงเมืองไทย (เปลี่ยนแปลงการปกครอง)",date:"1932-06-24",time:"06:00",hasTime:true,tz:7,place:"กรุงเทพมหานคร",hsys:"whole"}}[e.target.value]; e.target.value=""; if(!P) return;
+    applyNatal(P); drawNatal(); $("nSavedMsg").textContent=P.tz===6.7?"ใช้เวลาท้องถิ่นกรุงเทพฯ สมัยนั้น (UTC+6.7) เพราะไทยเริ่มใช้เวลามาตรฐาน UTC+7 ในปี 2463":"ใช้เวลามาตรฐานไทย UTC+7"; };
   $("nExp").onclick=()=>{ const txt=JSON.stringify({type:"mo-natal-saved",v:1,charts:getSaved()},null,1); $("nExpTxt").value=txt; $("nExpBox").hidden=false;
     const n=getSaved().length; msg(`ส่งออก ${n} ดวง`);
     (async()=>{ try{ const dl=window.claude&&window.claude.use? await window.claude.use("downloads"):null; if(!dl){ msg(`ส่งออก ${n} ดวง (คัดลอกข้อความด้านล่างเก็บไว้)`); return; }
