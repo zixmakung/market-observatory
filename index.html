@@ -323,7 +323,7 @@ footer p{margin:4px 0}
   </div>
   <div class="ctrl savedrow" style="margin-top:10px;align-items:flex-end">
     <label class="field">ดวงที่บันทึกไว้<select id="nSaved"></select></label>
-    <label class="field">ดวงสำเร็จรูป<select id="nPreset"><option value="">เลือก…</option><option value="th2325">ดวงเมืองไทย: ตั้งกรุงรัตนโกสินทร์ 21 เม.ย. 2325</option><option value="th2475">ดวงเมืองไทย: เปลี่ยนแปลงการปกครอง 24 มิ.ย. 2475</option></select></label><button id="nLoad">โหลด</button><button id="nSave">บันทึกดวงนี้</button><button id="nDel">ลบ</button>
+<button id="nLoad">โหลด</button><button id="nSave">บันทึกดวงนี้</button><button id="nDel">ลบ</button>
     <button id="nPdf" class="pdfbtn">📄 โหลดคำทำนาย (PDF)</button><label class="field">สี PDF<select id="nPdfTheme"><option value="dark" selected>โหมดมืด</option><option value="light">พื้นขาว (ประหยัดหมึก)</option></select></label><label class="field">ใน PDF<select id="nPdfOpt"><option value="plain">คำทำนายหลัก</option><option value="plus" selected>คำทำนายหลัก + ส่วนพิเศษ 5 เรื่อง</option><option value="full">ทั้งหมด + ข้อมูลดาวท้ายเล่ม</option></select></label><button id="nExp">ส่งออกไฟล์</button><label class="btnlike">นำเข้าไฟล์<input type="file" id="nImpF" accept=".json,application/json" hidden></label>
     <span class="note" id="nSavedMsg"></span>
   </div>
@@ -3361,9 +3361,6 @@ function initSaved(){
   $("nLoad").onclick=()=>{ const a=getSaved(); const x=a[+$("nSaved").value]; if(!x) return; applyNatal(x); lifeSel=null; drawNatal(); msg("โหลด "+(x.name||x.date)+" แล้ว"); };
   $("nDel").onclick=()=>{ const a=getSaved(); const i=+$("nSaved").value; if(!a[i]) return; const nm=a[i].name||a[i].date; a.splice(i,1); putSaved(a); refreshSaved(); msg("ลบ "+nm+" แล้ว"); };
   $("nPdf").onclick=()=>natalPdf(); nfInit();
-  $("nPreset").onchange=e=>{ const P={th2325:{name:"ดวงเมืองไทย (ตั้งกรุงรัตนโกสินทร์)",date:"1782-04-21",time:"06:45",hasTime:true,tz:6.7,place:"กรุงเทพมหานคร",hsys:"whole"},
-      th2475:{name:"ดวงเมืองไทย (เปลี่ยนแปลงการปกครอง)",date:"1932-06-24",time:"06:00",hasTime:true,tz:7,place:"กรุงเทพมหานคร",hsys:"whole"}}[e.target.value]; e.target.value=""; if(!P) return;
-    applyNatal(P); drawNatal(); $("nSavedMsg").textContent=P.tz===6.7?"ใช้เวลาท้องถิ่นกรุงเทพฯ สมัยนั้น (UTC+6.7) เพราะไทยเริ่มใช้เวลามาตรฐาน UTC+7 ในปี 2463":"ใช้เวลามาตรฐานไทย UTC+7"; };
   $("nExp").onclick=()=>{ const txt=JSON.stringify({type:"mo-natal-saved",v:1,charts:getSaved()},null,1); $("nExpTxt").value=txt; $("nExpBox").hidden=false;
     const n=getSaved().length; msg(`ส่งออก ${n} ดวง`);
     (async()=>{ try{ const dl=window.claude&&window.claude.use? await window.claude.use("downloads"):null; if(!dl){ msg(`ส่งออก ${n} ดวง (คัดลอกข้อความด้านล่างเก็บไว้)`); return; }
