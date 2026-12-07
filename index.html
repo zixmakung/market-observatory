@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>หอดูดาวตลาด</title>
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>หอดูดาวตลาด</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -53,7 +48,7 @@ button:hover{border-color:var(--brass)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 button.primary{background:var(--brass);color:var(--surface);border-color:var(--brass);font-weight:600}
 button[aria-pressed="true"]{background:var(--brass-soft);border-color:var(--brass);color:var(--ink)}
-select,input[type=date],input[type=number]{background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+select,input[type=date],input[type=number],input[type=tel]{background:var(--surface2);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
 input[type=number]{width:5.5em}
 .datebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -211,6 +206,7 @@ html{overflow-anchor:none}
 .nfform{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:10px}.nfform input{min-width:120px}
 .nfcouple{margin-top:6px}.nfpct{display:flex;align-items:center;gap:14px;margin-bottom:8px}.nfpct p{margin:2px 0}
 .ring{--p:50;width:76px;height:76px;border-radius:50%;background:conic-gradient(#e0457b calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}.ring span{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-family:var(--f-mono);font-size:1.05rem}
+.ring.ph{background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--line) 0)}.nfpdf .ring.ph{background:var(--pcard);border-color:var(--rc)}.phnum{font-family:var(--f-mono);font-size:1.35rem;letter-spacing:1px;font-weight:700}.phpairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}.phpair{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface2);font-size:.85rem;line-height:1.45}.phpair>b{font-family:var(--f-mono);font-size:1.1rem;margin-right:6px}.phpair.g{border-color:var(--up)}.phpair.b{border-color:var(--down)}.phpair.last{box-shadow:0 0 0 2px var(--brass) inset}.nfpdf .phpair.last{box-shadow:none;border:2px solid var(--brass)}
 .nfareas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:6px 0}.nfarea{display:flex;gap:10px;border:1px solid;border-radius:10px;padding:8px 10px}.nfarea p{margin:2px 0;font-size:.86rem}
 .nfpdf{font-size:12px}.nfpdf .nfcell{min-height:46px}.nfpdf .nfmon{font-size:11.5px}.nfpdf .nfbest>div{font-size:11.5px}.nfpdf .nfalist>li{font-size:12px}.nfpdf .ring{background:var(--pcard);border:6px solid #e0457b}
 .pdfbtn{background:var(--brass);color:#fff;border-color:var(--brass);font-weight:600}
@@ -319,6 +315,7 @@ footer p{margin:4px 0}
     <label class="field" id="nLonW" hidden>ลองจิจูด<input type="number" id="nLon" step="0.0001" min="-180" max="180" style="width:7em"></label>
     <label class="field">เขตเวลา (UTC+)<input type="number" id="nTz" value="7" step="any" min="-12" max="14"></label>
     <label class="field">เพศ (ไม่บังคับ)<select id="nSex"><option value="">ไม่ระบุ</option><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
+    <label class="field">เบอร์โทร (ไม่บังคับ)<input type="tel" id="nPhone" inputmode="tel" autocomplete="off" placeholder="08x-xxx-xxxx" style="width:9.5em"></label>
     <label class="field">ระบบเรือน<select id="nHsys"><option value="whole">ตามราศี (แบบไทย)</option><option value="equal">เท่ากันจากลัคนา</option></select></label>
     <label class="field" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="nShowTr" checked> แสดงดาวจร</label>
   </div>
@@ -2526,7 +2523,7 @@ function luckyHtml(N0){
 }
 function drawNatal(){
   const inp=natalInput(); if(!inp.date){ $("natalOut").innerHTML=`<p class="note">กรอกวันเกิดเพื่อดูดวง</p>`; return; }
-  try{ localStorage.setItem("mo-natal-v1", JSON.stringify({...inp, latRaw:$("nLat").value, lonRaw:$("nLon").value, sex:$("nSex").value})); }catch(e){}
+  try{ localStorage.setItem("mo-natal-v1", JSON.stringify({...inp, latRaw:$("nLat").value, lonRaw:$("nLon").value, sex:$("nSex").value, phone:$("nPhone").value.trim()})); }catch(e){}
   const N0=natalCompute(inp); LAST_N0=N0; const tr=natalTransits(N0); if(PLSEL.natal) setTimeout(()=>renderPlCard("natal"),0); if(PLSEL.map) setTimeout(()=>renderPlCard("map"),0);
   drawNatalWheel(N0, $("nShowTr").checked);
   const P=k=>N0.P.find(p=>p.k===k); const sg=z=>Math.floor(z/30);
@@ -2622,6 +2619,7 @@ function pdfBlocks(N0, full, extra){
       const tl=EV_TOPICS.map(([k,name])=>{ const l=lvl(y.sc[k]*1.5); return `<div class="pdft"><b style="color:${NT_IC[k][0]}">${name}</b> <span class="evl ${LVL_CLS[l]}">${LVL_WORD[l]}</span><br>${TOPIC_TXT[k][l]}</div>`; }).join("");
       B.push({br:a===a0, html:(a===a0?pdfBanner("years"):"")+`<div class="pdfyear lv${L}"><div class="pdfyh"><span class="yb">อายุ ${a}</span><b>${ERA()} ${yr(a)}</b>${a===nowAge?' <span class="nowtag">ปีนี้</span>':""} <span class="evl ${LVL_CLS[L]}">${LVL_WORD[L]}</span> <span>${LIFE_SUM[L]} · เด่นเรื่อง<b class="up">${TOPIC_NAME[p.best]}</b> ระวังเรื่อง<b class="down">${TOPIC_NAME[p.worst]}</b></span></div><div class="pdfts">${tl}</div></div>`}); }
   }
+  if(window.PDF_PHONE){ try{ window.PDF_PHONE(N0).forEach(b=>B.push(b)); }catch(e){ console.error(e); } }
   (extra?window.PDF_EXTRA||[]:[]).forEach(f=>{ try{ (f(N0)||[]).forEach(b=>B.push(b)); }catch(e){ console.error(e); } });
   if(full){
     const tbl=$("natalTbl"); B.push({br:true, html:pdfBanner("apx")+`<p class="pdfsub">${esc($("natalMeta").textContent)}</p>${tbl?`<table class="pdftbl">${tbl.innerHTML}</table>`:""}`});
@@ -2681,7 +2679,7 @@ Object.assign(NT_IC,{
   invest:['#1f9d63','<path d="M3.5 20.5h17"/><path d="m4.5 16 5-5 3.5 3 6.5-7"/><path d="M15 7h4.5v4.5"/>'],
   couple:['#e0457b','<path d="M9 18.5s-5.5-3.4-5.5-7.4A3.1 3.1 0 0 1 9 9.3a3.1 3.1 0 0 1 5.5 1.8c0 4-5.5 7.4-5.5 7.4z"/><path d="M15.5 14.8c2.5-1.8 5-4.3 5-6.9a3.1 3.1 0 0 0-5.5-1.8"/>']
 });
-const NF_TABS=[["alert","เตือนล่วงหน้า 30 วัน"],["days","ฤกษ์ดีรายวัน"],["months","ดวง 12 เดือน"],["invest","ดวงการลงทุน"],["couple","ดวงคู่"]];
+const NF_TABS=[["alert","เตือนล่วงหน้า 30 วัน"],["days","ฤกษ์ดีรายวัน"],["months","ดวง 12 เดือน"],["invest","ดวงการลงทุน"],["couple","ดวงคู่"],["phone","เบอร์มงคล"]];
 const NF_KEY="mo-nftab-v1", COUPLE_KEY="mo-couple-v1";
 const icSvg=(k,sz=22,sw=1.8)=>{ const [c,p]=NT_IC[k]||NT_IC.asp; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="#ffffff" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`; };
 const icDot=(k,sz=34)=>`<span class="ntic" style="background:${(NT_IC[k]||NT_IC.asp)[0]};width:${sz}px;height:${sz}px">${icSvg(k,Math.round(sz*.62))}</span>`;
@@ -2893,7 +2891,7 @@ function drawNF(){
   const box=$("nfOut"), N0=LAST_N0; if(!box||!N0) return; const tab=nfTab();
   document.querySelectorAll(".nftab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
   let html=""; try{
-    if(tab==="alert") html=nfAlert(N0); else if(tab==="days") html=nfDaysHtml(N0); else if(tab==="months") html=nfMonths(N0).html; else if(tab==="invest") html=nfInvestHtml(N0); else html=nfCoupleHtml(N0);
+    if(tab==="alert") html=nfAlert(N0); else if(tab==="days") html=nfDaysHtml(N0); else if(tab==="months") html=nfMonths(N0).html; else if(tab==="invest") html=nfInvestHtml(N0); else if(tab==="phone") html=nfPhoneHtml(N0); else html=nfCoupleHtml(N0);
   }catch(e){ console.error(e); html=`<p class="note">คำนวณไม่สำเร็จ: ${esc(e.message)}</p>`; }
   stableScroll(()=>{ box.innerHTML=html; box.style.minHeight=""; });
   if(tab==="days") nfShowDay(N0, NF_SELDAY!=null&&$("nfDayDet")&&document.querySelector(`.nfcell[data-d="${NF_SELDAY}"]`)?NF_SELDAY:Math.max(curDay, +((document.querySelector(".nfcell")||{dataset:{d:curDay}}).dataset.d)));
@@ -2904,9 +2902,127 @@ function nfInit(){
   bar.innerHTML=NF_TABS.map(([k,n])=>`<button type="button" class="nftab" role="tab" data-tab="${k}" style="--tc:${NT_IC[k][0]}">${icDot(k,26)}<span>${n}</span></button>`).join("");
   bar.addEventListener("click",ev=>{ const b=ev.target.closest(".nftab"); if(!b) return; try{ localStorage.setItem(NF_KEY,b.dataset.tab); }catch(e){} $("nfOut").style.minHeight=$("nfOut").offsetHeight+"px"; drawNF(); });
   $("nfOut").addEventListener("click",ev=>{ const c=ev.target.closest(".nfcell"); if(c&&LAST_N0){ nfShowDay(LAST_N0,+c.dataset.d); return; }
+    if(ev.target.id==="phCmpGo"){ try{ localStorage.setItem(PH_CMP_KEY,$("phCmp").value); }catch(e){} drawNF(); return; }
     if(ev.target.id==="cpGo"){ const v={n:$("cpN").value.trim(), d:$("cpD").value.trim(), t:$("cpT").value, pl:$("cpP").value}; try{ localStorage.setItem(COUPLE_KEY,JSON.stringify(v)); }catch(e){} drawNF(); } });
+  $("nfOut").addEventListener("input",ev=>{ if(ev.target.id==="phCmp"){ try{ localStorage.setItem(PH_CMP_KEY,ev.target.value); }catch(e){} } });
+  $("nfOut").addEventListener("keydown",ev=>{ if(ev.key==="Enter"&&ev.target.id==="phCmp"){ try{ localStorage.setItem(PH_CMP_KEY,ev.target.value); }catch(e){} drawNF(); } });
   $("nfOut").addEventListener("change",ev=>{ if(ev.target.id==="cpS"&&ev.target.value!==""){ const x=getSaved()[+ev.target.value]; if(!x) return; const [y,m,d]=x.date.split("-"); $("cpN").value=x.name||""; $("cpD").value=`${d}/${m}/${isBE()?+y+543:+y}`; $("cpT").value=x.hasTime?x.time||"":""; const p=PLACES.find(q=>q[0]===x.place); if(p) $("cpP").value=p[0]; } });
 }
+/* =====================================================================
+   เบอร์มงคล: phone number vs the natal chart (Thai เลขศาสตร์ tradition)
+   digit = Thai planet number (1 อาทิตย์ ... 8 ราหู, 9 เกตุ, 0 ศูนย์)
+   pairs read from the last 7 digits (last pair weighs double), sum read as a pair + its root,
+   linked to the birth-day ทักษา (เดช/ศรี/มนตรี/กาลกิณี), lagna lord, strong/weak planets and the 5 life areas
+   ===================================================================== */
+Object.assign(NT_IC,{phone:['#2f86c9','<path d="M6.6 3.5h2.9l1.5 4.2-2.1 1.4a11.5 11.5 0 0 0 6 6l1.4-2.1 4.2 1.5v2.9a2 2 0 0 1-2.1 2.1A16.6 16.6 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1z"/>']});
+const PH_PL=["ศูนย์","อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัส","ศุกร์","เสาร์","ราหู","เกตุ"];
+const PH_AREAS=[["money","การเงิน"],["work","การงาน"],["love","ความรัก"],["health","สุขภาพ"],["luck","โชคลาภ"]];
+const PH_DIG_AREA=["","work","love","work","money","luck","love","work","luck","luck"];
+/* unordered pair -> [quality -2..2, areas, plain meaning] (lists commonly used in Thai เบอร์มงคล books/sites) */
+const PH_PAIR={
+  "14":[2,"money work","เจรจาค้าขายเก่ง พูดแล้วได้เงิน"],"15":[2,"work luck","มีปัญญา ผู้ใหญ่เมตตา เจรจาดี"],"16":[1,"work","มองการณ์ไกล วางแผนเก่ง งานก้าวหน้า"],
+  "19":[2,"luck work","มีชื่อเสียง โชคดี มีบารมี งานต่างประเทศดี"],"22":[1,"love","มีเสน่ห์ อ่อนโยน คนรอบข้างรัก"],"23":[1,"love money","เสน่ห์ดีและมีเงินเข้า"],
+  "24":[2,"money love","การเงินลื่นไหล พูดจามีเสน่ห์ ขายของเก่ง"],"26":[1,"love","อบอุ่น มีรสนิยม คนประทับใจง่าย"],"29":[1,"love work","มนุษยสัมพันธ์ดี ปรับตัวเก่ง"],
+  "35":[1,"work","มีอำนาจ มีบารมี เหมาะเป็นหัวหน้า"],"36":[1,"love work","ความรักดี ความคิดสร้างสรรค์ แก้ปัญหาเก่ง"],"39":[1,"work","ขยัน มุ่งมั่น ฝ่าอุปสรรคได้"],
+  "44":[2,"money","พูดเป็นเงินเป็นทอง เงินไหลเข้าไม่ขาด"],"45":[1,"work","ฉลาด เรียนรู้ไว ความคิดดี"],"46":[1,"money love","ร่าเริง ค้าขายดี คนชอบ"],
+  "49":[1,"work","ไหวพริบดี แก้ปัญหาเฉพาะหน้าเก่ง"],"55":[2,"work money","ชีวิตมั่นคง งานก้าวหน้า มีหลักฐาน"],"56":[2,"money luck","เงินไม่ขาดมือ โชคลาภดี"],
+  "59":[2,"luck health","โชคใหญ่ มีสิ่งศักดิ์สิทธิ์คุ้มครอง"],"66":[1,"love money","เสน่ห์แรง ดึงดูดเงินทอง"],"69":[1,"money","การเงินมั่นคง มีพอใช้เสมอ"],
+  "78":[1,"work money","มีอำนาจ กล้าลงทุน ได้รับการยอมรับ"],"89":[1,"work","มีอิทธิพล มีคนหนุนหลัง มั่นใจ"],"99":[2,"luck work","ความสำเร็จสูง ชีวิตก้าวหน้า"],
+  "00":[-2,"health luck","พลังว่างเปล่า เหนื่อยง่าย สุขภาพอ่อน"],"01":[-1,"work money","ใจร้อน ระวังถูกหลอก"],"03":[-1,"work money","ใจร้อน วู่วาม ระวังถูกโกง"],
+  "08":[-1,"work money","ใจร้อน ระวังถูกหลอกใช้"],"02":[-1,"money love","ใจอ่อน เสียเงินเพราะคนอื่น"],"04":[-1,"money love","ใจอ่อน เงินรั่ว"],
+  "06":[-1,"love money","หลงง่าย ระวังมือที่สาม เสียเงินเรื่องรัก"],"05":[-1,"health","เครียด คิดมาก"],"07":[-1,"health","เครียด ระวังกระดูกและข้อ"],
+  "77":[-1,"health work","แบกภาระหนัก เครียดสะสม"],"13":[-2,"health","ใจร้อน ระวังอุบัติเหตุ"],"17":[-1,"work","หัวร้อน ขัดแย้งกับคนรอบข้าง"],
+  "18":[-2,"health work","ความกดดันสูง ระวังหัวใจ ความดัน และคดีความ"],"27":[-2,"money love","เงินรั่ว ระวังหนี้ ความสัมพันธ์สะดุด"],
+  "37":[-2,"health love","ชีวิตเหนื่อย ระวังอุบัติเหตุเดินทาง ความรักลำบาก"],"38":[0,"luck money","โชคแบบเสี่ยง ได้เร็วเสียเร็ว อารมณ์แรง"],
+  "57":[-1,"work","ดื้อ ไม่ฟังใคร พลาดโอกาส"],"34":[-1,"work money","พูดพลาด ระวังเรื่องเอกสารและคดี"],"48":[-1,"work money","พูดไม่คิด ระวังคดีความ"],
+  "58":[-1,"work money","ระวังคำพูดและสัญญา"],"67":[-2,"money love","การเงินตึง ความรักเหนื่อย"],"68":[-1,"love money","หลงใหลจนเสียทรัพย์"]
+};
+const PH_CMP_KEY="mo-phcmp-v1";
+function phonePair(a,b){ const k=[a,b].sort().join(""); const v=PH_PAIR[k];
+  if(v) return {k:a+b, q:v[0], ar:v[1].split(" "), t:v[2], known:true};
+  const ar=[...new Set([PH_DIG_AREA[+a],PH_DIG_AREA[+b]].filter(Boolean))];
+  return {k:a+b, q:0, ar, t:`พลังดาว${PH_PL[+a]}ผสมดาว${PH_PL[+b]} ให้ผลกลาง ๆ`, known:false}; }
+function phoneNorm(raw){ let d=String(raw||"").replace(/\D/g,""); if(d.startsWith("66")&&(d.length===11||d.length===10)) d="0"+d.slice(2); return d; }
+function phoneFmt(d){ return d.length===10? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` : d.length===9? `${d.slice(0,2)}-${d.slice(2,5)}-${d.slice(5)}` : d; }
+const phRoot=n=>{ while(n>9) n=[...String(n)].reduce((a,c)=>a+ +c,0); return n; };
+function phoneChartNums(N0){
+  const bd=birthDayPlanet(N0.inp); const i=TAKSA.indexOf(bd.k); const at=n=>TAKSA[(i+n)%8];
+  const R={birth:TH_NUM[bd.k], det:TH_NUM[at(2)], sri:TH_NUM[at(3)], mon:TH_NUM[at(6)], kal:TH_NUM[at(7)], bdk:bd.k};
+  R.asc=N0.asc!=null? TH_NUM[RULER[Math.floor(N0.asc/30)]] : null;
+  R.strong=[], R.weak=[];
+  N0.P.forEach(p=>{ if(!(p.k in EXALT)) return; const [dv]=dignity(p.k,p.z); if(dv>0) R.strong.push(TH_NUM[p.k]); else if(dv<0) R.weak.push(TH_NUM[p.k]); });
+  return R; }
+function phoneAnalyze(N0,raw){
+  const d=phoneNorm(raw); if(d.length<7||d.length>15) return null;
+  const core = d.length>=10? d.slice(-7) : d.replace(/^0/,"");
+  const C=phoneChartNums(N0);
+  const pairs=[]; for(let i=0;i+1<core.length;i++){ const p=phonePair(core[i],core[i+1]); p.w=i+2===core.length?2:1; p.last=p.w===2; pairs.push(p); }
+  const sum=[...d].reduce((a,c)=>a+ +c,0), root=phRoot(sum);
+  const sp= sum>=10? phonePair(String(sum)[0],String(sum)[1]) : null;
+  let sc=50; const plus=[], minus=[], tech=[];
+  const W=pairs.reduce((a,p)=>a+p.w,0), pq=pairs.reduce((a,p)=>a+p.q*p.w,0)/W; sc+=pq*13;
+  tech.push(`คู่เลข ${pairs.map(p=>p.k).join(" ")} เฉลี่ยถ่วงน้ำหนัก ${pq.toFixed(2)} (คู่ท้ายนับ 2 เท่า)`);
+  if(sp){ sc+=sp.q*5; tech.push(`ผลรวม ${sum} อ่านเป็นคู่ ${sp.k}: ${sp.q>0?"ดี":sp.q<0?"เสีย":"กลาง"}`); }
+  if(sp&&sp.q>0) plus.push(`ผลรวม ${sum} เป็นคู่ดี: ${sp.t}`); else if(sp&&sp.q<0) minus.push(`ผลรวม ${sum} เป็นคู่เสีย: ${sp.t}`);
+  const rootRole=[];
+  if(root===C.sri){ sc+=8; rootRole.push("ศรี (โชคลาภ เสน่ห์)"); } if(root===C.det){ sc+=7; rootRole.push("เดช (อำนาจ ความสำเร็จ)"); }
+  if(root===C.birth){ sc+=5; rootRole.push("ดาววันเกิด"); } if(root===C.mon){ sc+=4; rootRole.push("มนตรี (ผู้ใหญ่อุปถัมภ์)"); }
+  if(C.asc&&root===C.asc){ sc+=4; rootRole.push("เจ้าเรือนลัคนา"); } if(C.strong.includes(root)){ sc+=3; rootRole.push("ดาวที่มีกำลังในดวง"); }
+  if(root===C.kal){ sc-=12; } if(C.weak.includes(root)) sc-=3;
+  if(rootRole.length) plus.push(`ผลรวมลงเลข ${root} (ดาว${PH_PL[root]}) ตรงกับ${rootRole.join(" และ")}ของคุณ`);
+  if(root===C.kal) minus.push(`ผลรวมลงเลข ${root} (ดาว${PH_PL[root]}) ซึ่งเป็นกาลกิณีของคน${DAY_TH[C.bdk]}`);
+  else if(C.weak.includes(root)) minus.push(`ผลรวมลงเลข ${root} ดาว${PH_PL[root]}ซึ่งอ่อนกำลังในดวงของคุณ`);
+  const kalN=[...core].filter(c=>+c===C.kal).length; if(kalN){ sc-=Math.min(12,kalN*4); minus.push(`มีเลข ${C.kal} (กาลกิณีของคุณ) ${kalN} ตัวในเบอร์`); }
+  const goodN=[...core].filter(c=>+c===C.sri||+c===C.det).length; if(goodN){ sc+=Math.min(8,goodN*2); plus.push(`มีเลขเดช/ศรีของคุณ (${C.det}, ${C.sri}) ${goodN} ตัว`); }
+  const last=pairs[pairs.length-1];
+  if(last.q>0) plus.push(`คู่ท้าย ${last.k} เป็นคู่ดี: ${last.t}`); else if(last.q<0) minus.push(`คู่ท้าย ${last.k} เป็นคู่เสีย: ${last.t}`);
+  // five areas: number's push in each area, compared with the natal strength of that area
+  const nat={}; try{ natalTopics(N0).forEach(t=>nat[t.k]=t.L); }catch(e){}
+  const areas=PH_AREAS.map(([k,n])=>{ let a=0; pairs.forEach(p=>{ if(p.ar.includes(k)) a+=p.q*p.w*.5; }); if(sp&&sp.ar.includes(k)) a+=sp.q*.5;
+    if(PH_DIG_AREA[root]===k) a+=root===C.kal?-.5:.4;
+    const L=nat[k]??2; let link="", cls="";
+    if(a>=.5&&L>=3){ link="ช่วยอุดจุดอ่อนในดวง"; sc+=4; cls="up"; } else if(a<=-.5&&L>=3){ link="ซ้ำจุดอ่อนในดวง ควรระวัง"; sc-=5; cls="down"; }
+    else if(a>=.5&&L<=1){ link="เสริมจุดแข็งในดวงให้เด่นขึ้น"; sc+=2; cls="up"; } else if(a<=-.5&&L<=1){ link="ดวงเดิมดีอยู่แล้ว เบอร์นี้ลดทอนลงบ้าง"; sc-=2; cls="down"; }
+    else if(a>=.5){ link="เบอร์ช่วยเสริม"; cls="up"; } else if(a<=-.5){ link="เบอร์ถ่วงเล็กน้อย"; cls="down"; } else link="เบอร์ไม่ค่อยมีผลด้านนี้";
+    return {k,n,a,L,link,cls,lv:lvl(a)}; });
+  sc=Math.round(Math.max(5,Math.min(98,sc)));
+  const V= sc>=75?["เหมาะกับดวงมาก","#1f9d63"]: sc>=60?["เหมาะกับดวง","#4caf7d"]: sc>=45?["พอใช้ได้","#c4931a"]: sc>=30?["ไม่ค่อยเหมาะ","#e0702b"]:["ไม่เหมาะกับดวง","#d6342c"];
+  // what to look for in a new number
+  const okRoot=n=>n!==C.kal&&!C.weak.includes(n); const wantRoots=[C.sri,C.det,C.birth,C.mon,C.asc].filter((n,i,a)=>n&&a.indexOf(n)===i&&okRoot(n));
+  const goodSums=[]; for(let s=30;s<=70;s++){ const p=phonePair(String(s)[0],String(s)[1]); if(p.q>=1&&p.known&&wantRoots.includes(phRoot(s))) goodSums.push(s); }
+  const weakA=[...areas].sort((x,y)=>(y.L-x.L)||(x.a-y.a)).slice(0,2).map(x=>x.k);
+  const endPairs=Object.entries(PH_PAIR).filter(([k,v])=>v[0]>=1&&![...k].some(c=>+c===C.kal)).map(([k,v])=>({k,v,s:v[0]+v[1].split(" ").filter(a=>weakA.includes(a)).length*1.5})).sort((x,y)=>y.s-x.s).slice(0,5);
+  tech.push(`คน${DAY_TH[C.bdk]}: เดช ${C.det} · ศรี ${C.sri} · มนตรี ${C.mon} · กาลกิณี ${C.kal}${C.asc?` · เจ้าเรือนลัคนา ${C.asc}`:""}${C.strong.length?` · ดาวมีกำลัง ${C.strong.join(",")}`:""}${C.weak.length?` · ดาวอ่อน ${C.weak.join(",")}`:""}`);
+  return {d, core, pairs, sum, root, sp, sc, V, plus, minus, areas, goodSums, endPairs, weakA, C, tech};
+}
+function phoneVal(){ const el=$("nPhone"); return el? el.value.trim() : ""; }
+function phoneCmpGet(){ try{ return localStorage.getItem(PH_CMP_KEY)||""; }catch(e){ return ""; } }
+function nfPhoneHtml(N0,forPdf){
+  const head=nfHead("phone","เบอร์มงคล","เบอร์โทรนี้เข้ากับดวงของคุณไหม ดูตามเลขศาสตร์ไทยเทียบกับวันเกิด ลัคนา และดวง 5 ด้าน");
+  const raw=phoneVal(); const R=raw? phoneAnalyze(N0,raw) : null;
+  const cmpRaw=phoneCmpGet();
+  const cmp = forPdf? "" : (()=>{ const list=cmpRaw.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).slice(0,10);
+    const rows=list.map(x=>{ const r=phoneAnalyze(N0,x); if(!r) return `<tr><td class="mono">${esc(x)}</td><td colspan="4" class="muted">เบอร์ไม่ถูกต้อง</td></tr>`; const best=[...r.areas].sort((a,b)=>b.a-a.a)[0], worst=[...r.areas].sort((a,b)=>a.a-b.a)[0];
+      return `<tr><td class="mono">${phoneFmt(r.d)}</td><td class="num">${r.sum}</td><td class="num"><b style="color:${r.V[1]}">${r.sc}</b></td><td>${r.V[0]}</td><td>${[best.a>0?`<span class="up">${best.n}</span>`:"",worst.a<0?`<span class="down">ระวัง${worst.n}</span>`:""].filter(Boolean).join(" · ")||"-"}</td></tr>`; }).join("");
+    return `<h4 style="margin:14px 0 4px">เทียบหลายเบอร์</h4><div class="nfform"><label class="field" style="flex:1;min-width:240px">ใส่เบอร์ที่อยากเทียบ คั่นด้วยจุลภาค (ไม่เกิน 10 เบอร์)<input id="phCmp" value="${esc(cmpRaw)}" placeholder="0812345678, 0956789012" inputmode="tel"></label><button id="phCmpGo" class="pdfbtn">เทียบ</button></div>${rows?`<div class="tblwrap"><table class="nftbl"><thead><tr><th>เบอร์</th><th class="num">ผลรวม</th><th class="num">คะแนน</th><th>ผล</th><th>เด่น / ระวัง</th></tr></thead><tbody>${rows}</tbody></table></div>`:""}`; })();
+  const note=`<p class="note">อ่านตามตำราเลขศาสตร์ไทยและคู่เลขที่นิยมใช้ ผูกกับดาวในดวงของคุณ เป็นความเชื่อเพื่อความสบายใจ ไม่ใช่ข้อเท็จจริงทางวิทยาศาสตร์</p>`;
+  if(!R) return head+`<p class="note">${raw?"เบอร์ไม่ถูกต้อง ใส่ตัวเลข 9 ถึง 10 หลัก เช่น 081-234-5678":"ใส่เบอร์โทรในช่อง “เบอร์โทร” ด้านบน แล้วระบบจะเทียบกับดวงนี้ให้"}</p>`+cmp+note;
+  const areas=R.areas.map(x=>`<div class="nfarea" style="border-color:${NT_IC[x.k][0]}">${icDot(x.k,30)}<div><b>${x.n}</b> <span class="evl ${LVL_CLS[x.lv]}">${x.a>=.5?"เบอร์เสริม":x.a<=-.5?"เบอร์ถ่วง":"กลาง ๆ"}</span><p><span class="${x.cls}">${x.link}</span><br><span class="muted">ดวงเดิมด้านนี้: ${["เด่นมาก","ดี","กลาง ๆ","ต้องระวัง","อ่อน"][x.L]}</span></p></div></div>`).join("");
+  const pairs=R.pairs.map(p=>`<div class="phpair ${p.q>0?"g":p.q<0?"b":""}${p.last?" last":""}"><b>${p.k}</b><span class="${p.q>0?"up":p.q<0?"down":"muted"}">${p.q>0?"คู่ดี":p.q<0?"คู่เสีย":"กลาง"}</span>${p.last?' <span class="nowtag">คู่ท้าย</span>':""}<br>${p.t}</div>`).join("");
+  const C=R.C;
+  const tips=`<div class="nfbest"><div><span class="pic">🔢</span><b>ผลรวมที่เข้ากับดวงคุณ</b><br>${R.goodSums.slice(0,8).join(", ")||"-"}</div><div><span class="pic">✨</span><b>คู่ท้ายที่แนะนำ</b> (เน้นเสริม${R.weakA.map(k=>PH_AREAS.find(a=>a[0]===k)[1]).join("และ")})<br>${R.endPairs.map(e=>`${e.k} <span class="muted">${e.v[2]}</span>`).join("<br>")}</div><div><span class="pic">⛔</span><b>เลขที่ควรเลี่ยง</b><br>เลข ${C.kal} (กาลกิณีของคน${DAY_TH[C.bdk]}) และคู่เสียอย่าง 00, 13, 18, 27, 37, 67</div></div>`;
+  const tipLine = R.sc>=60? "ใช้ต่อได้เลย เบอร์นี้ไปทางเดียวกับดวง" : R.sc>=45? "ใช้ได้ ถ้าอยากเสริมดวงให้ดูคำแนะนำด้านล่างตอนเปลี่ยนเบอร์ครั้งหน้า" : "ถ้าเปลี่ยนเบอร์ได้ ลองหาเบอร์ตามคำแนะนำด้านล่าง หรือใช้เบอร์นี้เป็นเบอร์รองแทน";
+  return head+`<div class="nfcouple"><div class="nfpct"><div class="ring ph" style="--p:${R.sc};--rc:${R.V[1]}"><span>${R.sc}</span></div><div><div class="phnum">${phoneFmt(R.d)}</div><b style="color:${R.V[1]}">${R.V[0]}</b> <span class="muted">· ผลรวม ${R.sum} → ${R.root} (ดาว${PH_PL[R.root]})${R.sp?` · ผลรวมอ่านเป็นคู่ ${R.sp.k}: ${R.sp.t}`:""}</span><p>${tipLine}</p></div></div>
+    ${R.plus.length?`<p><span class="up">เข้ากับดวง:</span> ${R.plus.join(" · ")}</p>`:""}${R.minus.length?`<p><span class="down">ไม่เข้ากับดวง:</span> ${R.minus.join(" · ")}</p>`:""}
+    <h4 style="margin:10px 0 4px">เบอร์นี้ช่วยดวง 5 ด้านแค่ไหน</h4><div class="nfareas">${areas}</div>
+    <h4 style="margin:10px 0 4px">ความหมายคู่เลข (${R.core.length} ตัวท้าย)</h4><div class="phpairs">${pairs}</div>
+    <h4 style="margin:12px 0 4px">ถ้าจะหาเบอร์ใหม่</h4>${tips}${nfDet("ph",`<p>${R.tech.map(esc).join(" · ")}</p><p class="muted">วิธีคิดคะแนน: เริ่ม 50 บวกลบตามคู่เลข (คู่ท้ายนับ 2 เท่า) ผลรวม ดาวประจำผลรวมเทียบกับทักษาของวันเกิด เลขกาลกิณีในเบอร์ และการเสริมหรือซ้ำจุดอ่อนของดวง 5 ด้าน</p>`)}</div>`+cmp+note;
+}
+window.PDF_PHONE=N0=>{ if(!phoneVal()) return []; const k="phone";
+  const ban=`<div class="pdfban" style="background:linear-gradient(90deg,${NT_IC[k][0]},${hexRgba(NT_IC[k][0],.75)})"><span class="pdfbic">${icSvg(k,22,1.9)}</span><span><b>เบอร์มงคล</b><small>เบอร์โทรนี้เข้ากับดวงไหม</small></span></div>`;
+  const h=nfNoDet(nfPhoneHtml(N0,true)).replace(/<div class="nfhead">[\s\S]*?<\/div><\/div><\/div>/,"");
+  return [{br:true, html:ban+`<div class="nfpdf">${h}</div>`}]; };
+
 /* PDF pages for the five tabs */
 window.PDF_EXTRA=[N0=>{
   const B=[]; const ban=(k,t,sub)=>`<div class="pdfban" style="background:linear-gradient(90deg,${NT_IC[k][0]},${hexRgba(NT_IC[k][0],.75)})"><span class="pdfbic">${icSvg(k,22,1.9)}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></div>`;
@@ -2940,12 +3056,12 @@ function initBirthFields(){
 }
 /* saved charts */
 const SAVED_KEY="mo-natal-saved-v1";
-function applyNatal(sv){ $("nName").value=sv.name||""; $("nDate").value=fixBE(sv.date)||"1990-01-01"; $("nTime").value=sv.time||"12:00"; $("nNoTime").checked=!sv.hasTime; $("nTz").value=sv.tz??7; { let pv=sv.place??PLACES[0][0]; if(/^\d+$/.test(pv)) pv=OLD_PLACES[+pv]||PLACES[0][0]; if(pv!=="custom"&&!PLACES.some(p=>p[0]===pv)) pv=PLACES[0][0]; $("nPlace").value=pv; } $("nLat").value=sv.latRaw??""; $("nLon").value=sv.lonRaw??""; $("nHsys").value=sv.hsys||"whole"; $("nSex").value=(sv.sex==="M"||sv.sex==="F")?sv.sex:""; const c=$("nPlace").value==="custom"; $("nLatW").hidden=!c; $("nLonW").hidden=!c;  dateToParts(); }
+function applyNatal(sv){ $("nName").value=sv.name||""; $("nDate").value=fixBE(sv.date)||"1990-01-01"; $("nTime").value=sv.time||"12:00"; $("nNoTime").checked=!sv.hasTime; $("nTz").value=sv.tz??7; { let pv=sv.place??PLACES[0][0]; if(/^\d+$/.test(pv)) pv=OLD_PLACES[+pv]||PLACES[0][0]; if(pv!=="custom"&&!PLACES.some(p=>p[0]===pv)) pv=PLACES[0][0]; $("nPlace").value=pv; } $("nLat").value=sv.latRaw??""; $("nLon").value=sv.lonRaw??""; $("nHsys").value=sv.hsys||"whole"; $("nSex").value=(sv.sex==="M"||sv.sex==="F")?sv.sex:""; $("nPhone").value=typeof sv.phone==="string"?sv.phone:""; const c=$("nPlace").value==="custom"; $("nLatW").hidden=!c; $("nLonW").hidden=!c;  dateToParts(); }
 function getSaved(){ try{ const a=JSON.parse(localStorage.getItem(SAVED_KEY)||"[]"); return Array.isArray(a)?a.filter(x=>x&&x.date).map(x=>({...x,date:fixBE(x.date)})):[]; }catch(e){ return []; } }
 function putSaved(a){ try{ localStorage.setItem(SAVED_KEY,JSON.stringify(a)); return true; }catch(e){ return false; } }
 function savedLabel(x){ return `${x.name||"ไม่มีชื่อ"} · ${thBirth(x.date)}${x.hasTime&&x.time?" "+x.time:""}`; }
 function refreshSaved(sel){ const a=getSaved(); $("nSaved").innerHTML=a.length? a.map((x,i)=>`<option value="${i}"${sel===i?" selected":""}>${esc(savedLabel(x))}</option>`).join("") : `<option value="">ยังไม่มีดวงที่บันทึก</option>`; ["nLoad","nDel"].forEach(id=>$(id).disabled=!a.length); }
-function natalSnapshot(){ const inp=natalInput(); return {name:inp.name, date:inp.date, time:$("nTime").value, hasTime:inp.hasTime, tz:inp.tz, place:inp.place, latRaw:$("nLat").value, lonRaw:$("nLon").value, hsys:inp.hsys, sex:$("nSex").value}; }
+function natalSnapshot(){ const inp=natalInput(); return {name:inp.name, date:inp.date, time:$("nTime").value, hasTime:inp.hasTime, tz:inp.tz, place:inp.place, latRaw:$("nLat").value, lonRaw:$("nLon").value, hsys:inp.hsys, sex:$("nSex").value, phone:$("nPhone").value.trim()}; }
 function mergeSaved(list){ const a=getSaved(); let n=0; list.forEach(x=>{ if(!x||!x.date||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)) return; x={...x,date:fixBE(x.date)}; const k=a.findIndex(y=>(y.name||"")===(x.name||"")&&y.date===x.date); const clean={name:String(x.name||"").slice(0,40),date:x.date,time:String(x.time||""),hasTime:!!x.hasTime,tz:+x.tz||7,place:String(x.place||PLACES[0][0]),latRaw:String(x.latRaw??""),lonRaw:String(x.lonRaw??""),hsys:x.hsys==="equal"?"equal":"whole",sex:(x.sex==="M"||x.sex==="F")?x.sex:""}; if(k>=0) a[k]=clean; else a.push(clean); n++; }); putSaved(a); refreshSaved(); return n; }
 function initSaved(){
   refreshSaved();
@@ -2974,6 +3090,7 @@ function initNatal(){
   const sync=()=>{ const c=$("nPlace").value==="custom"; $("nLatW").hidden=!c; $("nLonW").hidden=!c; };
   sync(); $("nPlace").addEventListener("change",sync);
   ["nName","nDate","nTime","nNoTime","nTz","nPlace","nLat","nLon","nHsys","nShowTr","nSex"].forEach(id=>$(id).addEventListener("change",drawNatal));
+  $("nPhone").addEventListener("change",()=>{ if($("nPhone").value.trim()){ try{ localStorage.setItem("mo-nftab-v1","phone"); }catch(e){} } drawNatal(); });
   $("evM").addEventListener("change",drawNatal);
   $("lifeView").addEventListener("change",()=>{ savePrefs(); if(LAST_N0) drawLife(LAST_N0); });
   initSaved();
