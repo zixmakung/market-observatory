@@ -281,7 +281,7 @@ footer p{margin:4px 0}
     <p>ดูตำแหน่งดาวจริงในระบบสุริยะ เทียบกับกราฟทองคำ คริปโต และหุ้น แล้วทดสอบย้อนหลังว่าความเชื่อทางโหราศาสตร์การเงินแต่ละข้อ เคยสัมพันธ์กับราคาจริงหรือไม่</p>
   </div>
   <div class="ctrl" style="align-items:flex-end">
-    <div class="tabs" role="tablist" aria-label="โหมด"><button id="modeMkt" aria-pressed="true">โหมดตลาด</button><button id="modeNatal" aria-pressed="false">โหมดดูดวงคน</button></div>
+    <div class="tabs" role="tablist" aria-label="โหมด"><button id="modeMkt" aria-pressed="true">โหมดตลาด</button><button id="modeNatal" aria-pressed="false">โหมดดูดวงคน</button><button id="modeCity" aria-pressed="false">โหมดดูดวงเมือง</button></div>
     <label class="field">ปีที่แสดง<select id="era"><option value="be" selected>พ.ศ.</option><option value="ce">ค.ศ.</option></select></label>
     <label class="field">ระบบราศี
       <select id="zodiac"><option value="trop">สายนะ (ตะวันตก)</option><option value="sid">นิรายนะ (ไทย/อินเดีย, ลาหิรี)</option></select>
@@ -350,6 +350,14 @@ footer p{margin:4px 0}
     <p class="note">เริ่มจากเดือนของวันที่ที่เลือกบนแถบด้านบน ระบบหาเหตุการณ์ดาวในแต่ละเดือน (ดาวเริ่มถอย/เดินหน้า ย้ายราศี จันทร์ดับ จันทร์เพ็ญ คราส และดาวจรทำมุมตรงกับดาวในดวงเกิดของคุณ) แล้วอ่านแยกเป็นเรื่องตามตำรา เป็นความเชื่อเพื่อความบันเทิง ไม่มีหลักฐานทางวิทยาศาสตร์รองรับ</p>
     <div id="evOut"></div>
   </div>
+</section>
+<section class="panel" id="citySec" hidden>
+  <div class="eyebrow">Mundane chart</div>
+  <h2>ดูดวงเมือง</h2>
+  <p class="note">อ่านดวงเมืองและดวงประเทศแบบโหราศาสตร์บ้านเมือง ไล่ดูดาวจรดวงใหญ่ (พฤหัส เสาร์ ราหู มฤตยู เนปจูน พลูโต) ที่ทับหรือทำมุมกับดวงเมืองทุกปี ตั้งแต่ปีก่อตั้งจนถึงปัจจุบันและอีก 15 ปีข้างหน้า คำนวณแบบไทย (นิรายนะ) เรือนตามราศี ตำแหน่งดาวจากข้อมูลดาราศาสตร์จริง</p>
+  <div class="ctrl" style="margin-top:10px;align-items:flex-end"><label class="field">ดวงเมือง<select id="cityPick"><option value="th2475">ดวงประเทศไทย (เปลี่ยนแปลงการปกครอง 2475)</option><option value="th2325">ดวงเมืองกรุงรัตนโกสินทร์ (ตั้งกรุงเทพฯ 2325)</option></select></label></div>
+  <div id="cityOut"></div>
+  <p class="note">เป็นการอ่านตามตำราโหราศาสตร์บ้านเมือง เพื่อความรู้และความบันเทิง ไม่ใช่การพยากรณ์ที่พิสูจน์ได้ทางวิทยาศาสตร์ เหตุการณ์จริงที่แสดงใช้เทียบเท่านั้น ไม่ได้นำไปคิดคะแนน</p>
 </section>
 
 <div class="row mkt">
@@ -3198,12 +3206,131 @@ window.PDF_EXTRA=[N0=>{
   try{ nfInvest(N0); B.push({br:true, html:ban("invest","ดวงการลงทุนส่วนตัว","ดวงการเงินของคุณเทียบกับราคาจริงย้อนหลัง")+`<div class="nfpdf">${strip(nfInvestHtml(N0))}</div>`}); }catch(e){ console.error(e); }
   try{ if(coupleParse(coupleGet()||{})) B.push({br:true, html:ban("couple","ดวงคู่","ความเข้ากันเรื่องความรัก งาน และเงิน")+`<div class="nfpdf">${strip(nfCoupleHtml(N0,true))}</div>`}); }catch(e){ console.error(e); }
   return B; }];
+/* =====================================================================
+   โหมดดูดวงเมือง: Thai city / national charts read year by year
+   (founding -> now -> +15 yrs) from slow transits over the chart, sidereal, whole-sign
+   ===================================================================== */
+const CITY_CHARTS={
+  th2325:{name:"ดวงเมืองกรุงรัตนโกสินทร์ (ตั้งกรุงเทพฯ)",short:"ดวงกรุงรัตนโกสินทร์",date:"1782-04-21",time:"06:45",hasTime:true,tz:6.7,lat:13.7563,lon:100.5018,place:"กรุงเทพมหานคร",hsys:"whole",note:"ฤกษ์ยกเสาหลักเมือง 21 เม.ย. 2325 เวลา 06:45 น. ตามที่บันทึกกันโดยทั่วไป ใช้เวลาท้องถิ่นกรุงเทพฯ สมัยนั้น (UTC+6.7)"},
+  th2475:{name:"ดวงประเทศไทย (เปลี่ยนแปลงการปกครอง 2475)",short:"ดวงประเทศไทย 2475",date:"1932-06-24",time:"06:00",hasTime:true,tz:7,lat:13.7563,lon:100.5018,place:"กรุงเทพมหานคร",hsys:"whole",note:"24 มิ.ย. 2475 ราว 06:00 น. ช่วงที่คณะราษฎรประกาศยึดอำนาจ (เวลาที่นักโหราศาสตร์ใช้มีหลายแบบ)"}
+};
+/* well-known events, B.E. year -> text (shown next to the timeline to compare, not used in the score) */
+const CITY_EV=[[2325,"ตั้งกรุงรัตนโกสินทร์"],[2328,"สงครามเก้าทัพ"],[2398,"สนธิสัญญาเบาว์ริง เปิดการค้าเสรี"],[2411,"รัชกาลที่ 5 ขึ้นครองราชย์"],[2436,"วิกฤต ร.ศ. 112 เสียดินแดน"],[2475,"เปลี่ยนแปลงการปกครอง"],[2484,"ญี่ปุ่นยกพลขึ้นบก สงครามโลกครั้งที่ 2"],[2489,"รัชกาลที่ 8 สวรรคต รัชกาลที่ 9 ขึ้นครองราชย์"],[2516,"เหตุการณ์ 14 ตุลา"],[2519,"เหตุการณ์ 6 ตุลา"],[2535,"พฤษภาทมิฬ"],[2540,"วิกฤตต้มยำกุ้ง ค่าเงินบาทลอยตัว"],[2547,"สึนามิ"],[2549,"รัฐประหาร 19 กันยา"],[2553,"การชุมนุมทางการเมืองใหญ่"],[2554,"มหาอุทกภัย"],[2557,"รัฐประหาร 22 พ.ค."],[2559,"รัชกาลที่ 9 สวรรคต"],[2563,"โรคระบาดโควิด-19 เศรษฐกิจหดตัว"]];
+const CITY_TG={ASC:[1.2,"ลัคนาเมือง","ภาพรวมบ้านเมือง",["people","gov"]],MC:[1.1,"กลางฟ้า","รัฐบาลและผู้นำ",["gov"]],Sun:[1,"อาทิตย์","ผู้นำ ประมุข รัฐบาล",["gov"]],Moon:[1,"จันทร์","ประชาชนและขวัญกำลังใจ",["people"]],
+  Venus:[.8,"ศุกร์","เศรษฐกิจ การเงิน การท่องเที่ยว",["econ"]],Jupiter:[.8,"พฤหัส","เศรษฐกิจ ศาสนา กฎหมาย",["econ","gov"]],Mercury:[.6,"พุธ","การค้า การสื่อสาร",["econ"]],Mars:[.7,"อังคาร","ทหาร ความมั่นคง ความขัดแย้ง",["sec"]],Saturn:[.8,"เสาร์","ที่ดิน แรงงาน โครงสร้างประเทศ",["people","sec"]]};
+const CITY_TR={Jupiter:[1,"พฤหัส"],Saturn:[1,"เสาร์"],Rahu:[.7,"ราหู"],Uranus:[.6,"มฤตยู"],Neptune:[.4,"เนปจูน"],Pluto:[.6,"พลูโต"]};
+const CITY_FX={ // [good tone text, hard tone text, conj tone (+1 good/-1 hard)]
+  Jupiter:["ได้แรงหนุน มีโอกาสใหม่ ขยายตัว","ใช้จ่ายเกินตัว ขยายเกินกำลัง",1],Saturn:["จัดระเบียบได้ดี มั่นคงขึ้น","ถูกกดดัน ล่าช้า ต้องรัดเข็มขัด",-1],Rahu:["กล้าเสี่ยงแล้วได้ผล","วุ่นวาย ข่าวลือ ความไม่แน่นอน",-1],
+  Uranus:["ปฏิรูปได้ผล มีของใหม่","เปลี่ยนแปลงกะทันหัน คาดเดายาก",-1],Neptune:["มีแรงบันดาลใจ ศรัทธาเพิ่ม","สับสน ภาพลวง ข่าวปลอม",-1],Pluto:["ปฏิรูปถึงราก ได้ผลระยะยาว","อำนาจขยับ เปลี่ยนแปลงถึงราก",-1]};
+const CITY_TOP=[["econ","เศรษฐกิจ","money"],["gov","การเมือง ผู้นำ","work"],["people","ประชาชน สังคม","love"],["sec","ความมั่นคง ภัยพิบัติ","health"]];
+const CITY_HS={Saturn:{1:-.5,4:-.4,7:-.4,8:-.6,10:-.4,12:-.5,3:.3,6:.3,11:.3},Jupiter:{1:.4,2:.4,5:.4,9:.5,11:.5,6:-.2,8:-.3,12:-.3},Rahu:{1:-.4,8:-.5,12:-.3,3:.3,6:.3,11:.3}};
+const CITY_HTH=["ภาพรวมบ้านเมือง","การคลังและเศรษฐกิจ","การคมนาคมและการสื่อสาร","ที่ดิน เกษตร และฝ่ายค้าน","ความบันเทิง เยาวชน และการลงทุน","ข้าราชการ แรงงาน และสาธารณสุข","การต่างประเทศและคู่ขัดแย้ง","หนี้สินและวิกฤต","ศาสนา กฎหมาย และการศึกษา","รัฐบาลและผู้นำ","รัฐสภาและมิตรประเทศ","ภัยแฝงและเรื่องลับ"];
+const CITY_HFX={Saturn:["เรื่องXมั่นคงขึ้นจากความอดทน","เรื่องXหนักและล่าช้า"],Jupiter:["เรื่องXได้แรงหนุน","เรื่องXขยายเกินกำลัง"],Rahu:["กล้าเสี่ยงเรื่องXแล้วได้ผล","เรื่องXวุ่นวายไม่แน่นอน"]};
+const CITY_HS_TXT={Saturn:"เสาร์จรเรือน",Jupiter:"พฤหัสจรเรือน",Rahu:"ราหูจรเรือน"};
+const CITY_CACHE={};
+function citySidCompute(inp){ const z=$("zodiac"), old=z.value; z.value="sid"; try{ return natalCompute(inp); } finally{ z.value=old; } }
+function cityCompute(key){
+  if(CITY_CACHE[key]) return CITY_CACHE[key];
+  const C=CITY_CHARTS[key]; const N0=citySidCompute(C); const ayB=ayanamsa(N0.date);
+  const TG=Object.keys(CITY_TG).map(k=>({k, lon: k==="ASC"?wrap360(N0.asc+ayB): k==="MC"?wrap360(N0.mc+ayB): N0.P.find(p=>p.k===k).lon}));
+  const y0=N0.date.getUTCFullYear(), y1=new Date().getUTCFullYear()+15; const Y=[];
+  const ASPS=[[0,"กุมกัน"],[60,"เล็งหก"],[90,"ฉาก"],[120,"ตรีโกณ"],[180,"เล็ง"]];
+  for(let y=y0;y<=y1;y++){
+    const sc={econ:0,gov:0,people:0,sec:0}; const why={}; let tot=0;
+    const add=(t,v,tops)=>{ why[t]=(why[t]||0)+v; tot+=v; tops.forEach(tp=>sc[tp]+=v/tops.length); };
+    for(let m=0;m<12;m++){ const d=new Date(Date.UTC(y,m,15)); const ay=ayanamsa(d);
+      for(const tk in CITY_TR){ const lon=tk==="Rahu"?trueNode(d):geoLon(tk,d); const [tw,tth]=CITY_TR[tk]; const fx=CITY_FX[tk];
+        TG.forEach(g=>{ const sep=Math.abs(wrap180(lon-g.lon)); const a=ASPS.find(x=>Math.abs(sep-x[0])<=3); if(!a) return;
+          const tone = a[0]===0? fx[2] : (a[0]===60||a[0]===120)? 1 : -1; const str=(tone>0?1:-1)*(a[0]===60?.5:a[0]===0?1:.8);
+          const [gw,gth,gmean,tops]=CITY_TG[g.k];
+          const v=str*tw*gw/12*(tk==="Jupiter"&&tone<0?.3:1)*(tk!=="Jupiter"&&tone>0?.6:1);
+          add(`${tth}จร${a[1]}${gth} (${gmean}): ${tone>0?fx[0]:fx[1]}`, v, tops); });
+        if(CITY_HS[tk]){ const h=((Math.floor(wrap360(lon-ay)/30)-Math.floor(N0.asc/30)+12)%12)+1; const v=(CITY_HS[tk][h]||0)/12; if(v) add(`${CITY_HS_TXT[tk]} ${h} (${CITY_HTH[h-1]}): ${CITY_HFX[tk][v>0?0:1].replace("X",CITY_HTH[h-1])}`, v, h===2||h===11?["econ"]:h===10?["gov"]:h===8||h===12?["sec"]:["people"]); }
+      }
+    }
+    Y.push({y, sc, tot, why});
+  }
+  // levels by rank within this chart's own history (top fifth = level 0)
+  const srt=[...Y].map(x=>x.tot).sort((a,b)=>b-a), q=i=>srt[Math.min(srt.length-1,Math.floor(srt.length*i))];
+  const cut=[q(.2),q(.4),q(.6),q(.8)];
+  Y.forEach(x=>{ x.L=x.tot>=cut[0]?0:x.tot>=cut[1]?1:x.tot>=cut[2]?2:x.tot>=cut[3]?3:4;
+    for(const tp in x.sc) x["L_"+tp]=x.sc[tp]>=.25?0:x.sc[tp]>=.08?1:x.sc[tp]>-.08?2:x.sc[tp]>-.25?3:4; });
+  // events check: average level in event years vs other years (honest calibration)
+  const evY=new Set(CITY_EV.map(e=>e[0]-543)); const inE=Y.filter(x=>evY.has(x.y)&&x.y<=new Date().getUTCFullYear()), outE=Y.filter(x=>!evY.has(x.y)&&x.y<=new Date().getUTCFullYear());
+  const avg=a=>a.reduce((s,x)=>s+x.tot,0)/Math.max(1,a.length);
+  const R={key, C, N0, Y, y0, y1, evIn:inE, evAvg:avg(inE), othAvg:avg(outE), evLow:inE.filter(x=>x.L>=3).length, baseLow:outE.filter(x=>x.L>=3).length/Math.max(1,outE.length)};
+  CITY_CACHE[key]=R; return R;
+}
+function cityTx(t){ const i=t.indexOf("): "); const eff=t.slice(i+3); if(t.includes("จรเรือน")) return eff; const m=/\(([^)]*)\)$/.exec(t.slice(0,i+1)); return `${m?m[1]+": ":""}${eff}`; }
+function cityWhy(x,sign,n){ return Object.entries(x.why).filter(([t,v])=>sign>0?v>0.02:v<-0.02).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,n).map(e=>e[0]); }
+function citySpans(Y,from,good){ const out=[]; let s=null; Y.forEach((x,i)=>{ if(x.y<from) return; const hit=good?x.L<=1:x.L>=3; if(hit){ if(!s) s={a:x.y,b:x.y}; else s.b=x.y; } else if(s){ out.push(s); s=null; } }); if(s) out.push(s); return out; }
+let CITY_SEL=null;
+function cityYearHtml(R,x){
+  const nowY=new Date().getUTCFullYear(); const evs=CITY_EV.filter(e=>e[0]-543===x.y);
+  const g=cityWhy(x,1,3), b=cityWhy(x,-1,3);
+  const tops=CITY_TOP.map(([k,n,ic])=>`<span class="nffit"><span style="border-color:${x["L_"+k]<=1?"var(--up)":x["L_"+k]>=3?"var(--down)":"var(--line)"}">${n}: ${LVL_WORD[x["L_"+k]]}</span></span>`).join(" ");
+  return `<h4 style="margin:0 0 4px">${ERA()} ${YR(x.y)} ${x.y===nowY?'<span class="nowtag">ปีนี้</span>':x.y>nowY?'<span class="up" style="font-size:.8rem">อนาคต</span>':""} · <span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span> ${CITY_SUM[x.L]}</h4>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0">${tops}</div>
+    ${evs.length?`<p>📌 <b>เหตุการณ์จริงปีนี้:</b> ${evs.map(e=>e[1]).join(" · ")}</p>`:""}
+    ${g.length?`<p><span class="up">เรื่องที่ส่งเสริม:</span> ${g.map(cityTx).join(" · ")}</p>`:""}
+    ${b.length?`<p><span class="down">เรื่องที่ต้องระวัง:</span> ${b.map(cityTx).join(" · ")}</p>`:""}
+    <details class="stardet" data-k="city-y"${starDetOpen().includes("city-y")?" open":""}><summary>ดูข้อมูลดาว</summary><ul class="nlist">${Object.entries(x.why).sort((a,c)=>Math.abs(c[1])-Math.abs(a[1])).slice(0,10).map(([t,v])=>`<li><span class="${v>0?"up":"down"} mono">${v>0?"+":""}${v.toFixed(2)}</span> ${esc(t)}</li>`).join("")}</ul></details>`;
+}
+const CITY_SUM=["ปีรุ่งเรือง บ้านเมืองมีแรงหนุนหลายด้าน","ปีที่ดี เดินหน้าได้ค่อนข้างราบรื่น","ปีกลาง ๆ ทรงตัว","ปีที่มีแรงกดดัน ต้องระวัง","ปีหนัก บ้านเมืองต้องตั้งรับ"];
+function drawCity(){
+  const box=$("cityOut"); if(!box) return; const key=$("cityPick").value||"th2475";
+  box.innerHTML=`<p class="note">กำลังคำนวณดาวจรทับดวงเมืองทุกปี…</p>`;
+  setTimeout(()=>{ try{
+    const R=cityCompute(key), N0=R.N0, C=R.C, Y=R.Y; const nowY=new Date().getUTCFullYear(); const cur=Y.find(x=>x.y===nowY);
+    const sg=z=>Math.floor(z/30), P=k=>N0.P.find(p=>p.k===k);
+    // ---- summary now + next years
+    const next=Y.filter(x=>x.y>nowY&&x.y<=nowY+10);
+    const gSp=citySpans(Y,nowY+1,true).slice(0,3), bSp=citySpans(Y,nowY+1,false).slice(0,3);
+    const sp=s=>s.a===s.b?`${YR(s.a)}`:`${YR(s.a)}–${YR(s.b)}`;
+    const topNow=CITY_TOP.map(([k,n])=>({n,L:cur["L_"+k]})).sort((a,b)=>a.L-b.L);
+    const age=nowY-R.y0;
+    const sumHtml=`<div class="rd ntcard ntwide" style="${ntStyle("sum")}">${ntHead(`ฟันธงดวงเมืองปีนี้ (${ERA()} ${YR(nowY)})`,"sum")}
+      <p class="ovhead">${C.short} อายุ ${age} ปี ปีนี้อยู่ระดับ <span class="evl ${LVL_CLS[cur.L]}">${LVL_WORD[cur.L]}</span> <b>${CITY_SUM[cur.L]}</b> ด้านที่ดีที่สุดคือ<b class="up">${topNow[0].n}</b> ด้านที่ต้องระวังที่สุดคือ<b class="down">${topNow[topNow.length-1].n}</b></p>
+      ${cityWhy(cur,1,2).length?`<p><span class="up">แรงหนุน:</span> ${cityWhy(cur,1,2).map(cityTx).join(" · ")}</p>`:""}${cityWhy(cur,-1,2).length?`<p><span class="down">แรงกดดัน:</span> ${cityWhy(cur,-1,2).map(cityTx).join(" · ")}</p>`:""}
+      <div class="ovcols"><div><b class="up">ช่วงดีที่จะมาถึง</b><ul>${gSp.map(s=>`<li>${ERA()} ${sp(s)}</li>`).join("")||"<li class='muted'>ไม่มีช่วงเด่นใน 15 ปีข้างหน้า</li>"}</ul></div><div><b class="down">ช่วงที่ต้องระวัง</b><ul>${bSp.map(s=>`<li>${ERA()} ${sp(s)}</li>`).join("")||"<li class='muted'>ไม่มีช่วงหนักชัดเจนใน 15 ปีข้างหน้า</li>"}</ul></div></div></div>`;
+    // ---- next 10 years cards
+    const cards=next.map(x=>{ const g=cityWhy(x,1,1)[0], b=cityWhy(x,-1,1)[0]; const best=CITY_TOP.map(([k,n])=>({n,L:x["L_"+k]})).sort((a,c)=>a.L-c.L);
+      return `<div class="nfmon lv${x.L}" data-cy="${x.y}" style="cursor:pointer"><div class="nfmh"><b>${ERA()} ${YR(x.y)}</b><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></div><p>${CITY_SUM[x.L]}</p><p><span class="up">เด่น:</span> ${best[0].n}${best[best.length-1].L>=3?` · <span class="down">ระวัง:</span> ${best[best.length-1].n}`:""}</p>${g?`<p><span class="up">+</span> ${cityTx(g)}</p>`:""}${b?`<p><span class="down">−</span> ${cityTx(b)}</p>`:""}</div>`; }).join("");
+    // ---- timeline SVG
+    const W=1000,H=210,pad=30,n=Y.length,bw=(W-pad*2)/n,mid=110,mx=Math.max(...Y.map(x=>Math.abs(x.tot)),.1),amp=80;
+    let sv=`<line x1="${pad}" y1="${mid}" x2="${W-pad}" y2="${mid}" stroke="var(--line)"/>`;
+    Y.forEach((x,i)=>{ const h=Math.abs(x.tot)/mx*amp, X=pad+i*bw; const col=x.L<=1?"var(--up)":x.L>=3?"var(--down)":"var(--muted)";
+      sv+=`<rect x="${X.toFixed(1)}" y="${(x.tot>=0?mid-h:mid).toFixed(1)}" width="${Math.max(1,bw-.6).toFixed(1)}" height="${Math.max(1,h).toFixed(1)}" fill="${col}" opacity="${x.y>nowY?.55:.9}"/>`;
+      sv+=`<rect class="cyhit" data-cy="${x.y}" x="${X.toFixed(1)}" y="20" width="${bw.toFixed(2)}" height="${H-40}" fill="transparent"><title>${ERA()} ${YR(x.y)}: ${LVL_WORD[x.L]}</title></rect>`; });
+    CITY_EV.forEach(([be,t])=>{ const i=be-543-R.y0; if(i<0||i>=n) return; const X=pad+(i+.5)*bw; sv+=`<line x1="${X}" y1="${H-26}" x2="${X}" y2="${H-18}" stroke="var(--brass)" stroke-width="2"/><circle cx="${X}" cy="${H-30}" r="2.5" fill="var(--brass)"><title>${be}: ${t}</title></circle>`; });
+    const ni=nowY-R.y0; sv+=`<line x1="${pad+(ni+.5)*bw}" y1="14" x2="${pad+(ni+.5)*bw}" y2="${H-36}" stroke="var(--brass)" stroke-dasharray="3 3"/><text x="${pad+(ni+.5)*bw+4}" y="24" font-size="11" fill="var(--brass)">ปีนี้</text>`;
+    for(let y=Math.ceil(R.y0/25)*25;y<=R.y1;y+=25){ const X=pad+(y-R.y0+.5)*bw; sv+=`<text x="${X}" y="${H-4}" font-size="10" text-anchor="middle" fill="var(--muted)">${YR(y)}</text>`; }
+    if(CITY_SEL==null||!Y.some(x=>x.y===CITY_SEL)) CITY_SEL=nowY;
+    // ---- chart basics
+    const ascS=sg(N0.asc), lord=RULER[ascS], lp=P(lord);
+    const basics=`<p>${esc(C.name)} · ${C.note}</p><p>ลัคนาเมืองราศี<b>${SIGNS[ascS]}</b> (แบบไทย) บ้านเมืองมีลักษณะ${SIGN_TRAIT[ascS]} ดาวเจ้าเมือง (ดาว${nbody(lord).th}) อยู่เรือน ${lp.h} คือเรื่อง${HOUSE_TH[lp.h-1]} เป็นเรื่องที่บ้านเมืองให้น้ำหนักตลอดมา</p>
+      <details class="stardet" data-k="city-tbl"${starDetOpen().includes("city-tbl")?" open":""}><summary>ดูข้อมูลดาว</summary><p class="muted">ลัคนา ${fmtDeg(N0.asc)} · ${N0.P.map(p=>`${nbody(p.k).th} ${fmtDeg(p.z)} เรือน ${p.h}`).join(" · ")}</p></details>`;
+    const cal=`<p class="note">เทียบกับเหตุการณ์จริง ${R.evIn.length} ปี (จุดสีทองใต้กราฟ): ${R.evLow} ปีตกอยู่ในระดับ "ระวัง" หรือ "หนัก" (${Math.round(R.evLow/Math.max(1,R.evIn.length)*100)}%) เทียบกับปีทั่วไปที่เป็นแบบนี้ ${Math.round(R.baseLow*100)}% ${R.evLow/Math.max(1,R.evIn.length)>R.baseLow+.15?"ปีที่มีเหตุการณ์ใหญ่มีแนวโน้มตรงกับปีที่ดวงเมืองหนักมากกว่าปกติ":"ยังไม่ต่างจากปีทั่วไปชัดเจน ใช้เป็นแนวทางตามตำรา ไม่ใช่การพยากรณ์ที่พิสูจน์ได้"}</p>`;
+    stableScroll(()=>{ box.innerHTML=`<div class="reading">${sumHtml}<div class="rd ntcard ntwide" style="${ntStyle("asc")}">${ntHead("ลักษณะดวงเมือง (พื้นดวง)","asc")}${basics}</div></div>
+      <h3 style="margin:16px 0 4px">10 ปีข้างหน้า</h3><div class="nfmgrid">${cards}</div>
+      <h3 style="margin:16px 0 4px">ไทม์ไลน์ดวงเมือง ${ERA()} ${YR(R.y0)}–${YR(R.y1)}</h3><p class="note" style="margin-top:0">แท่งขึ้น = ดาวจรส่งเสริม · แท่งลง = กดดัน · จุดสีทอง = เหตุการณ์สำคัญในประวัติศาสตร์ · คลิกที่ปีไหนก็ได้เพื่ออ่านปีนั้น</p>
+      <div style="border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px"><svg id="citySvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;cursor:pointer">${sv}</svg></div>
+      <div class="nfdaydet" id="cityDet">${cityYearHtml(R,Y.find(x=>x.y===CITY_SEL))}</div>${cal}
+      <h3 style="margin:16px 0 4px">เหตุการณ์สำคัญที่ผ่านมา เทียบกับดวงเมือง</h3><div class="tblwrap"><table class="nftbl"><thead><tr><th>${ERA()}</th><th>เหตุการณ์</th><th>ดวงเมืองปีนั้น</th><th>เรื่องเด่นในดวง</th></tr></thead><tbody>${CITY_EV.filter(e=>e[0]-543>=R.y0&&e[0]-543<=nowY).map(([be,t])=>{ const x=Y.find(q=>q.y===be-543); const b=cityWhy(x,-1,1)[0]||cityWhy(x,1,1)[0]; return `<tr data-cy="${x.y}" style="cursor:pointer"><td class="mono">${YR(x.y)}</td><td>${t}</td><td><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></td><td class="muted">${b?cityTx(b):"-"}</td></tr>`; }).join("")}</tbody></table></div>`; });
+  }catch(e){ console.error(e); box.innerHTML=`<p class="note">คำนวณไม่สำเร็จ: ${esc(e.message)}</p>`; } },20);
+}
+function cityInit(){
+  $("cityPick").addEventListener("change",()=>{ CITY_SEL=null; savePrefs(); drawCity(); });
+  $("cityOut").addEventListener("click",ev=>{ const t=ev.target.closest("[data-cy]"); if(!t) return; CITY_SEL=+t.dataset.cy; const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const d=$("cityDet"); d.innerHTML=cityYearHtml(R,R.Y.find(x=>x.y===CITY_SEL)); if(!t.closest("#citySvg")) d.scrollIntoView({behavior:"smooth",block:"nearest"}); });
+}
+
 function setMode(m){
-  const natal = m==="natal";
-  document.querySelectorAll(".mkt").forEach(e=>e.hidden=natal); $("natalSec").hidden=!natal;
-  $("modeMkt").setAttribute("aria-pressed",natal?"false":"true"); $("modeNatal").setAttribute("aria-pressed",natal?"true":"false");
+  const natal = m==="natal", city = m==="city";
+  document.querySelectorAll(".mkt").forEach(e=>e.hidden=natal||city); $("natalSec").hidden=!natal; $("citySec").hidden=!city;
+  $("modeMkt").setAttribute("aria-pressed",natal||city?"false":"true"); $("modeNatal").setAttribute("aria-pressed",natal?"true":"false"); $("modeCity").setAttribute("aria-pressed",city?"true":"false");
   if(natal){ drawNatal(); if(location.hash!=="#natal") history.replaceState(null,"","#natal"); }
-  else { if(location.hash==="#natal") history.replaceState(null,"",location.pathname+location.search); drawPrices(); }
+  else if(city){ drawCity(); if(location.hash!=="#city") history.replaceState(null,"","#city"); }
+  else { if(location.hash==="#natal"||location.hash==="#city") history.replaceState(null,"",location.pathname+location.search); drawPrices(); }
 }
 /* birth date: Thai B.E. year by default; years >= 2200 are B.E. (B.E. 2200 = 1657 C.E.), smaller are C.E. */
 const fixBE = iso => { if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso; const y=+iso.slice(0,4); return y>=2200? String(y-543).padStart(4,"0")+iso.slice(4) : iso; };
@@ -3259,9 +3386,9 @@ function initNatal(){
   $("evM").addEventListener("change",drawNatal);
   $("lifeView").addEventListener("change",()=>{ savePrefs(); if(LAST_N0) drawLife(LAST_N0); });
   initSaved();
-  $("modeMkt").onclick=()=>setMode("market"); $("modeNatal").onclick=()=>setMode("natal");
-  window.addEventListener("hashchange",()=>setMode(location.hash==="#natal"?"natal":"market"));
-  if(location.hash==="#natal") setMode("natal");
+  $("modeMkt").onclick=()=>setMode("market"); $("modeNatal").onclick=()=>setMode("natal"); $("modeCity").onclick=()=>setMode("city"); cityInit();
+  window.addEventListener("hashchange",()=>setMode(location.hash==="#natal"?"natal":location.hash==="#city"?"city":"market"));
+  if(location.hash==="#natal") setMode("natal"); else if(location.hash==="#city") setMode("city");
 }
 
 /* ---------- wiring ---------- */
@@ -3272,7 +3399,7 @@ function togglePlay(){ const b=$("play"); if(playT){ clearInterval(playT); playT
 
 /* ---------- remember settings between visits ---------- */
 const PREF_KEY="mo-prefs-v1";
-const PREF_SELECTS=["nPdfTheme","lifeView","nPdfOpt","era","tilt3d","fx3d","wvOn","wvTh","wvAsset","zodiac","speed","evM","mEvM","fcW","fcH","btAsset","btH","btMode","j2","t1","t2","scAsset","scH","scOrb"];
+const PREF_SELECTS=["cityPick","nPdfTheme","lifeView","nPdfOpt","era","tilt3d","fx3d","wvOn","wvTh","wvAsset","zodiac","speed","evM","mEvM","fcW","fcH","btAsset","btH","btMode","j2","t1","t2","scAsset","scH","scOrb"];
 let prefsReady=false, prefT=null;
 function savePrefs(){
   if(!prefsReady) return; clearTimeout(prefT);
@@ -3304,7 +3431,7 @@ function init(){
   setupMap3d();
   const plClick=(svgId,which)=>{ const el=$(svgId); const go=ev=>{ const g=ev.target.closest(".plk"); if(!g) return; pickPlanet(which,g.dataset.pl); }; el.addEventListener("click",go); el.addEventListener("keydown",ev=>{ if(ev.key==="Enter") go(ev); }); };
   plClick("map","map"); plClick("natalMap","natal");
-  $("era").onchange=()=>{ dateToParts(); setDay(curDay); if(ephReady){ runBacktest(); drawForecast(); drawSkyCalendar(); } };
+  $("era").onchange=()=>{ dateToParts(); setDay(curDay); if(!$("citySec").hidden) drawCity(); if(ephReady){ runBacktest(); drawForecast(); drawSkyCalendar(); } };
   $("fcH").onchange=()=>drawForecast(); $("fcW").onchange=()=>drawForecast(); $("mEvM").onchange=()=>drawSkyCalendar();
   $("zodiac").onchange=()=>{ scheduleForecast(); if(!$("natalSec").hidden) drawNatal(); drawMap(); drawReadings(); [1,2].forEach(n=>{ if(["sign","ingress"].includes($("t"+n).value)) renderParams(n,signalSpec(n)); }); };
   document.querySelectorAll("#rangeBtns button").forEach(b=>b.onclick=()=>{ rangeYears=+b.dataset.y; document.querySelectorAll("#rangeBtns button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); drawPrices(); });
