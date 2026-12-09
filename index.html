@@ -155,7 +155,7 @@ html{overflow-anchor:none}
 #natalOut{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:16px;align-items:start;margin-top:14px}
 #natalOut .ntwide{grid-column:1/-1}
 #natalOut .ntcard,#natalTech .ntcard{position:relative;border:1px solid var(--line)!important;border-top:5px solid var(--nc)!important;border-radius:16px!important;background:var(--surface)!important;padding:0 0 10px 0!important;font-size:1.02rem;line-height:1.72;box-shadow:0 2px 10px rgba(0,0,0,.12);overflow:hidden}
-#natalOut .ntcard>h3.nthead,#natalTech .ntcard>h3.nthead{margin:0!important;padding:12px 52px 8px 16px!important;background:var(--nct)}
+#natalOut .ntcard>h3.nthead,#natalTech .ntcard>h3.nthead{margin:0!important;padding:12px 16px 8px 16px!important;background:var(--nct)}
 #natalOut .ntcard .ntmain{font-size:1.22rem}
 #natalOut .ntcard>p,#natalOut .ntcard>details,#natalOut .ntcard>ul,#natalOut .ntcard>.note,#natalOut .ntcard>.lucky,#natalOut .ntcard>.pastbox,#natalOut .ntcard>.ovcols{margin-left:16px!important;margin-right:16px!important}
 #natalOut .ntcard>.ntdeep{margin:10px 16px 4px!important;font-size:.98rem}
@@ -3200,12 +3200,11 @@ function drawNatal(){
   try{ ntDecorate(N0); }catch(e){ console.error(e); }
   setTimeout(()=>{ try{ drawNF(); }catch(e){ console.error(e); } },0);
 }
-/* every reading card stands alone in a screenshot: owner line + footer + 📷 save-as-image button */
+/* every reading card stands alone in a screenshot: owner line + footer (no camera button: Keng) */
 function ntOwnerTxt(N0){ const i=N0.inp; const a=N0.asc!=null?`ลัคนา${SIGNS[Math.floor(N0.asc/30)]}${N0.ascFixed?" (กำหนดเอง)":""}`:"ไม่ทราบเวลาเกิด";
   return `${i.name?`ดวงของ <b>${esc(i.name)}</b> · `:""}เกิด ${thBirth(i.date)}${i.hasTime&&i.time?` ${i.time} น.`:""} · ${i.place==="custom"?"กำหนดพิกัดเอง":esc(i.place)} · ${a} · ${zMode()==="sid"?"แบบไทย":"แบบสากล"}`; }
 function ntDecorate(N0){ const own=ntOwnerTxt(N0);
   document.querySelectorAll("#natalOut .ntcard, #natalTech .ntcard").forEach(c=>{ if(c.querySelector(":scope>.ntown")) return; const h=c.querySelector(":scope>h3"); if(!h) return;
-    h.insertAdjacentHTML("beforeend",`<button type="button" class="ntsnap" title="บันทึกการ์ดนี้เป็นรูป" aria-label="บันทึกการ์ดนี้เป็นรูป">📷</button>`);
     h.insertAdjacentHTML("afterend",`<div class="ntown">${own}</div>`);
     c.insertAdjacentHTML("beforeend",`<div class="ntfoot">หอดูดาวตลาด · อ่านตามตำราโหราศาสตร์ ใช้เป็นแนวทางและเพื่อความบันเทิง</div>`); }); }
 async function ntSnap(card){ const btn=card.querySelector(".ntsnap"); if(!btn||btn.disabled) return; btn.disabled=true; const old=btn.textContent; btn.textContent="⏳";
