@@ -152,6 +152,18 @@ html{overflow-anchor:none}
 .pdfap{font-size:11.5px;line-height:1.5;color:var(--ink)}.pdfap p,.pdfap ul{margin:2px 0 0;color:var(--muted)}
 .pdfend{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
 .pdffoot{position:absolute;left:50px;right:50px;bottom:22px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.pgline{position:relative;height:130px;margin:4px 6px 10px}
+.pgseg{position:absolute;bottom:0;height:22px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;font-size:.72rem;color:var(--muted);text-align:center;line-height:20px;overflow:hidden}
+.pgseg.alt{background:var(--sky)}
+.pgdot{position:absolute;bottom:25px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
+.pgdot .pgem{font-size:18px;line-height:1}.pgdot i{display:block;width:2px;height:var(--h);background:var(--c)}.pgdot b{display:block;width:16px;height:16px;border-radius:50%;background:var(--c);color:#fff;font-size:9px;line-height:16px;text-align:center;font-family:var(--f-mono)}
+.pggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.pgcard{border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface2)}
+.pghd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}.pghd small{flex-basis:100%;font-size:.74rem}
+.pgcard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.pgcard li{display:flex;gap:6px;align-items:flex-start;border-left:3px solid var(--c);padding-left:6px;font-size:.86rem;line-height:1.45}
+.pgic{flex:none;font-size:16px}
+.pdfroot .pgcard{background:var(--pcard);border-color:var(--pline)}
 .ntdeep{margin:6px 6px 4px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-size:.92rem;line-height:1.6}
 .ntdeep .dph{display:block;margin:4px 0 2px;color:var(--nc)}.ntdeep .dph.up{color:var(--up)}.ntdeep .dph.down{color:var(--down)}
 .ntdeep p{margin:6px 0 0}.dplist{margin:2px 0 4px;padding-left:22px}.dplist li{margin:3px 0}.dpnote{font-size:.8rem}
@@ -2851,7 +2863,7 @@ function pastGuesses(N0){
   }
   past.filter(y=>y.age>=LIFE_ADULT).forEach(y=>{ if(y.ms&&y.ms.length) C.push({tp:"turn", age:y.age, sign:0, z:1.3+Math.min(1,y.act||0)*.2, why:y.ms[0]}); });
   C.sort((a,b)=>b.z-a.z);
-  const out=[]; for(const c of C){ if(out.length>=8) break; if(out.some(o=>Math.abs(o.age-c.age)<=1&&(o.tp===c.tp||o.age===c.age))) continue; if(out.filter(o=>o.tp===c.tp).length>=2) continue; out.push(c); }
+  const out=[]; for(const c of C){ if(out.length>=12) break; if(out.some(o=>Math.abs(o.age-c.age)<=1&&(o.tp===c.tp||o.age===c.age))) continue; if(out.filter(o=>o.tp===c.tp).length>=3) continue; out.push(c); }
   out.forEach(o=>{ o.id=`${o.tp}${o.sign}@${o.age}`; o.txt=PAST_TXT[o.tp][o.sign>=0?0:1][0]; o.be=yr(o.age); });
   // two random decoys (same wording pool, random ages) so the hit rate can be compared with chance
   let seed=[...N0.inp.date].reduce((s,c)=>s*31+c.charCodeAt(0),7)>>>0; const rnd=()=>((seed=(seed*1103515245+12345)>>>0)/4294967296);
@@ -2862,20 +2874,27 @@ function pastGuesses(N0){
   return out.sort((a,b)=>a.age-b.age);
 }
 function pastHtml(N0,forPdf){
-  const G=pastGuesses(N0); if(!G.length) return "";
-  const M=pastGet(N0.inp); const real=G.filter(g=>!g.decoy), dec=G.filter(g=>g.decoy);
-  const rate=a=>{ const h=a.filter(g=>M[g.id]==="y").length, m=a.filter(g=>M[g.id]==="n").length; return {h,m,n:h+m,p:h+m?Math.round(h/(h+m)*100):null}; };
-  const R=rate(real), D=rate(dec); const allDone=G.every(g=>M[g.id]);
-  const rows=G.map((g,i)=>{ const v=M[g.id]||""; const lab=v==="y"?'<span class="up">ตรง</span>':v==="n"?'<span class="down">ไม่ตรง</span>':v==="u"?'<span class="muted">ไม่แน่ใจ</span>':'<span class="muted">ยังไม่ตอบ</span>';
-    return `<li class="pastrow${v?" done":""}"><span class="pastn">${i+1}</span><div style="flex:1;min-width:0"><b>อายุ ${g.age} ปี (${ERA()} ${g.be}) ± 1 ปี</b> ${PAST_ICON[g.tp]} ${g.txt}${allDone&&g.decoy?' <span class="phchip b">ข้อทดสอบแบบสุ่ม</span>':""}${g.why&&!forPdf&&allDone?`<details class="stardet pastwhy" data-k="pastwhy"${starDetOpen().includes("pastwhy")?" open":""}><summary>ทำไมทายแบบนี้</summary><span class="muted">${esc(g.why)}</span></details>`:""}</div>
-      ${forPdf?`<span class="pastmark">${lab}</span>`:`<span class="pcbtns" data-id="${g.id}"><button type="button" data-v="y" class="${v==="y"?"on y":""}">ตรง</button><button type="button" data-v="n" class="${v==="n"?"on n":""}">ไม่ตรง</button><button type="button" data-v="u" class="${v==="u"?"on":""}">ไม่แน่ใจ</button></span>`}</li>`; }).join("");
-  const score=R.n?`ทายตรง <b class="${R.p>=70?"up":R.p<50?"down":""}">${R.h} จาก ${R.n} ข้อ (${R.p}%)</b>`:"ยังไม่ได้ตอบ";
-  const decTxt=allDone? (D.n?`ในจำนวนนี้มี ${dec.length} ข้อที่ระบบสุ่มอายุมาเพื่อทดสอบ (ติดป้ายไว้แล้ว) ข้อสุ่มตรง ${D.h} จาก ${D.n} ข้อ ${R.p!=null&&D.n?(R.p-Math.round(D.h/D.n*100)>=25?"ข้อที่ทายจากดวงตรงกว่าข้อสุ่มชัดเจน":"ข้อที่ทายจากดวงยังตรงพอ ๆ กับข้อสุ่ม แปลว่ายังพิสูจน์ไม่ได้ว่าแม่นกว่าการเดา"):""}`:"") : `ในรายการนี้มี ${dec.length} ข้อที่ระบบสุ่มอายุมาเพื่อทดสอบ จะเฉลยว่าข้อไหนเมื่อตอบครบทุกข้อ`;
-  return `<div class="pastbox"><p style="margin:0 0 4px"><b>🔍 ทายเหตุการณ์ในอดีต (ใช้ตรวจว่าดวงนี้แม่นแค่ไหน)</b></p>
-    <p class="muted" style="margin:0 0 6px;font-size:.84rem">ทายจากกราฟชีวิต คือปีที่ดาวใหญ่ส่งผลแรงที่สุดต่อแต่ละด้าน ลองนึกย้อนว่าช่วงอายุนั้นเกิดเรื่องแบบนี้ไหม แล้วกดตอบ (เหตุผลทางดาวของแต่ละข้อจะเปิดให้ดูเมื่อตอบครบ เพื่อไม่ให้รู้ก่อนว่าข้อไหนเป็นข้อสุ่ม) คำตอบบันทึกไว้ในเบราว์เซอร์นี้และไปกับดวงที่บันทึก/ส่งออกเท่านั้น</p>
-    <ol class="pastlist">${rows}</ol>
-    <p style="margin:6px 0 0">${score} <span class="muted">(ไม่นับข้อที่ไม่แน่ใจ)</span></p>
-    <p class="muted" style="margin:2px 0 0;font-size:.8rem">วิธีอ่านผล: เราให้ช่วง ±1 ปี ซึ่งกว้าง 3 ปี เรื่องทั่วไปแบบนี้มีโอกาสเกิดในช่วงไหนก็ได้ราวครึ่งหนึ่งอยู่แล้ว ถ้าตรงสัก 70% ขึ้นไป และตรงกว่าข้อที่สุ่มมาอย่างชัดเจน จึงพอบอกได้ว่าดวงนี้อ่านได้ดีกว่าการเดา ${decTxt}</p></div>`;
+  const G=pastGuesses(N0).filter(g=>!g.decoy); if(!G.length) return "";
+  const nowAge=ageAt(N0,Date.now()/DAY).y; const yr=a=>YR(new Date(N0.date.getTime()+a*365.2422*DAY).getUTCFullYear());
+  const BANDS=[[0,12,"วัยเด็ก"],[13,19,"วัยรุ่น"],[20,29,"อายุ 20–29"],[30,39,"อายุ 30–39"],[40,49,"อายุ 40–49"],[50,59,"อายุ 50–59"],[60,69,"อายุ 60–69"],[70,79,"อายุ 70–79"],[80,110,"อายุ 80 ขึ้นไป"]];
+  const bi=a=>BANDS.findIndex(([lo,hi])=>a>=lo&&a<=hi); const used=BANDS.slice(bi(Math.min(...G.map(g=>g.age))), bi(Math.max(0,nowAge-1))+1);
+  if(!used.length) return "";
+  const a0=Math.max(used[0][0],Math.min(...G.map(g=>g.age))-2), a1=Math.min(nowAge, used[used.length-1][1]+1), span=Math.max(1,a1-a0);
+  const col=g=>g.sign>0?"var(--up)":g.sign<0?"var(--down)":"var(--brass)";
+  const pos=a=>((Math.min(a,a1)-a0)/span*100).toFixed(2);
+  const segs=used.map(([lo,hi],i)=>{ const l=pos(Math.max(lo,a0)), r=pos(Math.min(hi+1,a1)); return `<div class="pgseg${i%2?" alt":""}" style="left:${l}%;width:${(r-l).toFixed(2)}%"><span>${lo}–${Math.min(hi,a1)}</span></div>`; }).join("");
+  const lv=[]; G.forEach((g,i)=>{ let l=0; while(G.slice(0,i).some((q,j)=>lv[j]===l&&Math.abs((g.age-q.age)/span)<.045)) l++; lv.push(l); });
+  const dots=G.map((g,i)=>`<div class="pgdot" style="left:${pos(g.age+.5)}%;--c:${col(g)};--h:${14+lv[i]*26}px" title="อายุ ${g.age}"><span class="pgem">${PAST_ICON[g.tp]}</span><i></i><b>${g.age}</b></div>`).join("");
+  const cards=used.map(([lo,hi,name])=>{ const E=G.filter(g=>g.age>=lo&&g.age<=hi); const up=E.filter(g=>g.sign>0).length, dn=E.filter(g=>g.sign<0).length;
+    const tag=!E.length?['muted',"ช่วงเรียบ ๆ"]:up&&!dn?['up',"ช่วงรุ่ง"]:dn&&!up?['down',"ช่วงมรสุม"]:up||dn?['muted',"มีทั้งขึ้นและลง"]:['muted',"ช่วงเปลี่ยนผ่าน"];
+    const it=E.length?E.map(g=>`<li style="--c:${col(g)}"><span class="pgic">${PAST_ICON[g.tp]}</span><div><b>อายุ ${g.age}</b> <span class="muted">(${ERA()} ${g.be})</span><br>${g.txt}</div></li>`).join(""):`<li class="muted" style="--c:var(--line)"><span class="pgic">·</span><div>ไม่มีเหตุการณ์แรง ชีวิตเดินไปตามปกติ</div></li>`;
+    return `<div class="pgcard"><div class="pghd"><b>${name}</b><span class="evl ${tag[0]}">${tag[1]}</span><small class="muted">${ERA()} ${yr(Math.max(lo,0))}–${yr(Math.min(hi,nowAge-1))}</small></div><ul>${it}</ul></div>`; }).join("");
+  const why=G.filter(g=>g.why).map(g=>`<li>อายุ ${g.age} ${PAST_ICON[g.tp]}: ${esc(g.why)}</li>`).join("");
+  return `<div class="pastbox pgbox"><p style="margin:0 0 2px"><b>📅 เหตุการณ์สำคัญที่ผ่านมา แบ่งตามช่วงอายุ</b></p>
+    <p class="muted" style="margin:0 0 8px;font-size:.84rem">อ่านจากปีที่ดาวใหญ่ส่งผลแรงที่สุดต่อแต่ละด้าน ปีที่บอกคลาดได้ราว ±1 ปี · <span class="up">● เขียว = เรื่องดี</span> <span class="down">● แดง = เรื่องหนัก</span> <span style="color:var(--brass)">● ทอง = ชีวิตเปลี่ยน</span></p>
+    <div class="pgline">${segs}${dots}</div>
+    <div class="pggrid">${cards}</div>
+    ${why&&!forPdf?`<details class="stardet" data-k="pastwhy"${starDetOpen().includes("pastwhy")?" open":""}><summary>ดูข้อมูลดาว</summary><ul class="nlist">${why}</ul></details>`:""}</div>`;
 }
 function natalOverview(N0){
   const P=k=>N0.P.find(p=>p.k===k), sg=z=>Math.floor(z/30), th=k=>nbody(k).th;
