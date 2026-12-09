@@ -161,6 +161,34 @@ html{overflow-anchor:none}
 #natalOut .ntcard>.ntdeep{margin:10px 16px 4px!important;font-size:.98rem}
 #natalOut .ntcard>.pastbox{border:none;padding:4px 0 0;background:none}
 .ntown{margin:0 16px 6px;padding:4px 0 6px;font-size:.76rem;color:var(--muted);border-bottom:1px dashed var(--line);line-height:1.5}
+.chartcard{position:relative;margin-top:22px;padding:18px 16px 16px;border-radius:18px;border:1px solid rgba(224,173,76,.55);
+  background:radial-gradient(ellipse at 50% 0%,rgba(224,173,76,.16),transparent 60%),radial-gradient(circle at 15% 85%,rgba(143,148,255,.12),transparent 45%),
+  radial-gradient(1px 1px at 12% 18%,rgba(255,236,190,.7),transparent 60%),radial-gradient(1px 1px at 82% 12%,rgba(255,236,190,.6),transparent 60%),radial-gradient(1.5px 1.5px at 92% 64%,rgba(255,236,190,.5),transparent 60%),radial-gradient(1px 1px at 6% 52%,rgba(255,236,190,.55),transparent 60%),radial-gradient(1px 1px at 40% 96%,rgba(255,236,190,.5),transparent 60%),radial-gradient(1px 1px at 70% 90%,rgba(255,236,190,.5),transparent 60%),var(--sky);
+  box-shadow:0 0 0 4px var(--bg,transparent),0 0 0 5px rgba(224,173,76,.35),0 10px 40px rgba(224,173,76,.12)}
+.chartcard .ccorn{position:absolute;width:30px;height:30px;border:2px solid #e0ad4c;pointer-events:none;opacity:.9}
+.chartcard .ccorn::after{content:"";position:absolute;width:6px;height:6px;background:#e0ad4c;transform:rotate(45deg)}
+.ccorn.tl{top:7px;left:7px;border-right:0;border-bottom:0;border-top-left-radius:10px}.ccorn.tl::after{top:4px;left:4px}
+.ccorn.tr{top:7px;right:7px;border-left:0;border-bottom:0;border-top-right-radius:10px}.ccorn.tr::after{top:4px;right:4px}
+.ccorn.bl{bottom:7px;left:7px;border-right:0;border-top:0;border-bottom-left-radius:10px}.ccorn.bl::after{bottom:4px;left:4px}
+.ccorn.br{bottom:7px;right:7px;border-left:0;border-top:0;border-bottom-right-radius:10px}.ccorn.br::after{bottom:4px;right:4px}
+.cchead{position:relative;text-align:center;padding:4px 96px 6px;min-height:86px}
+.ccseal{position:absolute;top:0;right:30px;width:96px;height:96px;transform:rotate(-9deg);filter:drop-shadow(0 0 6px rgba(200,53,46,.35))}
+.ccseal svg{width:100%;height:100%;display:block}
+.cceye{font-size:.72rem;letter-spacing:.28em;color:#e0ad4c;font-family:var(--f-mono)}
+.cctitle{font-size:1.5rem;font-weight:700;margin:2px 0;background:linear-gradient(90deg,#f6dc9c,#e0ad4c 50%,#f6dc9c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(224,173,76,.25)}
+.ccown{font-size:.8rem;color:var(--muted);line-height:1.5}
+.chartcard .mapbox{margin-top:4px}
+.chartcard .tblwrap{border-top:1px solid rgba(224,173,76,.35)}
+.blessing{margin:14px 6px 2px;padding:12px 14px 4px;text-align:center;border-top:1px solid rgba(224,173,76,.45);position:relative}
+.blessing .blorn{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--sky);color:#e0ad4c;padding:0 8px;font-size:.9rem}
+.blessing p{margin:0;font-size:.9rem;line-height:1.75;color:#e9c27a;font-style:italic}
+:root[data-theme="light"] .blessing p{color:#8a5a0c}
+:root[data-theme="light"] .cctitle{background:linear-gradient(90deg,#8a5a0c,#c08a1e 50%,#8a5a0c);-webkit-background-clip:text;background-clip:text}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .cctitle{background:linear-gradient(90deg,#8a5a0c,#c08a1e 50%,#8a5a0c);-webkit-background-clip:text;background-clip:text}}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .blessing p{color:#8a5a0c}}
+.blbrand{display:block;margin-top:6px;font-size:.66rem;letter-spacing:.2em;color:var(--muted)}
+.ntbless{display:block;color:#c99a3e;font-style:italic;margin-bottom:3px;line-height:1.6}
+@media(max-width:600px){.cchead{padding:2px 4px 6px;min-height:0}.ccseal{position:relative;width:78px;height:78px;top:0;right:auto;margin:0 auto 4px}.cctitle{font-size:1.2rem}.chartcard{padding:16px 10px 14px}}
 .ntfoot{margin:10px 16px 0;padding-top:6px;font-size:.7rem;color:var(--muted);border-top:1px dashed var(--line)}
 .ntsnap{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:17px;line-height:34px;cursor:pointer}
 .ntsnap:hover{border-color:var(--nc)}
@@ -371,11 +399,15 @@ footer p{margin:4px 0}
   <div id="nExpBox" hidden style="margin-top:6px"><p class="note">ถ้าไฟล์ไม่ดาวน์โหลดอัตโนมัติ คัดลอกข้อความนี้เก็บไว้ แล้ววางกลับในช่องนี้แล้วกด "นำเข้าจากข้อความ" ในเครื่องอื่น</p><textarea id="nExpTxt" class="tin" style="width:100%;min-height:80px;font-family:var(--f-mono);font-size:.78rem"></textarea><button id="nImpT">นำเข้าจากข้อความ</button></div>
   <div class="ascboth" id="nAscBoth" hidden></div>
   <div class="reading" id="natalOut"></div>
-  <p class="note">การอ่านดวงนี้ประกอบจากความหมายมาตรฐานของราศี เรือน และมุมดาว เป็นความเชื่อเพื่อความบันเทิงและการสำรวจตนเอง ไม่มีหลักฐานทางวิทยาศาสตร์ว่าทำนายบุคลิกหรือการเงินได้ · กด 📷 ที่มุมการ์ดเพื่อบันทึกการ์ดนั้นเป็นรูป ส่งต่อทางแชทได้ทันที</p>
+  <p class="note">การอ่านดวงนี้ประกอบจากความหมายมาตรฐานของราศี เรือน และมุมดาว เป็นความเชื่อเพื่อความบันเทิงและการสำรวจตนเอง ไม่มีหลักฐานทางวิทยาศาสตร์ว่าทำนายบุคลิกหรือการเงินได้ · แต่ละการ์ดออกแบบให้แคปหน้าจอส่งต่อทางแชทได้ทันที</p>
     <div class="nfwrap" id="nfWrap"><div class="nftabs" id="nfTabs" role="tablist" aria-label="คำทำนายล่วงหน้า"></div><div id="nfOut" class="nfout"></div></div>
   <div class="row" style="margin-top:14px">
-    <div style="min-width:0"><div class="mapbox"><svg id="natalMap" viewBox="-30 -30 660 660" role="img" aria-label="ผังดวงกำเนิด"></svg></div><div class="plcard" id="plCardNat" hidden></div><p class="note plhint">คลิกที่ดาวในผังเพื่ออ่านดาวดวงนั้นในดวงเกิด</p><p class="note" id="natalMeta"></p><p class="note srcnote">ตำแหน่งดาว: ตรวจเทียบกับ NASA JPL Horizons คลาดไม่เกิน 0.005° · ราหู/เกตุ: จุดโหนดจริงของดวงจันทร์</p>
-      <div class="tblwrap" style="margin-top:8px"><table id="natalTbl"></table></div></div>
+    <div style="min-width:0"><div class="chartcard" id="natalChartCard"><i class="ccorn tl"></i><i class="ccorn tr"></i><i class="ccorn bl"></i><i class="ccorn br"></i>
+      <div class="cchead"><div class="ccseal" id="natalSeal" aria-hidden="true"></div><div class="cceye">✦ ผังดวงชะตา ✦</div><div class="cctitle" id="ccTitle">ดวงชะตากำเนิด</div><div class="ccown" id="ccOwn"></div></div>
+      <div class="mapbox"><svg id="natalMap" viewBox="-30 -30 660 660" role="img" aria-label="ผังดวงกำเนิด"></svg></div><p class="note" id="natalMeta"></p>
+      <div class="tblwrap" style="margin-top:8px"><table id="natalTbl"></table></div>
+      <div class="blessing"><span class="blorn">❖</span><p>ขอให้ท่านดำเนินอยู่บนเส้นทางแห่งความจริง ขอเทวดาผู้รักษาดวงชะตานี้โปรดประทานพลังคุ้มครองดวงนี้ ขอให้ท่านจงโชคดี และระลึกถึงบารมีครูบาอาจารย์แห่งศาสตร์นี้</p><span class="blbrand">หอดูดาวตลาด</span></div></div>
+      <div class="plcard" id="plCardNat" hidden></div><p class="note plhint">คลิกที่ดาวในผังเพื่ออ่านดาวดวงนั้นในดวงเกิด</p><p class="note srcnote">ตำแหน่งดาว: ตรวจเทียบกับ NASA JPL Horizons คลาดไม่เกิน 0.005° · ราหู/เกตุ: จุดโหนดจริงของดวงจันทร์</p></div>
     <div style="min-width:0"><div class="reading" id="natalTech"></div></div>
   </div>
   <div class="fcwrap">
@@ -2445,7 +2477,7 @@ function natalTransits(N0){
 const fmtDeg = z => { const s=Math.floor(z/30), d=z-s*30, dd=Math.floor(d), m=Math.floor((d-dd)*60); return `${SIGNS[s]} ${dd}°${String(m).padStart(2,"0")}′`; };
 function drawNatalWheel(N0, tr){
   const rot = N0.ref; const pp=(r,z)=>polar(300,300,r,z-rot);
-  let s=`<rect x="-30" y="-30" width="660" height="660" fill="var(--sky)" rx="12"/><circle cx="300" cy="300" r="292" fill="none" stroke="var(--line)"/><circle cx="300" cy="300" r="258" fill="none" stroke="var(--line)"/><circle cx="300" cy="300" r="170" fill="none" stroke="var(--line)"/>`;
+  let s=`<rect x="-30" y="-30" width="660" height="660" fill="var(--sky)" rx="12"/><circle cx="300" cy="300" r="300" fill="none" stroke="var(--brass)" stroke-opacity=".55"/><circle cx="300" cy="300" r="292" fill="none" stroke="var(--brass)" stroke-opacity=".45"/>${Array.from({length:72},(_,i)=>{ const r1=i%6?296:293, [x1,y1]=pp(r1,i*5), [x2,y2]=pp(300,i*5); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--brass)" stroke-opacity=".5"/>`; }).join("")}<circle cx="300" cy="300" r="258" fill="none" stroke="var(--line)"/><circle cx="300" cy="300" r="170" fill="none" stroke="var(--line)"/>`;
   for(let k=0;k<12;k++){ const [x0,y0]=pp(258,k*30),[x1,y1]=pp(292,k*30); s+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--line)"/>`; const [tx,ty]=pp(275,k*30+15); s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" fill="var(--muted)" font-family="var(--f-body)">${SIGNS[k]}</text>`; }
   // houses
   for(let h=0;h<12;h++){ const start = N0.inp.hsys==="equal" ? N0.ref+h*30 : (Math.floor(N0.ref/30)+h)*30; const [x0,y0]=pp(60,start),[x1,y1]=pp(258,start); s+=`<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="var(--line)" stroke-dasharray="${h%3===0?"none":"2 3"}"/>`; const [hx,hy]=pp(72,start+15); s+=`<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10" fill="var(--muted)" font-family="var(--f-mono)">${h+1}</text>`; }
@@ -3200,13 +3232,43 @@ function drawNatal(){
   try{ ntDecorate(N0); }catch(e){ console.error(e); }
   setTimeout(()=>{ try{ drawNF(); }catch(e){ console.error(e); } },0);
 }
+
+/* decorative personal seal (ยันต์-style mark, not readable text), seeded from name + birth data so each chart gets its own */
+function sealHash(str){ let h=2166136261>>>0; for(const ch of str){ h^=ch.codePointAt(0); h=Math.imul(h,16777619)>>>0; } return h; }
+function sealSvg(key){ let st=sealHash(key)||1; const rnd=()=>{ st^=st<<13; st>>>=0; st^=st>>>17; st^=st<<5; st>>>=0; return st/4294967296; };
+  const C="#c8352e", c=60, P=(r,a)=>[(c+r*Math.cos(a)).toFixed(1),(c+r*Math.sin(a)).toFixed(1)];
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><g fill="none" stroke="${C}" stroke-linecap="round" stroke-linejoin="round">`;
+  s+=`<circle cx="60" cy="60" r="56" stroke-width="3.2"/><circle cx="60" cy="60" r="51" stroke-width="1"/><circle cx="60" cy="60" r="35" stroke-width="1.4"/>`;
+  // ring of small unreadable glyphs between r=37..49
+  const n=12+Math.floor(rnd()*5);
+  for(let i=0;i<n;i++){ const a0=i/n*2*Math.PI-Math.PI/2, w=2*Math.PI/n*.62; let d=""; const k=2+Math.floor(rnd()*3);
+    for(let j=0;j<k;j++){ const r1=38+rnd()*10, r2=38+rnd()*10, aa=a0+(rnd()-.5)*w, ab=a0+(rnd()-.5)*w; const [x1,y1]=P(r1,aa),[x2,y2]=P(r2,ab),[qx,qy]=P(38+rnd()*10,a0+(rnd()-.5)*w);
+      d+=`M${x1} ${y1}Q${qx} ${qy} ${x2} ${y2}`; }
+    if(rnd()<.55){ const [ox,oy]=P(39+rnd()*8,a0+(rnd()-.5)*w*.6); s+=`<circle cx="${ox}" cy="${oy}" r="1.6" stroke-width="1.1"/>`; }
+    s+=`<path d="${d}" stroke-width="1.3"/>`; }
+  // inner yantra: square + rotated square
+  const rot=rnd()*Math.PI/4; const sq=o=>[0,1,2,3].map(i=>P(26,o+i*Math.PI/2).join(",")).join(" ");
+  s+=`<polygon points="${sq(rot)}" stroke-width="1.2"/><polygon points="${sq(rot+Math.PI/4)}" stroke-width=".9" opacity=".8"/>`;
+  // sigil: characters of the key mapped onto 9 points, joined as one line (start circle, end bar)
+  const pts=[...Array(9)].map((_,i)=>P(i?20:0,i*2*Math.PI/8+rot));
+  const seq=[...key].map(ch=>ch.codePointAt(0)%9).filter((v,i,a)=>i===0||v!==a[i-1]).slice(0,14);
+  if(seq.length>1){ s+=`<polyline points="${seq.map(i=>pts[i].join(",")).join(" ")}" stroke-width="2"/>`; const [sx,sy]=pts[seq[0]]; s+=`<circle cx="${sx}" cy="${sy}" r="2.6" stroke-width="1.6"/>`;
+    const [ex,ey]=pts[seq[seq.length-1]].map(Number), [px,py]=pts[seq[seq.length-2]].map(Number), ang=Math.atan2(ey-py,ex-px)+Math.PI/2; s+=`<line x1="${(ex+4*Math.cos(ang)).toFixed(1)}" y1="${(ey+4*Math.sin(ang)).toFixed(1)}" x2="${(ex-4*Math.cos(ang)).toFixed(1)}" y2="${(ey-4*Math.sin(ang)).toFixed(1)}" stroke-width="2"/>`; }
+  s+=`</g>`;
+  // worn-stamp speckles (cut-outs in sky colour)
+  s+=`<g fill="var(--sky)">`; for(let i=0;i<26;i++){ const a=rnd()*2*Math.PI, r=rnd()*57; const [x,y]=P(r,a); s+=`<circle cx="${x}" cy="${y}" r="${(.4+rnd()*1.1).toFixed(2)}"/>`; } s+=`</g></svg>`;
+  return s; }
+function drawSeal(N0){ const el=$("natalSeal"); if(!el) return; const i=N0.inp;
+  el.innerHTML=sealSvg(`${i.name||""}|${i.date}|${i.hasTime?i.time:""}|${i.place}|${i.lat}|${i.lon}`);
+  const t=$("ccTitle"); if(t) t.textContent=i.name?`ดวงชะตาของ ${i.name}`:"ดวงชะตากำเนิด";
+  const o=$("ccOwn"); if(o) o.innerHTML=ntOwnerTxt(N0).replace(/^ดวงของ <b>[^<]*<\/b> · /,""); }
 /* every reading card stands alone in a screenshot: owner line + footer (no camera button: Keng) */
 function ntOwnerTxt(N0){ const i=N0.inp; const a=N0.asc!=null?`ลัคนา${SIGNS[Math.floor(N0.asc/30)]}${N0.ascFixed?" (กำหนดเอง)":""}`:"ไม่ทราบเวลาเกิด";
   return `${i.name?`ดวงของ <b>${esc(i.name)}</b> · `:""}เกิด ${thBirth(i.date)}${i.hasTime&&i.time?` ${i.time} น.`:""} · ${i.place==="custom"?"กำหนดพิกัดเอง":esc(i.place)} · ${a} · ${zMode()==="sid"?"แบบไทย":"แบบสากล"}`; }
-function ntDecorate(N0){ const own=ntOwnerTxt(N0);
+function ntDecorate(N0){ const own=ntOwnerTxt(N0); try{ drawSeal(N0); }catch(e){ console.error(e); }
   document.querySelectorAll("#natalOut .ntcard, #natalTech .ntcard").forEach(c=>{ if(c.querySelector(":scope>.ntown")) return; const h=c.querySelector(":scope>h3"); if(!h) return;
     h.insertAdjacentHTML("afterend",`<div class="ntown">${own}</div>`);
-    c.insertAdjacentHTML("beforeend",`<div class="ntfoot">หอดูดาวตลาด · อ่านตามตำราโหราศาสตร์ ใช้เป็นแนวทางและเพื่อความบันเทิง</div>`); }); }
+    c.insertAdjacentHTML("beforeend",`<div class="ntfoot"><span class="ntbless">❖ ขอให้ท่านดำเนินอยู่บนเส้นทางแห่งความจริง ขอเทวดาผู้รักษาดวงชะตานี้โปรดประทานพลังคุ้มครอง ขอให้ท่านจงโชคดี และระลึกถึงบารมีครูบาอาจารย์แห่งศาสตร์นี้</span>หอดูดาวตลาด · อ่านตามตำราโหราศาสตร์ ใช้เป็นแนวทางและเพื่อความบันเทิง</div>`); }); }
 async function ntSnap(card){ const btn=card.querySelector(".ntsnap"); if(!btn||btn.disabled) return; btn.disabled=true; const old=btn.textContent; btn.textContent="⏳";
   try{ await pdfLoad(PDF_LIBS.h2c,()=>!!window.html2canvas); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
     const bg=getComputedStyle(card).backgroundColor; const body=getComputedStyle(document.body).backgroundColor;
