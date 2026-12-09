@@ -166,6 +166,13 @@ html{overflow-anchor:none}
 .ntsnap:hover{border-color:var(--nc)}
 .dpcert{font-size:.84rem;background:var(--brass-soft);border-radius:8px;padding:4px 8px;margin:0 0 6px!important}
 @media(max-width:600px){#natalOut .ntcard{font-size:.98rem}.ovcols{grid-template-columns:1fr!important}.pggrid{grid-template-columns:1fr}}
+#natalOut .ntcard>.pggrid,#natalOut .ntcard>.ovcols{margin:8px 16px 0!important}
+.pglist{list-style:none;margin:4px 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pglist li{display:flex;gap:6px;align-items:flex-start;border-left:3px solid var(--c,var(--line));padding-left:8px;line-height:1.5}
+.urdialwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start;margin:8px 16px 0}
+@media(max-width:800px){.urdialwrap{grid-template-columns:1fr}}
+.urtbl{font-size:.86rem;width:100%}.urtbl td,.urtbl th{padding:3px 8px}
+.pdfroot .urdialwrap{grid-template-columns:330px 1fr;margin:6px 0 0}
 .pgline{position:relative;height:130px;margin:4px 6px 10px}
 .pgseg{position:absolute;bottom:0;height:22px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;font-size:.72rem;color:var(--muted);text-align:center;line-height:20px;overflow:hidden}
 .pgseg.alt{background:var(--sky)}
@@ -349,6 +356,7 @@ footer p{margin:4px 0}
     <label class="field">เขตเวลา (UTC+)<input type="number" id="nTz" value="7" step="any" min="-12" max="14"></label>
     <label class="field">เพศ (ไม่บังคับ)<select id="nSex"><option value="">ไม่ระบุ</option><option value="M">ชาย</option><option value="F">หญิง</option></select></label>
     <label class="field">เบอร์โทร (ไม่บังคับ)<input type="tel" id="nPhone" inputmode="tel" autocomplete="off" placeholder="08x-xxx-xxxx" style="width:9.5em"></label>
+    <label class="field">สำนักการอ่านดวง<select id="nSchool" title="มาตรฐาน = แบบที่ใช้อยู่เดิม · ยูเรเนียน = สำนักฮัมบูร์ก ตามแนวทางของ myhora.com"><option value="std" selected>มาตรฐาน (ไทย/สากล)</option><option value="uran">ยูเรเนียน (ฮัมบูร์ก) แบบ myhora</option></select></label>
     <label class="field">ระบบราศี (ดวงคน)<select id="nZod" title="โหรไทยใช้แบบนิรายนะ ถ้าเทียบกับดวงที่เคยดูกับหมอดูไทย ให้ใช้แบบไทย"><option value="sid" selected>แบบไทย (นิรายนะ)</option><option value="trop">แบบสากล (สายนะ)</option></select></label>
     <label class="field">ระบบเรือน<select id="nHsys"><option value="whole">ตามราศี (แบบไทย)</option><option value="equal">เท่ากันจากลัคนา</option></select></label>
     <label class="field">ลัคนา (กำหนดเอง)<select id="nAscFix" title="ถ้าอาจารย์หรือตำราให้ลัคนาต่างจากที่คำนวณ เลือกราศีลัคนาที่นี่"><option value="">ตามที่คำนวณ</option><option value="0">เมษ</option><option value="1">พฤษภ</option><option value="2">เมถุน</option><option value="3">กรกฎ</option><option value="4">สิงห์</option><option value="5">กันย์</option><option value="6">ตุลย์</option><option value="7">พิจิก</option><option value="8">ธนู</option><option value="9">มังกร</option><option value="10">กุมภ์</option><option value="11">มีน</option></select></label>
@@ -608,7 +616,7 @@ function geoLon(k, date){
   return AE.Ecliptic(AE.GeoVector(k, date, true)).elon;
 }
 function ayanamsa(date){ const jd = date.getTime()/DAY + 2440587.5; return 23.853 + (jd-2451545)/365.25*0.013969; }
-const zMode = () => { const s=$("natalSec"), n=$("nZod"); return s&&!s.hidden&&n? n.value : $("zodiac").value; };
+const zMode = () => { const s=$("natalSec"), n=$("nZod"); const nat=s&&!s.hidden; if(nat&&typeof ZOVR!=="undefined"&&ZOVR) return ZOVR; return nat&&n? n.value : $("zodiac").value; };
 const sideLon = (lon, date) => zMode()==="sid" ? wrap360(lon - ayanamsa(date)) : lon;
 
 function snapshot(date){
@@ -1167,7 +1175,7 @@ function plMarketHtml(k, S){
   if(!act.length) return `<p class="muted">ตอนนี้ดาว${BODIES[BI[k]].th}ไม่ได้ทำสัญญาณที่ระบบทดสอบไว้ (ถอยหลัง หยุดนิ่ง ย้ายราศี หรือทำมุมภายใน 3°) จึงไม่มีผลต่อคำทำนายราคาในช่วงนี้</p>`;
   let missing=false;
   const rows=VIS.map(a=>{ const M=FC_CACHE[fcKey(a,h)]; if(!M){ missing=true; return ""; }
-    let sc=0, wsum=0; const chips=act.map(({s,j})=>{ const st=M.full[j]; if(!st) return ""; const w=sigWeight(s)*orbFactor(s,d)*reliab(st.p); sc+=st.d*w; wsum+=w; const pc=(Math.exp(st.d)-1)*100; return `<span class="mk ${Math.abs(pc)<0.5?"flat":pc>0?"up":"down"}">${esc(signalName(s))} ${pc>0?"+":""}${pc.toFixed(1)}%</span>`; }).join(" ");
+    let sc=0, wsum=0; const chips=act.map(({s,j})=>{ const st=M&&M.full?M.full[j]:null; if(!st) return ""; const w=sigWeight(s)*orbFactor(s,d)*reliab(st.p); sc+=st.d*w; wsum+=w; const pc=(Math.exp(st.d)-1)*100; return `<span class="mk ${Math.abs(pc)<0.5?"flat":pc>0?"up":"down"}">${esc(signalName(s))} ${pc>0?"+":""}${pc.toFixed(1)}%</span>`; }).join(" ");
     const pc=(Math.exp(sc)-1)*100; const cls=Math.abs(pc)<0.3?"flat":pc>0?"up":"down"; const tr=trustOf(M.oos);
     return `<div class="plmk"><span class="plmkeye" title="${tr.ok?"ภาพรวมของดาวทั้งระบบพอเชื่อได้บ้าง":"ภาพรวมของดาวทั้งระบบยังเชื่อไม่ได้"}">${tr.ok?EYE_OPEN:EYE_SHUT}</span><b style="color:${assetColor(a.key)}">${esc(fcName(a))}</b> <span class="fcpred ${cls}">ดาว${BODIES[BI[k]].th}ทำนาย: ${cls==="flat"?"ทรงตัว":cls==="up"?"ขึ้น":"ลง"}</span><div class="mks">${chips||'<span class="muted">ไม่มีข้อมูลพอ</span>'}</div></div>`; }).join("");
   return `<p>สัญญาณของดาวนี้ที่ทำงานอยู่: ${act.map(x=>esc(signalName(x.s))).join(" · ")}</p>${rows}${missing?`<p class="muted">บางสินทรัพย์ยังคำนวณสถิติไม่เสร็จ ลองคลิกดาวอีกครั้งในอีกสักครู่</p>`:""}<p class="note">ตัวเลขคือผลตอบแทนเฉลี่ยที่ต่างจากปกติใน ${h} วันทำการถัดมาเมื่อเคยเกิดสัญญาณนี้ในอดีต รวมกันตามน้ำหนักดาว ลูกตาฟ้าคือภาพรวมพอเชื่อได้ ลูกตาเทาคือยังเชื่อไม่ได้</p>`;
@@ -1861,7 +1869,7 @@ async function drawForecast(){
       <div class="fcgrid">`;
     VIS.forEach(a=>{
       const M=FC_CACHE[fcKey(a,h)];
-      const contrib=[]; specs.forEach((s,j)=>{ const st=M.full[j]; if(act[j]&&st){ const w=sigWeight(s)*orbFactor(s,d); contrib.push({s,st,w,c:st.d*reliab(st.p)*w}); } });
+      const contrib=[]; specs.forEach((s,j)=>{ const st=M&&M.full?M.full[j]:null; if(act[j]&&st){ const w=sigWeight(s)*orbFactor(s,d); contrib.push({s,st,w,c:st.d*reliab(st.p)*w}); } });
       const score=contrib.reduce((t,x)=>t+x.c,0); contrib.sort((x,y)=>Math.abs(y.c)-Math.abs(x.c));
       const tr=trustOf(M.oos); const pc=(Math.exp(score)-1)*100;
       const lean = Math.abs(pc)<0.5 ? "ดาวเป็นกลาง ไม่เอียงไปทางไหน" : `ดาวเอียง${pc>0?"ขึ้น":"ลง"}${Math.abs(pc)<2?"เล็กน้อย":Math.abs(pc)<6?"":"ค่อนข้างแรง"}`;
@@ -2455,7 +2463,7 @@ function drawNatalWheel(N0, tr){
 function natalInput(){
   const pl=$("nPlace").value; let lat=+$("nLat").value, lon=+$("nLon").value;
   if(pl!=="custom"){ const p=PLACES.find(x=>x[0]===pl)||PLACES[0]; lat=p[1]; lon=p[2]; }
-  return {name:$("nName").value.trim(), date:fixBE($("nDate").value), time:$("nTime").value, hasTime:!$("nNoTime").checked && !!$("nTime").value, tz:+$("nTz").value, lat, lon, place:pl, hsys:$("nHsys").value, ascFix:$("nAscFix").value};
+  return {name:$("nName").value.trim(), date:fixBE($("nDate").value), time:$("nTime").value, hasTime:!$("nNoTime").checked && !!$("nTime").value, tz:+$("nTz").value, lat, lon, place:pl, hsys:$("nHsys").value, ascFix:isUran()?"":$("nAscFix").value};
 }
 const EXALT={Sun:0,Moon:1,Mercury:5,Venus:11,Mars:9,Jupiter:3,Saturn:6};
 function dignity(k,z){ const sg=Math.floor(z/30); if(!(k in EXALT)) return [0,""];
@@ -2488,6 +2496,170 @@ const NT_TIP={
 const HOUSE_PLAIN={6:"มักต้องแลกมาด้วยความเหนื่อยและงานหนัก",8:"มีขึ้นลงแรง เปลี่ยนแปลงกะทันหันได้",12:"มีรายจ่ายหรือการเสียสละแฝงอยู่ ต้องระวังเรื่องที่มองไม่เห็น"};
 const MAL_PLAIN={Mars:"อาจมีเรื่องร้อนใจหรือขัดแย้ง ใจร้อนเมื่อไรเสียหาย",Saturn:"ได้ผลช้า ต้องอดทนนานกว่าคนอื่นจึงเห็นผล",Rahu:"มีความอยากได้เกินตัว ระวังหลงไปกับสิ่งล่อใจ",Ketu:"มักเบื่อหรือไม่พอใจง่าย ระวังทิ้งของดีที่มีอยู่"};
 const BEN_PLAIN={Jupiter:"มีผู้ใหญ่หรือโชคคอยหนุน",Venus:"มีเสน่ห์และความราบรื่นช่วยให้ง่ายขึ้น"};
+/* =====================================================================
+   v51 Uranian (Hamburg school) reading mode, following the defaults of
+   myhora.com/astrology/uranian.aspx: tropical zodiac, true node, hard
+   aspects 0/45/90/135/180 on the 90° dial, midpoints (planetary pictures),
+   the 8 Witte/Sieggrün transneptunian points, solar-arc directions.
+   ===================================================================== */
+var ZOVR=null;   // zodiac override while the Uranian reading is shown (always tropical)
+const isUran=()=>(document.getElementById("nSchool")||{}).value==="uran";
+/* Witte/Sieggrün hypothetical planets, Swiss Ephemeris seorbel.txt (J1900 elements, refined by J. Neely):
+   mean anomaly, semi-axis AU, e, arg. perihelion, node, inclination. Checked against Swiss Ephemeris: < 0.01° */
+const TNP_EL=[["Cupido",163.7409,40.99837,0.00460,171.4333,129.8325,1.0833],["Hades",27.6496,50.66744,0.00245,148.1796,161.3339,1.0500],["Zeus",165.1232,59.21436,0.00120,299.0440,0,0],["Kronos",169.0193,64.81690,0.00305,208.8801,0,0],["Apollon",138.0533,70.29949,0,0,0,0],["Admetos",351.3350,73.62765,0,0,0,0],["Vulcanus",55.8983,77.25568,0,0,0,0],["Poseidon",165.5163,83.66907,0,0,0,0]];
+function tnpLon(i,date){ const [,M0,a,e,w,O,inc]=TNP_EL[i], R=Math.PI/180; const jd=date.getTime()/DAY+2440587.5, d=jd-2415020.0;
+  let M=((M0+0.9856076686/Math.pow(a,1.5)*d)%360)*R, E=M; for(let k=0;k<8;k++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  const v=2*Math.atan2(Math.sqrt(1+e)*Math.sin(E/2),Math.sqrt(1-e)*Math.cos(E/2)), r=a*(1-e*Math.cos(E)), u=v+w*R, o=O*R, ii=inc*R;
+  const x=r*(Math.cos(o)*Math.cos(u)-Math.sin(o)*Math.sin(u)*Math.cos(ii)), y=r*(Math.sin(o)*Math.cos(u)+Math.cos(o)*Math.sin(u)*Math.cos(ii)), z=r*Math.sin(u)*Math.sin(ii);
+  const T=(jd-2451545)/36525, pA=t=>(5029.0966*t+1.11113*t*t)/3600; const lon=Math.atan2(y,x)+(pA(T)-pA(-1))*R, lat=Math.asin(z/r);
+  const t=AE.MakeTime(date); const ev=AE.RotateVector(AE.Rotation_EQJ_ECT(t), AE.HelioVector(AE.Body.Earth,t));
+  return wrap360(Math.atan2(r*Math.cos(lat)*Math.sin(lon)-ev.y, r*Math.cos(lat)*Math.cos(lon)-ev.x)/R); }
+/* factors: key, Thai name, dial label, colour, life area (as the thing that is hit), keyword (as the thing that acts), tone */
+const UR_F={
+  AR:["จุดเมษ","AR","#c9a227","สังคม โลกภายนอก และชื่อเสียง","เรื่องที่คนทั่วไปเห็น",0],
+  MC:["เมอริเดียน","MC","#e8b75c","ตัวตน จิตใจ และเป้าหมายชีวิต","ความตั้งใจของตัวเอง",0],
+  ASC:["ลัคนา","AS","#e8b75c","คนรอบตัวและสภาพแวดล้อม","คนรอบตัว",0],
+  Sun:["อาทิตย์","☉","#e9a21a","ร่างกาย พลังชีวิต และผู้ชายในชีวิต (พ่อ สามี)","พลังชีวิต",0],
+  Moon:["จันทร์","☽","#9aa6bf","จิตใจ อารมณ์ และผู้หญิงในชีวิต (แม่ ภรรยา)","อารมณ์",0],
+  Node:["ราหู (จุดโหนด)","☊","#8f8fb8","การคบหา การติดต่อ และการรวมกลุ่ม","การพบปะผู้คน",0],
+  Mercury:["พุธ","☿","#2fa38a","ความคิด การเรียน การค้า","ความคิดและการติดต่อ",0],
+  Venus:["ศุกร์","♀","#e06a9a","ความรักและความสุข","ความรักและความสุข",1],
+  Mars:["อังคาร","♂","#e0533b","การลงมือและการต่อสู้","ความเร่งรีบและแรงปะทะ",-.5],
+  Jupiter:["พฤหัส","♃","#d08a2c","โชคและความสำเร็จ","โชคและการขยายตัว",1],
+  Saturn:["เสาร์","♄","#8a7d5c","ภาระและความรับผิดชอบ","ความล่าช้าและการแยกจาก",-1],
+  Uranus:["ยูเรนัส","♅","#3fa2e6","การเปลี่ยนแปลง","การเปลี่ยนแปลงกะทันหัน",0],
+  Neptune:["เนปจูน","♆","#5b7fd6","ความฝันและจิตวิญญาณ","ความไม่ชัดเจนและความผิดหวัง",-1],
+  Pluto:["พลูโต","♇","#9b4fb0","อำนาจและการเปลี่ยนแปลงใหญ่","แรงกดดันมหาศาล",0],
+  Cupido:["คิวปิโด","Cu","#e0457b","ครอบครัว คู่ครอง และหมู่คณะ","ครอบครัว คู่ครอง และศิลปะ",1],
+  Hades:["ฮาเดส","Ha","#6b6b7f","ความเสื่อม อดีต และสิ่งที่ซ่อนอยู่","ความเสื่อม ความเจ็บป่วย และเรื่องเก่า",-1],
+  Zeus:["ซูส","Ze","#e2553b","การสร้างสรรค์และการนำ","พลังสร้างสรรค์และการเป็นผู้นำ",0],
+  Kronos:["โครนอส","Kr","#4f63d9","ตำแหน่งสูงและความเชี่ยวชาญ","อำนาจ ตำแหน่ง และผู้มีอำนาจ",1],
+  Apollon:["อพอลลอน","Ap","#1f9d63","ความกว้างขวางและความสำเร็จ","ความสำเร็จ การค้า และความมั่งคั่ง",1],
+  Admetos:["แอดเมทอส","Ad","#8a6a3a","ความหยุดนิ่ง ที่ดิน และการสิ้นสุด","ความหยุดชะงักและการสิ้นสุด",-1],
+  Vulcanus:["วัลคานุส","Vu","#c4462b","พลังมหาศาล","พลังที่แรงจนห้ามไม่อยู่",0],
+  Poseidon:["โพไซดอน","Po","#2c9fc4","ปัญญาและความจริง","ปัญญา ความจริง และจิตวิญญาณ",1]
+};
+const UR_PERSONAL=["AR","MC","ASC","Sun","Moon","Node"];
+/* well-known planetary pictures (own plain-Thai wording of the usual Hamburg-school meaning) */
+const UR_PAIR={
+  "Sun/Moon":"ชีวิตคู่และความสมดุลระหว่างกายกับใจ","Venus/Cupido":"ความรัก การแต่งงาน และศิลปะ","Cupido/Venus":"ความรัก การแต่งงาน และศิลปะ","Sun/Cupido":"การมีครอบครัวและการแต่งงานของผู้ชาย","Moon/Cupido":"ครอบครัวอบอุ่นและการแต่งงานของผู้หญิง",
+  "Node/Cupido":"การรวมกลุ่ม การแต่งงาน และสังคมเพื่อนฝูง","Venus/Jupiter":"โชคดีทั้งเรื่องรักและเงิน","Jupiter/Apollon":"ความสำเร็จใหญ่และความมั่งคั่ง","Jupiter/Kronos":"ได้ตำแหน่งสูงหรือผู้ใหญ่หนุน","Apollon/Kronos":"ความสำเร็จระดับสูงสุดในวงการ",
+  "Sun/Kronos":"เป็นผู้นำ มีอำนาจตัดสินใจ","MC/Kronos":"เป็นหัวหน้าหรือผู้เชี่ยวชาญ","Mercury/Apollon":"ค้าขายและการสื่อสารประสบความสำเร็จ","Mercury/Kronos":"ความคิดระดับผู้เชี่ยวชาญ","Venus/Apollon":"ศิลปะหรือความรักที่กว้างขวางเป็นที่รู้จัก",
+  "Jupiter/Poseidon":"ความสำเร็จทางปัญญาหรือศาสนา","Mars/Zeus":"พลังลงมือสูงมาก ระวังไฟและเครื่องจักร","Sun/Zeus":"มีพลังสร้างสรรค์และความเป็นผู้นำ","Kronos/Zeus":"ผู้นำที่ลงมือเองและสั่งการเก่ง","Venus/Zeus":"แรงดึงดูดทางกายและความใคร่สูง",
+  "Saturn/Hades":"ความเจ็บป่วยเรื้อรังหรือความทุกข์ยาวนาน","Mars/Saturn":"การหยุดชะงักฉับพลัน อุบัติเหตุ หรือการสูญเสีย","Mars/Uranus":"อุบัติเหตุ การผ่าตัด หรือเหตุกะทันหัน","Neptune/Hades":"เรื่องลึกลับ ถูกหลอก หรือโรคที่หาสาเหตุยาก","Hades/Admetos":"ความเสื่อมที่ค่อย ๆ เกิดเป็นเวลานาน",
+  "Cupido/Hades":"ปัญหาในครอบครัวหรือเรื่องเก่าในบ้าน","Sun/Saturn":"ร่างกายอ่อนล้า หรือการแยกจากผู้ชายในชีวิต","Moon/Saturn":"ความเหงา ความเศร้า หรือการแยกจากผู้หญิงในชีวิต","Venus/Saturn":"รักที่ต้องอดทน รอคอย หรือแยกจาก","Mars/Neptune":"พลังลดลง เหนื่อยง่าย หรือถูกหลอก",
+  "Sun/Hades":"สุขภาพต้องดูแล โดยเฉพาะโรคเรื้อรัง","Moon/Hades":"อารมณ์หม่นหมองหรือปัญหาของผู้หญิงในบ้าน","Mars/Hades":"ความโหดร้ายหรือการบาดเจ็บ ต้องระวังความรุนแรง","Saturn/Admetos":"ความล่าช้าหนักและการต้องอดทนยาวนาน","Jupiter/Saturn":"การเปลี่ยนทางชีวิต ได้อย่างหนึ่งต้องเสียอย่างหนึ่ง",
+  "Mercury/Uranus":"คิดเร็ว ไอเดียแปลกใหม่","Venus/Mars":"ความรักที่ร้อนแรง","Moon/Venus":"ความรักที่อ่อนโยน","Uranus/Kronos":"ได้ตำแหน่งหรืออำนาจแบบไม่คาดคิด","Jupiter/Uranus":"โชคแบบฉับพลัน","Vulcanus/Kronos":"อำนาจที่ยิ่งใหญ่มาก","Apollon/Poseidon":"ความรู้กว้างไกลและเป็นที่ยอมรับ","Admetos/Cupido":"ครอบครัวที่ยั่งยืนหรือผูกพันกับที่ดิน"
+};
+const UR_EV={Sun:"มีพลังและได้รับการยอมรับ",Moon:"อารมณ์และเรื่องในบ้านเปลี่ยน",MC:"จุดเปลี่ยนของเป้าหมายชีวิต",ASC:"เปลี่ยนที่อยู่หรือสภาพแวดล้อม",Node:"พบคนสำคัญหรือได้เข้ากลุ่มใหม่",Mercury:"มีข่าวสาร สัญญา การเรียน หรือการเดินทาง",Venus:"มีความรักและความสุข",Mars:"เร่งรีบ ขัดแย้ง หรือต้องระวังอุบัติเหตุ",Jupiter:"มีโชคและความสำเร็จ",Saturn:"มีภาระ ความเหนื่อย หรือการแยกจาก",Uranus:"มีการเปลี่ยนแปลงกะทันหัน",Neptune:"สับสน ผิดหวัง หรืออ่อนแรง",Pluto:"ชีวิตพลิกครั้งใหญ่",Cupido:"แต่งงาน มีครอบครัว หรือเข้ากลุ่ม",Hades:"สูญเสีย เจ็บป่วย หรือเรื่องเก่ากลับมา",Zeus:"ลงมือสร้างสิ่งใหม่อย่างแรง",Kronos:"ได้ตำแหน่ง อำนาจ หรือผู้ใหญ่หนุน",Apollon:"ขยายงานและประสบความสำเร็จ",Admetos:"บางอย่างหยุดชะงักหรือสิ้นสุด",Vulcanus:"มีเหตุการณ์แรงที่เปลี่ยนชีวิต",Poseidon:"ได้ความรู้ ความจริงกระจ่าง"};
+const UR_EVTGT={MC:"ในเรื่องตัวเองและเป้าหมาย",ASC:"ในเรื่องคนรอบตัวและที่อยู่",Sun:"ในเรื่องร่างกายหรือผู้ชายในชีวิต",Moon:"ในเรื่องจิตใจหรือผู้หญิงในชีวิต",Node:"ในเรื่องการคบหาและความสัมพันธ์",AR:"ในเรื่องสังคมและชื่อเสียง"};
+const UR_TOPICS=[
+  {k:"work",ic:"work",t:"การงานและตำแหน่ง (ยูเรเนียน)",must:["Kronos","MC","Zeus","Saturn","Sun"],any:true,
+   good:"งานเด่น มีโอกาสได้ตำแหน่งหรือเป็นผู้เชี่ยวชาญ",bad:"งานมีแรงกดดัน ต้องอดทนกับอำนาจและความล่าช้า"},
+  {k:"money",ic:"money",t:"การเงินและทรัพย์ (ยูเรเนียน)",must:["Jupiter","Venus","Apollon","Admetos"],any:true,
+   good:"มีช่องทางให้เงินงอกเงย ได้จากความกว้างขวางและโชค",bad:"เงินมีช่วงชะงัก ต้องระวังการสูญเสียและการลงทุนที่ไม่ชัดเจน"},
+  {k:"love",ic:"love",t:"ความรักและครอบครัว (ยูเรเนียน)",must:["Cupido","Venus"],any:true,
+   good:"ความรักและครอบครัวเป็นจุดแข็ง มีคู่ที่ส่งเสริม",bad:"ความรักมีบททดสอบ ต้องระวังการแยกจากและความผิดหวัง"},
+  {k:"health",ic:"health",t:"สุขภาพและร่างกาย (ยูเรเนียน)",pair:[["Sun","Moon","ASC"],["Hades","Saturn","Neptune","Mars","Admetos","Uranus"]],
+   good:"ร่างกายค่อนข้างแข็งแรง ฟื้นตัวไว",bad:"มีจุดที่ต้องดูแลสุขภาพชัดเจน"},
+  {k:"luck",ic:"luck",t:"โชคและความสำเร็จใหญ่ (ยูเรเนียน)",must:["Jupiter","Apollon","Poseidon","Vulcanus"],any:true,
+   good:"มีโชคใหญ่และโอกาสขยายตัว",bad:"ความสำเร็จมาช้า ต้องสร้างด้วยตัวเอง"}
+];
+function uranCompute(N0){
+  const F=[]; const add=(k,lon)=>F.push({k,lon:wrap360(lon)});
+  add("AR",0); if(N0.asc!=null){ add("MC",N0.mc); add("ASC",N0.asc); }
+  N0.P.forEach(p=>{ if(p.k==="Ketu") return; add(p.k==="Rahu"?"Node":p.k, p.z); });
+  TNP_EL.forEach((el,i)=>add(el[0], tnpLon(i,N0.date)));
+  const pers=k=>UR_PERSONAL.includes(k);
+  const orbOf=(...ks)=>ks.some(pers)?1.5:1;
+  const d45=x=>{ const m=((x%45)+45)%45; return Math.min(m,45-m); };
+  const pics=[];
+  for(let a=0;a<F.length;a++) for(let b=a+1;b<F.length;b++){ const A=F[a], B=F[b]; if(A.k==="AR"&&B.k==="AR") continue;
+    const mid=wrap360(A.lon+wrap180(B.lon-A.lon)/2);
+    F.forEach(C=>{ if(C===A||C===B) return; const dist=d45(C.lon-mid), orb=orbOf(A.k,B.k,C.k); if(dist<=orb){
+      const w=(1-dist/orb)*(pers(C.k)?1.5:1)*(pers(A.k)||pers(B.k)?1.2:1); const ak=[A.k,B.k].filter(k=>!pers(k)); const tone=ak.length?ak.reduce((s,k)=>s+UR_F[k][5],0)/ak.length:UR_F[C.k][5];
+      pics.push({A:A.k,B:B.k,C:C.k,dist,w,tone}); } }); }
+  const asp=[]; for(let a=0;a<F.length;a++) for(let b=a+1;b<F.length;b++){ const A=F[a], B=F[b]; const orb=(pers(A.k)&&["MC","ASC"].includes(A.k))||(["MC","ASC"].includes(B.k))?2.5:2; const sep=Math.abs(wrap180(A.lon-B.lon)); const ang=[0,45,90,135,180].find(x=>Math.abs(sep-x)<=orb); if(ang!=null) asp.push({A:A.k,B:B.k,ang,off:Math.abs(sep-ang)}); }
+  pics.sort((p,q)=>q.w-p.w);
+  return {F,pics,asp};
+}
+const urN=k=>UR_F[k][0];
+function urPicTxt(p){ const key=`${p.A}/${p.B}`, key2=`${p.B}/${p.A}`; const known=UR_PAIR[key]||UR_PAIR[key2];
+  const area=UR_F[p.C][3]; const tail=p.tone>.3?"ส่วนใหญ่ให้ผลดี":p.tone<-.3?"ต้องระวัง":"มีทั้งได้และเสีย";
+  if(known) return `เรื่อง${area}: ${known}`;
+  const pp=[p.A,p.B].filter(k=>!UR_PERSONAL.includes(k));   // a personal point in the pair just means "the whole life"
+  const act=pp.length?pp.map(k=>UR_F[k][4]).join(" ร่วมกับ"):`${UR_F[p.A][4]}และ${UR_F[p.B][4]}`;
+  return `เรื่อง${area}: ${act} (${tail})`; }
+const urFormula=p=>`${urN(p.A)}/${urN(p.B)} = ${urN(p.C)}`;
+function urSolarArc(N0,U){
+  const sun0=N0.P.find(p=>p.k==="Sun").z; const arcAt=age=>wrap360(geoLon("Sun",new Date(N0.date.getTime()+age*DAY))-sun0);
+  const ages=[]; for(let a=0;a<=91;a++) ages.push(arcAt(a)); for(let a=1;a<ages.length;a++) if(ages[a]<ages[a-1]-180) ages[a]+=360;
+  const ageOf=arc=>{ for(let a=1;a<ages.length;a++) if(ages[a]>=arc) return a-1+(arc-ages[a-1])/(ages[a]-ages[a-1]); return null; };
+  const dir=U.F.filter(f=>f.k!=="AR"), tgt=U.F.filter(f=>UR_PERSONAL.includes(f.k));
+  const ev=[];
+  dir.forEach(X=>tgt.forEach(Y=>{ if(X.k===Y.k) return; let base=((Y.lon-X.lon)%45+45)%45;
+    for(let arc=base;arc<=ages[ages.length-1];arc+=45){ if(arc<.3) continue; const ang=wrap360(X.lon+arc-Y.lon); const angR=Math.round(ang/45)*45%360; const age=ageOf(arc); if(age==null) continue;
+      const wt=[0,180].includes(angR)?1:[90,270].includes(angR)?.85:.6; const tone=UR_F[X.k][5]; const imp=(["Sun","Moon","MC","ASC"].includes(Y.k)?1.2:1)*(UR_PERSONAL.includes(X.k)?.8:1)*wt;
+      ev.push({X:X.k,Y:Y.k,age,ang:angR,imp,tone,txt:`${UR_EV[X.k]} ${UR_EVTGT[Y.k]}`}); } }));
+  ev.sort((a,b)=>a.age-b.age); return ev;
+}
+function urDialSvg(U){ const cs=getComputedStyle(document.body); const v=n=>(cs.getPropertyValue(n)||"").trim()||"#888";
+  const W=360, c=W/2, r=150; let s=`<svg class="urdial" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="100%" style="max-width:420px;display:block;margin:0 auto">`;
+  s+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${v("--line")}" stroke-width="1.5"/><circle cx="${c}" cy="${c}" r="${r-40}" fill="none" stroke="${v("--line")}"/>`;
+  for(let d=0;d<90;d++){ const a=(d*4-90)*Math.PI/180, l=d%5===0?10:4; s+=`<line x1="${(c+r*Math.cos(a)).toFixed(1)}" y1="${(c+r*Math.sin(a)).toFixed(1)}" x2="${(c+(r-l)*Math.cos(a)).toFixed(1)}" y2="${(c+(r-l)*Math.sin(a)).toFixed(1)}" stroke="${v("--muted")}" stroke-width="${d%5===0?1:.5}"/>`;
+    if(d%15===0){ s+=`<text x="${(c+(r+14)*Math.cos(a)).toFixed(1)}" y="${(c+(r+14)*Math.sin(a)).toFixed(1)}" font-size="10" fill="${v("--muted")}" text-anchor="middle" dominant-baseline="central">${d}°</text>`; } }
+  const pts=U.F.map(f=>({f,a:(f.lon%90)*4})).sort((x,y)=>x.a-y.a); const disp=pts.map(p=>p.a);
+  for(let it=0;it<60;it++) for(let j=0;j<disp.length;j++){ const k=(j+1)%disp.length; const dd=wrap360(disp[k]-disp[j]); if(dd<11){ disp[j]-=(11-dd)/2; disp[k]+=(11-dd)/2; } }
+  pts.forEach((p,j)=>{ const [,lab,col]=UR_F[p.f.k]; const a=(p.a-90)*Math.PI/180, b=(disp[j]-90)*Math.PI/180;
+    s+=`<line x1="${(c+(r-12)*Math.cos(a)).toFixed(1)}" y1="${(c+(r-12)*Math.sin(a)).toFixed(1)}" x2="${(c+(r-26)*Math.cos(b)).toFixed(1)}" y2="${(c+(r-26)*Math.sin(b)).toFixed(1)}" stroke="${col}" stroke-width="1"/><circle cx="${(c+(r-12)*Math.cos(a)).toFixed(1)}" cy="${(c+(r-12)*Math.sin(a)).toFixed(1)}" r="2.2" fill="${col}"/>`;
+    s+=`<text x="${(c+(r-33)*Math.cos(b)).toFixed(1)}" y="${(c+(r-33)*Math.sin(b)).toFixed(1)}" font-size="${lab.length>1?10:13}" font-weight="700" fill="${col}" text-anchor="middle" dominant-baseline="central">${lab}</text>`; });
+  s+=`<text x="${c}" y="${c-6}" font-size="12" fill="${v("--ink")}" text-anchor="middle">จาน 90°</text><text x="${c}" y="${c+10}" font-size="9.5" fill="${v("--muted")}" text-anchor="middle">ดาวที่ตรงกันในจานนี้ = ทำมุมแข็งต่อกัน</text></svg>`;
+  return s; }
+function uranCards(N0){
+  const U=uranCompute(N0); const who=N0.inp.name?esc(N0.inp.name):"เจ้าชะตา"; const nowAge=ageAt(N0,Date.now()/DAY).y; const yr=a=>YR(new Date(N0.date.getTime()+a*365.2422*DAY).getUTCFullYear());
+  const hasT=N0.asc!=null; const sure=natalCert(N0).ok;
+  const card=(k,ic,title,body,det,wide)=>`<div class="rd ntcard${wide?" ntwide":""}" data-sec="${k}" style="${ntStyle(ic)}">${ntHead(title,k,ic)}${body}${det?`<details class="stardet" data-k="${k}"${starDetOpen().includes(k)?" open":""}><summary>ดูข้อมูลดาว</summary>${det}</details>`:""}</div>`;
+  const picLi=p=>`<li style="--c:${p.tone>.3?"var(--up)":p.tone<-.3?"var(--down)":"var(--brass)"}"><div><b>${urPicTxt(p)}</b><br><span class="muted mono" style="font-size:.8rem">${urFormula(p)} · ห่าง ${p.dist.toFixed(2)}°</span></div></li>`;
+  const out=[];
+  // overview: which factors are hit most (the "theme" of the chart)
+  const hit={}; U.pics.slice(0,60).forEach(p=>[p.A,p.B,p.C].forEach(k=>{ if(!UR_PERSONAL.includes(k)) hit[k]=(hit[k]||0)+p.w; }));
+  const top=Object.entries(hit).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+  const best=U.pics.filter(p=>p.tone>.3).slice(0,3), hard=U.pics.filter(p=>p.tone<-.3).slice(0,3);
+  out.push(card("urov","sum","ภาพรวมดวงแบบยูเรเนียน (สำนักฮัมบูร์ก)",
+    `<p class="ovhead">ดาวที่คุมดวงของ${who}มากที่สุดคือ <b>${top.map(urN).join(", ")}</b> ชีวิตจึงหมุนรอบเรื่อง${top.map(k=>UR_F[k][4]).join(" / ")}</p>
+     <div class="ovcols"><div><b class="up">ภาพดาวที่ให้ผลดีที่สุด</b><ul class="pglist">${best.map(picLi).join("")||"<li>ไม่มีภาพดาวด้านดีที่แคบมาก</li>"}</ul></div><div><b class="down">ภาพดาวที่ต้องระวังที่สุด</b><ul class="pglist">${hard.map(picLi).join("")||"<li>ไม่มีภาพดาวด้านร้ายที่แคบมาก</li>"}</ul></div></div>
+     ${!hasT?`<p class="dpcert">⚠️ ไม่ทราบเวลาเกิด จึงไม่มีเมอริเดียนและลัคนา ซึ่งเป็นจุดสำคัญที่สุดของวิชานี้ คำอ่านจึงไม่ครบ</p>`:!sure?`<p class="dpcert">⚠️ ${DP_CERT||"เวลาเกิดมีผลมาก"} (วิชานี้ใช้เมอริเดียนเป็นหลัก เวลาเกิดคลาด 4 นาที เมอริเดียนเลื่อนราว 1°)</p>`:""}
+     <p class="muted dpnote">ภาพดาว (planetary picture) คือดาว 3 ดวงที่จุดกึ่งกลางของสองดวงไปตรงกับดวงที่สาม เขียนแบบ ก/ข = ค · อ่านตามแนวทางของ myhora.com: จักรราศีสายนะ ราหูจริง มุมแข็ง 0° 45° 90° 135° 180°</p>`,
+    `<p>พบภาพดาวทั้งหมด ${U.pics.length} ภาพ (ระยะวังกะ 1° และ 1.5° เมื่อมีจุดส่วนตัว) · มุมตรง ${U.asp.length} คู่ · ${U.asp.slice(0,12).map(a=>`${urN(a.A)}–${urN(a.B)} ${a.ang}°`).join(", ")}</p>`,true));
+  // dial + positions
+  const rows=U.F.map(f=>`<tr><td><b style="color:${UR_F[f.k][2]}">${UR_F[f.k][1]}</b> ${urN(f.k)}</td><td class="mono">${f.k==="AR"?"เมษ 0°00′":fmtDeg(f.lon)}</td><td class="mono num">${(f.lon%90).toFixed(2)}°</td></tr>`).join("");
+  out.push(card("urdial","asp","จาน 90° และตำแหน่งดาว (ดาวทิพย์ 8 ดวง)",
+    `<div class="urdialwrap">${urDialSvg(U)}<div class="tblwrap"><table class="urtbl"><thead><tr><th>ดาว/จุด</th><th>ตำแหน่ง (สายนะ)</th><th class="num">บนจาน 90°</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+     <p class="muted dpnote">ดาวทิพย์ (คิวปิโด ฮาเดส ซูส โครนอส อพอลลอน แอดเมทอส วัลคานุส โพไซดอน) เป็นดาวสมมุติตามตำราของอัลเฟรด วิตเตอ และฟรีดิช ซีกึน ไม่มีอยู่จริงทางดาราศาสตร์ ตำแหน่งคำนวณจากค่าวงโคจรชุดเดียวกับ Swiss Ephemeris (คลาดไม่เกิน 0.01°)</p>`,"",true));
+  // five topic cards
+  UR_TOPICS.forEach(T=>{ const inT=p=>{ const ks=[p.A,p.B,p.C]; if(T.pair) return ks.some(k=>T.pair[0].includes(k))&&ks.some(k=>T.pair[1].includes(k)); return ks.some(k=>T.must.includes(k)); };
+    const L=U.pics.filter(inT).slice(0,6); const sc=L.reduce((s,p)=>s+p.tone*p.w,0);
+    const lvl2=T.k==="health"?(L.length>=3&&L[0].w>1?3:L.length?2:1):(sc>1.2?0:sc>.3?1:sc>-.3?2:sc>-1.2?3:4);
+    const word=["เด่นมาก","ดี","กลาง ๆ","ต้องระวัง","อ่อน"][lvl2]; const sumTxt=lvl2<=1?T.good:lvl2>=3?T.bad:"มีทั้งด้านที่ส่งเสริมและด้านที่ต้องระวัง";
+    const ft=sure&&L.length>=4&&L[0].w>=1.5&&Math.abs(sc)>2.5?`<span class="ovtag">ฟันธง!</span> `:"";
+    out.push(card("ur-"+T.k,T.ic,T.t,
+      `<p><span class="evl ${LVL_CLS[lvl2]}">${word}</span> <b>${ft}${sumTxt}</b>${L[0]?`<br>เด่นที่สุด: ${urPicTxt(L[0])}`:""}</p>
+       ${L.length?`<div class="ntdeep"><b class="dph">ภาพดาวที่เกี่ยวข้อง (เรียงจากแรงที่สุด)</b><ul class="pglist">${L.map(picLi).join("")}</ul></div>`:`<p class="muted">ไม่มีภาพดาวที่แคบพอในเรื่องนี้ แปลว่าเรื่องนี้ไม่ใช่จุดเด่นหรือจุดอ่อนพิเศษของดวง</p>`}`,
+      `<p>นับเฉพาะภาพดาวที่มี${T.pair?`${T.pair[0].map(urN).join("/")} กับ ${T.pair[1].map(urN).join("/")}`:T.must.map(urN).join(", ")} · คะแนนรวม ${sc.toFixed(2)}</p>`)); });
+  // six personal points
+  const pts=UR_PERSONAL.filter(k=>U.F.some(f=>f.k===k)).map(k=>{ const L=U.pics.filter(p=>p.C===k).slice(0,2); return `<div class="pgcard"><div class="pghd"><b>${urN(k)}</b><small class="muted">${UR_F[k][3]}</small></div>${L.length?`<ul class="pglist">${L.map(picLi).join("")}</ul>`:`<p class="muted" style="margin:0">ไม่มีภาพดาวแคบที่จุดนี้</p>`}</div>`; }).join("");
+  out.push(card("urpts","asc","จุดส่วนตัว 6 จุด (เรือนชะตาแบบยูเรเนียน)",`<p class="muted" style="font-size:.86rem">วิชานี้ใช้ 6 จุดเป็นตัวแทนเรื่องหลักของชีวิต ดาวที่มาตรงจุดไหน บอกว่าเรื่องนั้นจะเป็นอย่างไร</p><div class="pggrid">${pts}</div>`,"",true));
+  // solar arc timeline
+  try{ const EV=urSolarArc(N0,U); const pick=(lo,hi,n)=>{ const c=EV.filter(e=>e.age>=lo&&e.age<hi&&e.imp>=.8).sort((a,b)=>b.imp-a.imp); const o=[]; c.forEach(e=>{ if(o.length<n&&!o.some(q=>Math.abs(q.age-e.age)<1.2)) o.push(e); }); return o.sort((a,b)=>a.age-b.age); };
+    const past=pick(Math.max(0,nowAge-25),nowAge,7), fut=pick(nowAge,nowAge+20,8);
+    const li=e=>`<li style="--c:${e.tone>.3?"var(--up)":e.tone<-.3?"var(--down)":"var(--brass)"}"><span class="pgic">${Math.floor(e.age)}</span><div><b>อายุ ${Math.floor(e.age)}–${Math.floor(e.age)+1} ปี</b> <span class="muted">(${ERA()} ${yr(Math.floor(e.age))})</span><br>${e.txt}</div></li>`;
+    out.push(card("urarc","tr","จังหวะชีวิตตามดวงโค้งสุริยยาตร์",`<p class="muted" style="font-size:.86rem">วิธีหลักของวิชานี้ใช้จับเวลา: ขยับดาวทุกดวงไปตามการเดินของดวงอาทิตย์หลังเกิด (ราว 1° ต่อ 1 ปี) เมื่อดาวที่ขยับไปตรงกับจุดส่วนตัวในดวงเกิด จะเกิดเหตุการณ์ของดาวนั้น</p>
+      <div class="pggrid"><div class="pgcard"><div class="pghd"><b>ที่ผ่านมา</b></div><ul class="pglist">${past.map(li).join("")||'<li class="muted">-</li>'}</ul></div><div class="pgcard"><div class="pghd"><b>ที่กำลังจะมา</b><span class="evl up">20 ปีข้างหน้า</span></div><ul class="pglist">${fut.map(li).join("")||'<li class="muted">-</li>'}</ul></div></div>`,
+      `<ul class="nlist">${past.concat(fut).map(e=>`<li>อายุ ${e.age.toFixed(1)}: ${urN(e.X)} (โค้ง) ทำมุม ${e.ang}° กับ ${urN(e.Y)} กำเนิด</li>`).join("")}</ul>`,true)); }catch(e){ console.error(e); }
+  out.push(card("urnote","notime","เกี่ยวกับโหมดยูเรเนียนนี้",`<ul class="nlist"><li>ทำตามค่าเริ่มต้นของ myhora: จักรราศีสายนะ ราหูจริง มุมแข็ง 5 แบบ ดาวทิพย์ 8 ดวง ศูนย์รังสี (จุดกึ่งกลาง) และโค้งสุริยยาตร์</li><li>ยังไม่ได้ทำ: ดาวทิพย์ครบ 22 ปัจจัยแบบ myhora (ทำ 8 ดวงหลัก), ทฤษฎีการสะท้อน (Antiscia), เรือนชะตา 6 ระบบแบบละเอียด, จานขนาดอื่นนอกจาก 90° และคำทำนายจากตำราของ myhora เอง (คำอ่านที่นี่เขียนใหม่จากความหมายพื้นฐานของดาวแต่ละดวง)</li><li>เวลาเกิดสำคัญมากในวิชานี้ เพราะเมอริเดียนขยับราว 1° ทุก 4 นาที</li></ul>`,""));
+  return out.join("");
+}
+
 /* ---------- v48 deep readings: diseases, top-3 careers, investment style, partner portrait, special yogas + body marks ---------- */
 const DP_C7=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn"], DP_OUTER=["Uranus","Neptune","Pluto"];
 const DP_SIGN_BODY=["ศีรษะ ใบหน้า สมอง","ใบหน้า ลำคอ ต่อมไทรอยด์","ไหล่ แขน มือ ปอด","หน้าอก กระเพาะอาหาร","หัวใจ หลังส่วนบน กระดูกสันหลัง","ลำไส้ ช่องท้อง","ไต หลังส่วนล่าง ผิวหนัง","อวัยวะเพศ กระเพาะปัสสาวะ ทวารหนัก","สะโพก ต้นขา ตับ","หัวเข่า กระดูก ข้อต่อ ฟัน","น่อง ข้อเท้า การไหลเวียนเลือด","เท้า ระบบน้ำเหลือง"];
@@ -2972,6 +3144,7 @@ function natalOverview(N0){
   return {html, det};
 }
 function drawNatal(){
+  ZOVR=isUran()?"trop":null; ["nZod","nAscFix","nHsys"].forEach(id=>{ const e=$(id); if(e) e.disabled=isUran(); });
   const inp=natalInput(); if(!inp.date){ $("natalOut").innerHTML=`<p class="note">กรอกวันเกิดเพื่อดูดวง</p>`; return; }
   try{ localStorage.setItem("mo-natal-v1", JSON.stringify({...inp, latRaw:$("nLat").value, lonRaw:$("nLon").value, sex:$("nSex").value, phone:$("nPhone").value.trim()})); }catch(e){}
   const N0=natalCompute(inp); LAST_N0=N0; const tr=natalTransits(N0); if(PLSEL.natal) setTimeout(()=>renderPlCard("natal"),0); if(PLSEL.map) setTimeout(()=>renderPlCard("map"),0);
@@ -3018,10 +3191,11 @@ function drawNatal(){
       h+=`<span class="${sid&&!N0.ascFixed?"on":""}"><span class="sys">${N0.ascFixed?"คำนวณ ":""}แบบไทย / อินเดีย (นิรายนะ)</span>ราศี${SIGNS[Math.floor(thai/30)]} ${fmtDeg(thai).replace(/^\S+\s/,"")}${near(thai)}</span><span class="${!sid&&!N0.ascFixed?"on":""}"><span class="sys">${N0.ascFixed?"คำนวณ ":""}แบบสากล / ตะวันตก (สายนะ)</span>ราศี${SIGNS[Math.floor(west/30)]} ${fmtDeg(west).replace(/^\S+\s/,"")}${near(west)}</span>`; }
     h+=N0.ascFixed?`<button type="button" id="ascClr">กลับไปใช้ลัคนาที่คำนวณ</button>`:`<button type="button" id="ascSw">${sid?"ดูแบบสากล":"ใช้แบบไทย (โหรไทยใช้แบบนี้)"}</button>`;
     h+=`<span class="muted" style="flex-basis:100%;font-size:.78rem">${A0!=null?`สองระบบห่างกันราว ${ay.toFixed(1)}° ลัคนาจึงต่างกันได้ 1 ราศี `:""}${N0.ascFixed?"ตำแหน่งดาวทุกดวงยังคำนวณจากดาราศาสตร์ ส่วนเรือนนับจากลัคนาที่กำหนดเอง":"หน้านี้อ่านดวงตามระบบที่ตัวหนา ถ้าอาจารย์ให้ลัคนาต่างจากนี้ เลือกได้ที่ช่อง \"ลัคนา (กำหนดเอง)\""}</span>`;
-    box.innerHTML=h; box.hidden=false;
+    box.innerHTML=h; box.hidden=isUran();
     if($("ascSw")) $("ascSw").onclick=()=>{ $("nZod").value=sid?"trop":"sid"; try{ savePrefs(); }catch(e){} drawNatal(); };
     if($("ascClr")) $("ascClr").onclick=()=>{ $("nAscFix").value=""; drawNatal(); }; } }catch(e){ console.error(e); }
   $("natalMeta").textContent = `เกิด ${thBirth(inp.date)} ${inp.hasTime?inp.time||"":"(ไม่ทราบเวลา)"} (UTC${inp.tz>=0?"+":""}${inp.tz}) · ละติจูด ${inp.lat.toFixed(2)} ลองจิจูด ${inp.lon.toFixed(2)} · ${zMode()==="sid"?"นิรายนะ (ลาหิรี)":"สายนะ"} · ${inp.hsys==="equal"?"เรือนเท่ากันจากลัคนา":"เรือนตามราศี (whole sign)"} · ราหู/เกตุใช้จุดโหนดจริงของดวงจันทร์ (true node)`;
+  if(isUran()){ try{ $("natalOut").innerHTML=uranCards(N0); }catch(e){ console.error(e); $("natalOut").innerHTML=`<p class="note">คำนวณแบบยูเรเนียนไม่สำเร็จ</p>`; } }
   try{ const tech=$("natalTech"); if(tech){ tech.innerHTML=""; ["asp","tr"].forEach(k=>{ const el=$("natalOut").querySelector(`.rd[data-sec="${k}"]`); if(el) tech.appendChild(el); }); } }catch(e){ console.error(e); }
   try{ ntDecorate(N0); }catch(e){ console.error(e); }
   setTimeout(()=>{ try{ drawNF(); }catch(e){ console.error(e); } },0);
@@ -3091,6 +3265,7 @@ function pdfBlocks(N0, full, extra){
   B.push(`<div class="pdfcover2"><div class="cv-top"><div class="eyebrow" style="color:#e9c27a">Natal reading · คำทำนายดวงชะตา</div><h1>${inp.name?esc(inp.name):"ดวงชะตาของคุณ"}</h1>
     <p>เกิด ${thBirth(inp.date)}${inp.hasTime&&inp.time?` เวลา ${inp.time} น.`:" (ไม่ทราบเวลาเกิด)"} · ${place}</p><p>อายุตอนนี้ ${ageTxt(N0,nowDay)} · ทำเอกสารเมื่อ ${thDate(Math.floor(nowDay))}</p></div>
     <div class="cv-body">${wheel?`<div class="cv-wheel">${pdfImg(wheel,300)}<p class="pdfsub" style="text-align:center;margin-top:4px">ผังดวงกำเนิด ตัวเลขในวงคือเรือน 1–12</p></div>`:""}<div class="cv-leg"><div class="cv-h">ตำแหน่งดาวตอนเกิด</div>${leg}</div></div></div>`);
+  if(isUran()){ out.querySelectorAll(".ntcard").forEach(el=>{ const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot").forEach(d=>d.remove()); const sv=el.querySelector("svg.urdial"); const cs=c.querySelector("svg.urdial"); if(sv&&cs){ const t=document.createElement("div"); t.innerHTML=pdfImg(sv,330); cs.replaceWith(t.firstChild); } c.classList.add("pdfcard"); B.push({html:c.outerHTML}); }); } else {
   B.push(`<div class="pdfov"><div class="cv-h">ภาพรวมดวงชะตา 5 ด้าน</div><div class="ovg">${over}</div><p class="pdfsub" style="margin:6px 0 0">ตำแหน่งดาวคำนวณจากข้อมูลดาราศาสตร์จริง แล้วอ่านความหมายตามตำราโหราศาสตร์ ใช้เป็นแนวทางและเพื่อความบันเทิง</p></div>`);
   { const ov=card("sum"); if(ov) B.push({html:ov}); try{ const ph=pastHtml(N0,true); if(ph) B.push({html:`<div class="rd ntcard pdfcard" style="${ntStyle("sum")}">${ph}</div>`}); }catch(e){ console.error(e); } }
   // ---- personality: 2-column rows
@@ -3099,6 +3274,7 @@ function pdfBlocks(N0, full, extra){
   NT_DEF.forEach((T,i)=>{ const h=card(T.k); if(h) B.push({br:i===0, html:(i===0?pdfBanner("areas"):"")+h}); });
   { const sp=card("spec"); if(sp) B.push({html:sp}); }
   const lk=card("lucky"); if(lk) B.push({html:lk});
+  }
   // ---- life chart, highlights, next 10 years
   const svg=document.querySelector("#lifeOut svg"); const Y=lifeCompute(N0); const nowAge=ageAt(N0,nowDay).y;
   if(svg) B.push({br:true, html:pdfBanner("life")+`<div class="pdfchart">${pdfImg(svg,PDF_W-PDF_PAD[1]-PDF_PAD[3]-10)}</div>`});
@@ -3796,6 +3972,7 @@ function initNatal(){
   ["nName","nDate","nTime","nNoTime","nTz","nPlace","nLat","nLon","nHsys","nShowTr","nSex"].forEach(id=>$(id).addEventListener("change",drawNatal));
   $("nAscFix").addEventListener("change",()=>{ if($("nAscFix").value!=="") $("nZod").value="sid"; try{ savePrefs(); }catch(e){} drawNatal(); });
   $("nZod").addEventListener("change",()=>{ try{ savePrefs(); }catch(e){} drawNatal(); });
+  $("nSchool").addEventListener("change",()=>{ try{ savePrefs(); }catch(e){} drawNatal(); });
   $("nPhone").addEventListener("change",()=>{ if($("nPhone").value.trim()){ try{ localStorage.setItem("mo-nftab-v1","phone"); }catch(e){} } drawNatal(); });
   $("evM").addEventListener("change",drawNatal);
   $("lifeView").addEventListener("change",()=>{ savePrefs(); if(LAST_N0) drawLife(LAST_N0); });
@@ -3813,7 +3990,7 @@ function togglePlay(){ const b=$("play"); if(playT){ clearInterval(playT); playT
 
 /* ---------- remember settings between visits ---------- */
 const PREF_KEY="mo-prefs-v1";
-const PREF_SELECTS=["nZod","cityPick","nPdfTheme","lifeView","nPdfOpt","era","tilt3d","fx3d","wvOn","wvTh","wvAsset","zodiac","speed","evM","mEvM","fcW","fcH","btAsset","btH","btMode","j2","t1","t2","scAsset","scH","scOrb"];
+const PREF_SELECTS=["nSchool","nZod","cityPick","nPdfTheme","lifeView","nPdfOpt","era","tilt3d","fx3d","wvOn","wvTh","wvAsset","zodiac","speed","evM","mEvM","fcW","fcH","btAsset","btH","btMode","j2","t1","t2","scAsset","scH","scOrb"];
 let prefsReady=false, prefT=null;
 function savePrefs(){
   if(!prefsReady) return; clearTimeout(prefT);
