@@ -152,6 +152,12 @@ html{overflow-anchor:none}
 .pdfap{font-size:11.5px;line-height:1.5;color:var(--ink)}.pdfap p,.pdfap ul{margin:2px 0 0;color:var(--muted)}
 .pdfend{margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
 .pdffoot{position:absolute;left:50px;right:50px;bottom:22px;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.ntdeep{margin:6px 6px 4px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-size:.92rem;line-height:1.6}
+.ntdeep .dph{display:block;margin:4px 0 2px;color:var(--nc)}.ntdeep .dph.up{color:var(--up)}.ntdeep .dph.down{color:var(--down)}
+.ntdeep p{margin:6px 0 0}.dplist{margin:2px 0 4px;padding-left:22px}.dplist li{margin:3px 0}.dpnote{font-size:.8rem}
+.dp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.dp2{grid-template-columns:1fr}}
+.ntdeep .ovtag{background:#d23f5f;font-weight:700}
+.pdfroot .ntdeep{background:var(--pcard);border-color:var(--pline)}
 .ntcard{border-left-width:4px!important;padding:0 0 4px 0!important;border-radius:0 10px 10px 0;background:linear-gradient(90deg,var(--nct),transparent 70%) 0 0/100% 46px no-repeat}
 .ntcard>p,.ntcard>details,.ntcard>ul,.ntcard>.note{margin-left:14px!important;margin-right:6px}
 .nthead{display:flex;align-items:center;gap:10px;padding:7px 10px 6px 12px;margin:0 0 4px!important}
@@ -2454,8 +2460,285 @@ const NT_TIP={
 const HOUSE_PLAIN={6:"มักต้องแลกมาด้วยความเหนื่อยและงานหนัก",8:"มีขึ้นลงแรง เปลี่ยนแปลงกะทันหันได้",12:"มีรายจ่ายหรือการเสียสละแฝงอยู่ ต้องระวังเรื่องที่มองไม่เห็น"};
 const MAL_PLAIN={Mars:"อาจมีเรื่องร้อนใจหรือขัดแย้ง ใจร้อนเมื่อไรเสียหาย",Saturn:"ได้ผลช้า ต้องอดทนนานกว่าคนอื่นจึงเห็นผล",Rahu:"มีความอยากได้เกินตัว ระวังหลงไปกับสิ่งล่อใจ",Ketu:"มักเบื่อหรือไม่พอใจง่าย ระวังทิ้งของดีที่มีอยู่"};
 const BEN_PLAIN={Jupiter:"มีผู้ใหญ่หรือโชคคอยหนุน",Venus:"มีเสน่ห์และความราบรื่นช่วยให้ง่ายขึ้น"};
+/* ---------- v48 deep readings: diseases, top-3 careers, investment style, partner portrait, special yogas + body marks ---------- */
+const DP_C7=["Sun","Moon","Mercury","Venus","Mars","Jupiter","Saturn"], DP_OUTER=["Uranus","Neptune","Pluto"];
+const DP_SIGN_BODY=["ศีรษะ ใบหน้า สมอง","ใบหน้า ลำคอ ต่อมไทรอยด์","ไหล่ แขน มือ ปอด","หน้าอก กระเพาะอาหาร","หัวใจ หลังส่วนบน กระดูกสันหลัง","ลำไส้ ช่องท้อง","ไต หลังส่วนล่าง ผิวหนัง","อวัยวะเพศ กระเพาะปัสสาวะ ทวารหนัก","สะโพก ต้นขา ตับ","หัวเข่า กระดูก ข้อต่อ ฟัน","น่อง ข้อเท้า การไหลเวียนเลือด","เท้า ระบบน้ำเหลือง"];
+const DP_HOUSE_BODY=["ศีรษะ หน้าผาก","ใบหน้า ตาขวา ปาก","ลำคอ ไหล่ แขนขวา","หน้าอก","ท้องส่วนบน","เอว สะดือ","ท้องน้อย หลังส่วนล่าง","อวัยวะเพศ ก้นกบ","สะโพก ต้นขา","หัวเข่า","หน้าแข้ง ข้อเท้า แขนซ้าย","ฝ่าเท้า ตาซ้าย"];
+const DP_SYS={
+  head:["ศีรษะและไซนัส","ไมเกรน ปวดศีรษะเรื้อรัง ไซนัสอักเสบ","พักสายตาจากจอทุกชั่วโมง นอนให้ตรงเวลา ดื่มน้ำให้พอ"],
+  throat:["คอและต่อมไทรอยด์","ต่อมทอนซิลอักเสบ ไทรอยด์ผิดปกติ เจ็บคอ เสียงแหบ","ตรวจไทรอยด์เมื่อเหนื่อยง่ายผิดปกติ เลี่ยงของทอดของเย็นจัด"],
+  resp:["ปอดและทางเดินหายใจ","ภูมิแพ้อากาศ หลอดลมอักเสบ หอบหืด","เลี่ยงฝุ่นควันและบุหรี่ ใส่หน้ากากช่วงฝุ่น PM2.5"],
+  digest:["กระเพาะและลำไส้","กรดไหลย้อน โรคกระเพาะ ลำไส้แปรปรวน ท้องอืด","กินตรงเวลา ไม่กินแล้วนอนทันที ลดเผ็ด ลดกาแฟตอนท้องว่าง"],
+  heart:["หัวใจและหลอดเลือด","ความดันโลหิตสูง ไขมันอุดตันหลอดเลือด ใจสั่น","วัดความดันเป็นประจำ ลดเค็ม เดินเร็ววันละ 30 นาที"],
+  metab:["ตับและการเผาผลาญ","ไขมันพอกตับ เบาหวาน ไขมันในเลือดสูง น้ำหนักเกิน","ตรวจน้ำตาลและไขมันในเลือดทุกปี ลดหวาน ลดแอลกอฮอล์"],
+  kidney:["ไตและทางเดินปัสสาวะ","นิ่วในไต กระเพาะปัสสาวะอักเสบ ปวดหลังส่วนล่าง","ดื่มน้ำให้พอ อย่ากลั้นปัสสาวะ ลดเค็มและยาแก้ปวด"],
+  reprod:["ระบบสืบพันธุ์และฮอร์โมน","",""],
+  bone:["กระดูก ข้อ และฟัน","ข้อเข่าเสื่อม ปวดหลัง หมอนรองกระดูก ฟันผุ","คุมน้ำหนัก ยืดเหยียดทุกวัน นั่งหลังตรง ตรวจฟันทุก 6 เดือน"],
+  nerve:["ระบบประสาทและจิตใจ","เครียดสะสม นอนไม่หลับ วิตกกังวล ซึมเศร้า","มีเวลาพักใจทุกวัน ออกกำลังกาย นอนก่อนเที่ยงคืน และกล้าคุยกับผู้เชี่ยวชาญ"],
+  skin:["ผิวหนังและภูมิแพ้","ผื่นแพ้ ผิวหนังอักเสบ ลมพิษ แพ้อาหาร","สังเกตอาหารที่แพ้ ใช้ของใช้ที่อ่อนโยน ทาครีมกันแดด"],
+  eye:["ดวงตา","สายตาเสื่อมเร็ว ตาแห้ง ต้อ","ตรวจตาทุก 1–2 ปี ใส่แว่นกันแดด พักตาจากจอ"],
+  blood:["เลือดและการอักเสบ","ไข้สูง อักเสบติดเชื้อ ริดสีดวง โลหิตจาง","อย่าปล่อยแผลหรือไข้ไว้นาน กินผักผลไม้ ดื่มน้ำมาก ๆ"],
+  acc:["อุบัติเหตุและการผ่าตัด","บาดแผลจากของมีคม ไฟหรือน้ำร้อนลวก อุบัติเหตุบนถนน มีโอกาสต้องผ่าตัด","ขับรถไม่ใจร้อน ใส่หมวกกันน็อก ระวังของมีคมและเครื่องมือช่าง"],
+  circ:["การไหลเวียนและขา","เส้นเลือดขอด ขาบวม ตะคริว เท้าชา","อย่านั่งหรือยืนนาน ยกขาสูงก่อนนอน ใส่รองเท้าที่พอดี"]
+};
+const DP_SIGN_SYS=[["head","eye"],["throat","metab"],["resp","nerve"],["digest","resp"],["heart","bone"],["digest","nerve"],["kidney","skin"],["reprod","kidney"],["metab","circ"],["bone","skin"],["circ","heart"],["circ","skin"]];
+const DP_PL_SYS={Sun:["heart","eye","head"],Moon:["digest","nerve","reprod"],Mercury:["nerve","skin","resp"],Venus:["kidney","reprod","throat"],Mars:["acc","blood","head"],Jupiter:["metab","heart"],Saturn:["bone","nerve","circ"],Rahu:["skin","nerve","resp"],Ketu:["acc","skin","digest"],Uranus:["nerve","acc"],Neptune:["nerve","skin"],Pluto:["reprod","blood"]};
+const DP_JOBS=[
+  ["ผู้บริหาร ผู้จัดการ เจ้าของกิจการ",{Sun:1.2,Mars:.6,Jupiter:.4},[4,9],[10,1]],
+  ["ข้าราชการ งานราชการ รัฐวิสาหกิจ",{Sun:1,Saturn:.8,Jupiter:.3},[4,9],[10,6]],
+  ["ทหาร ตำรวจ งานรักษาความปลอดภัย",{Mars:1.3,Sun:.6,Saturn:.3},[0,7],[10,3]],
+  ["วิศวกร ช่างเทคนิค งานเครื่องจักร",{Mars:1,Saturn:.8,Mercury:.4},[0,9],[10,6]],
+  ["แพทย์ พยาบาล งานสาธารณสุข",{Mars:.7,Moon:.5,Jupiter:.5,Ketu:.4,Sun:.3},[7,11],[6,12]],
+  ["โปรแกรมเมอร์ ไอที นักวิเคราะห์ข้อมูล",{Mercury:1.2,Saturn:.5,Rahu:.6,Uranus:.6},[2,5,10],[3,6,11]],
+  ["นักบัญชี การเงิน งานตรวจสอบ",{Mercury:1,Saturn:.7,Jupiter:.5},[5,9],[2,6,11]],
+  ["นักลงทุน เทรดเดอร์ งานตลาดทุน",{Mercury:.7,Jupiter:.7,Rahu:.6,Mars:.4},[7,1],[2,5,8,11]],
+  ["ครู อาจารย์ วิทยากร ที่ปรึกษา",{Jupiter:1.3,Mercury:.5,Sun:.3},[8,11],[9,5]],
+  ["นักกฎหมาย งานยุติธรรม",{Jupiter:.9,Saturn:.7,Mercury:.4},[6,8],[9,10,7]],
+  ["นักเขียน สื่อมวลชน คอนเทนต์ครีเอเตอร์",{Mercury:1.2,Moon:.5,Venus:.3},[2,5],[3,5]],
+  ["ศิลปิน นักออกแบบ แฟชั่น ความงาม",{Venus:1.3,Moon:.4,Neptune:.5},[1,6,11],[5,10]],
+  ["นักแสดง นักร้อง งานบันเทิง",{Venus:1,Sun:.6,Moon:.5,Neptune:.4},[4,6],[5,1]],
+  ["ร้านอาหาร โรงแรม งานบริการ",{Moon:1,Venus:.8},[3,1],[4,6]],
+  ["ค้าขาย งานขาย ธุรกิจออนไลน์",{Mercury:1.1,Venus:.5,Mars:.4},[2,5],[7,11,3]],
+  ["อสังหาริมทรัพย์ ก่อสร้าง ที่ดิน",{Mars:.8,Saturn:.8,Moon:.4},[1,9,3],[4]],
+  ["นักวิจัย นักวิทยาศาสตร์ งานสืบสวน",{Saturn:.7,Ketu:.6,Mercury:.6,Pluto:.5},[7,10],[8,12]],
+  ["นักจิตวิทยา งานเยียวยา งานศาสนา",{Moon:.7,Jupiter:.7,Ketu:.6,Neptune:.6},[11,8,3],[12,9]],
+  ["งานต่างประเทศ การบิน ท่องเที่ยว นำเข้าส่งออก",{Rahu:1,Jupiter:.6,Moon:.3},[8,11],[9,12]],
+  ["นักกีฬา โค้ช งานฟิตเนส",{Mars:1.2,Sun:.6},[0,4],[1,5,6]],
+  ["เกษตร ฟาร์ม งานธรรมชาติ",{Moon:.7,Saturn:.7,Venus:.3},[1,3,5],[4]],
+  ["เภสัชกร เคมี ยาและอาหารเสริม",{Moon:.6,Neptune:.6,Rahu:.5,Mercury:.4},[11,7],[6,12]]
+];
+const DP_ASSET=[
+  ["ทองคำ",{Sun:1,Jupiter:1},[4,8],"ซื้อสะสมเป็นเงินกันชนของพอร์ต ถือยาว"],
+  ["หุ้นปันผล หุ้นใหญ่พื้นฐานดี",{Jupiter:1,Saturn:.8,Venus:.3},[1,9],"ซื้อสะสมรายเดือน (DCA) ถือยาว รับปันผล"],
+  ["หุ้นเติบโต หุ้นเทคโนโลยี",{Mercury:1,Rahu:.5,Uranus:.6},[2,5,10],"ถือกลางถึงยาว เลือกบริษัทที่เข้าใจธุรกิจจริง"],
+  ["คริปโตและสินทรัพย์ดิจิทัล",{Rahu:1,Uranus:1,Mars:.3,Mercury:.3},[10,7],"ใส่เงินส่วนน้อย ไม่เกิน 5–10% ของพอร์ต ตั้งจุดตัดขาดทุนเสมอ"],
+  ["อสังหาริมทรัพย์ ที่ดิน",{Saturn:.8,Mars:.6,Moon:.5,Venus:.3},[1,3,9],"ซื้อเก็บยาวหรือปล่อยเช่า อย่ากู้เกินตัว"],
+  ["เงินฝาก พันธบัตร ประกันออมทรัพย์",{Saturn:1,Moon:.7},[3,9],"เป็นฐานเงินสำรอง 6–12 เดือน"],
+  ["ธุรกิจของตัวเอง แฟรนไชส์",{Sun:.8,Mars:.7,Mercury:.6},[0,4],"ลงทุนในสิ่งที่ตัวเองลงมือทำและควบคุมได้"],
+  ["เทรดระยะสั้น อนุพันธ์",{Mars:1,Mercury:.7,Rahu:.5},[0,2,7],"ใช้เฉพาะเงินที่เสียได้ มีกฎเข้าออกชัดเจน"],
+  ["ของสะสม อัญมณี งานศิลปะ",{Venus:1,Neptune:.5,Moon:.3},[1,6,11],"ซื้อเพราะชอบและรู้จริง ไม่ซื้อตามกระแส"]
+];
+const DP_LOOK=["รูปร่างเพรียว คล่องแคล่ว คิ้วเข้ม ตาคม ท่าทางมั่นใจ","หน้าตาดี ผิวพรรณดี ตาสวย คอสวย เสียงนุ่ม รูปร่างค่อนข้างอวบแข็งแรง","สูงโปร่ง หน้าเด็กกว่าอายุ แขนยาว พูดเก่ง มือไม้ไม่อยู่นิ่ง","หน้ากลม ผิวขาวนวล ตาเป็นประกาย ดูอบอุ่นใจดี","ไหล่กว้าง ผมดก มีราศี เดินมาแล้วคนมอง แต่งตัวดี","รูปร่างสมส่วนค่อนข้างบาง ดูเรียบร้อย สะอาดสะอ้าน หน้าอ่อนกว่าวัย","หน้าตาสมส่วน ยิ้มสวย อาจมีลักยิ้ม แต่งตัวมีรสนิยม","ตาคมลึก มีเสน่ห์ดึงดูด รูปร่างแข็งแรง ท่าทางนิ่งลึกลับ","สูง ขายาว ร่าเริง หน้าผากกว้าง ชอบกิจกรรมกลางแจ้ง","รูปร่างผอมกระดูกชัด หน้าตาเคร่งขรึม ดูโตกว่าวัยตอนหนุ่มสาวแต่แก่ช้า","ค่อนข้างสูง หน้าตามีเอกลักษณ์ สไตล์ไม่เหมือนใคร ดูเป็นมิตร","ตาฝันหวาน ผิวนุ่ม ดูอ่อนโยน รูปร่างไม่สูงมาก อาจอวบนิด ๆ"];
+const DP_P7={Sun:"มีความเป็นผู้นำ ถือตัว รักศักดิ์ศรี",Moon:"อ่อนโยน เอาใจใส่ ขี้ใจน้อย ผิวขาว",Mercury:"หัวไว พูดเก่ง หน้าเด็ก",Venus:"หน้าตาดี มีเสน่ห์ รักสวยรักงาม",Mars:"ไฟแรง ขี้หึง ใจร้อน แข็งแรง ชอบกีฬา",Jupiter:"มีความรู้ ใจกว้าง มีฐานะ เป็นผู้ใหญ่",Saturn:"จริงจัง เป็นผู้ใหญ่ เงียบ รับผิดชอบสูง",Rahu:"มาจากต่างถิ่น ต่างวัฒนธรรม หรือพื้นเพต่างจากคุณมาก",Ketu:"เก็บตัว มีโลกส่วนตัว สนใจธรรมะหรือเรื่องลึกลับ",Uranus:"แปลกใหม่ รักอิสระ เจอกันแบบไม่คาดคิด",Neptune:"โรแมนติก ช่างฝัน มีด้านศิลปะ",Pluto:"บุคลิกเข้ม มีอำนาจ รักลึกและแรง"};
+const DP_PL_JOB={Sun:"ราชการ ผู้บริหาร",Moon:"งานบริการ อาหาร พยาบาล",Mercury:"ค้าขาย ไอที สื่อสาร บัญชี",Venus:"ศิลปะ ความงาม แฟชั่น บันเทิง",Mars:"ทหาร ตำรวจ วิศวกร แพทย์ นักกีฬา",Jupiter:"ครู กฎหมาย การเงินการธนาคาร",Saturn:"วิศวกรรม อสังหา งานระบบ งานราชการ",Rahu:"ธุรกิจต่างประเทศ เทคโนโลยี สื่อออนไลน์",Ketu:"งานวิจัย การแพทย์ งานศาสนา",Uranus:"เทคโนโลยี นวัตกรรม",Neptune:"ศิลปะ ดนตรี งานเยียวยา",Pluto:"งานวิจัย การเงินเชิงลึก"};
+const DP_MEET=["คุณเป็นฝ่ายเจอเอง หรือเขาเดินเข้ามาหาโดยตรง","ผ่านเรื่องงานเงิน การค้า หรือคนในครอบครัวแนะนำ","ผ่านเพื่อนบ้าน พี่น้อง โซเชียลมีเดีย หรือการเดินทางใกล้ ๆ","ผ่านครอบครัว ญาติผู้ใหญ่ หรือคนแถวบ้าน","ผ่านงานสังสรรค์ งานอดิเรก ที่เรียน หรือกิจกรรมสนุก ๆ","ที่ทำงาน เพื่อนร่วมงาน หรือสถานที่บริการ เช่น โรงพยาบาล ฟิตเนส","ผ่านการติดต่องาน หุ้นส่วน หรือคนที่ตั้งใจหาคู่ให้","แบบกะทันหัน ในช่วงชีวิตมีวิกฤตหรือความเปลี่ยนแปลง","ผ่านการเดินทางไกล ต่างประเทศ มหาวิทยาลัย หรือวัด","ที่ทำงาน วงการอาชีพ หรือเป็นคนที่มีตำแหน่งสูงกว่า","ผ่านกลุ่มเพื่อน ชมรม หรือคอมมูนิตี้ออนไลน์","ที่ไกลหรือต่างแดน หรือความสัมพันธ์เริ่มแบบเงียบ ๆ ไม่เปิดเผย"];
+const DP_MARK={Mars:"แผลเป็นจากของมีคม แผลไฟลวก หรือรอยผ่าตัด",Saturn:"ไฝสีเข้ม ปานคล้ำ หรือผิวหยาบเป็นจุด",Rahu:"ไฝดำ หรือปานดำ",Ketu:"แผลเป็นเล็ก ๆ ไฝแดง หรือรอยที่จำที่มาไม่ได้",Sun:"ปานแดง หรือรอยจากความร้อน"};
+const fantong=()=>`<span class="ovtag">ฟันธง!</span>`;
+function dpCtx(N0){
+  const P=k=>N0.P.find(p=>p.k===k), sg=z=>Math.floor(z/30), th=k=>nbody(k).th;
+  const hs=h=>(sg(N0.ref)+h-1)%12, lord=h=>RULER[hs(h)];
+  const powC={}, whyC={};
+  const pow=k=>{ if(k in powC) return powC[k]; const p=P(k); if(!p) return 0; let v=0; const w=[];
+    const [dv,dt]=dignity(k,p.z); if(dv>0){ v+=2; w.push(dt.replace(" มีกำลังมาก","").replace(" มีกำลังดีเด่น","")); } else if(dv<0){ v-=1.5; w.push(dt.replace(" กำลังอ่อน","").replace(" กำลังตก","")); }
+    if(p.h===10){ v+=1.5; w.push("อยู่เรือน 10 (เรือนการงาน)"); } else if([1,4,7].includes(p.h)){ v+=1; w.push(`อยู่เรือน ${p.h} ซึ่งเป็นเรือนเด่น`); } else if([5,9].includes(p.h)){ v+=.7; w.push(`อยู่เรือน ${p.h} ซึ่งเป็นเรือนดี`); } else if(p.h===11){ v+=.5; w.push("อยู่เรือนลาภ"); } else if([6,8,12].includes(p.h)){ v-=1; w.push(`ตกเรือน ${p.h} ซึ่งเป็นเรือนร้าย`); }
+    N0.asp.forEach(a=>{ if(a.a!==k&&a.b!==k) return; const o=a.a===k?a.b:a.a; if(a.ang===0) v+=BENEFIC.includes(o)?.4:MALEFIC.includes(o)?-.4:0; else v+=a.cls==="soft"?.3:-.3; });
+    powC[k]=v; whyC[k]=w; return v; };
+  const why=k=>{ pow(k); return whyC[k]||[]; };
+  return {P,sg,th,hs,lord,pow,why};
+}
+const dpTop=(S,n)=>Object.entries(S).map(([k,o])=>({k,...o})).sort((a,b)=>b.w-a.w).slice(0,n);
+function dpHealth(N0,C){
+  const {P,sg,th,hs,lord}=C; const S={}; const add=(s,w,t)=>{ if(!s) return; const o=S[s]||(S[s]={w:0,why:[]}); o.w+=w; if(t&&!o.why.includes(t)) o.why.push(t); };
+  const sx=(document.getElementById("nSex")||{}).value||"";
+  const a=sg(N0.ref); DP_SIGN_SYS[a].forEach((s,i)=>add(s,i?.5:1,`ลัคนาราศี${SIGNS[a]} คุมร่างกายส่วน${DP_SIGN_BODY[a]}`));
+  const s6=hs(6); DP_SIGN_SYS[s6].forEach((s,i)=>add(s,i?.7:1.3,`เรือนโรค (เรือน 6) ตกราศี${SIGNS[s6]} ซึ่งคุม${DP_SIGN_BODY[s6]}`));
+  const l6=lord(6), p6=P(l6); (DP_PL_SYS[l6]||[]).slice(0,2).forEach(s=>add(s,.8,`เจ้าเรือนโรคคือดาว${th(l6)}`)); add(DP_SIGN_SYS[sg(p6.z)][0],.6,`เจ้าเรือนโรคไปอยู่ราศี${SIGNS[sg(p6.z)]}`);
+  const HN={1:"เรือนตัวตน",6:"เรือนโรค",8:"เรือนโรคเรื้อรัง",12:"เรือนโรงพยาบาล"};
+  N0.P.forEach(p=>{ const W={1:1.1,6:1.6,8:1.4,12:1}[p.h]; if(!W) return; const m=(MALEFIC.includes(p.k)||DP_OUTER.includes(p.k))?1:BENEFIC.includes(p.k)?.5:.8;
+    (DP_PL_SYS[p.k]||[]).forEach((s,i)=>add(s,W*m*(i?.6:1),`ดาว${th(p.k)}อยู่เรือน ${p.h} (${HN[p.h]})`)); add(DP_SIGN_SYS[sg(p.z)][0],.5*m,`ดาว${th(p.k)}ในเรือน ${p.h} อยู่ราศี${SIGNS[sg(p.z)]}`); });
+  DP_C7.forEach(k=>{ const p=P(k); const [dv,dt]=dignity(k,p.z); if(dv<0) DP_PL_SYS[k].slice(0,2).forEach(s=>add(s,.9,`ดาว${th(k)}${dt}`));
+    if(!(["Sun","Moon"].includes(k)||k===lord(1))) return;
+    N0.asp.forEach(x=>{ if(x.a!==k&&x.b!==k) return; const o=x.a===k?x.b:x.a; if(!["Mars","Saturn","Uranus","Pluto"].includes(o)) return; if(x.cls!=="hard"&&!(x.ang===0&&["Mars","Saturn"].includes(o))) return;
+      add(DP_PL_SYS[k][0],1,`ดาว${th(k)}ถูกดาว${th(o)}${ASPECTS.find(q=>q.a===x.ang).th.split(" ")[0]}`); add(DP_PL_SYS[o][0],.6,`ดาว${th(o)}${ASPECTS.find(q=>q.a===x.ang).th.split(" ")[0]}ดาว${th(k)}`); });
+    const r=P("Rahu"); if(sg(r.z)===sg(p.z)) add(DP_PL_SYS[k][0],.8,`ราหูกุมดาว${th(k)}`); });
+  const ma=P("Mars"); if([1,8].includes(ma.h)) add("acc",.8,`ดาวอังคารอยู่เรือน ${ma.h}`);
+  const top=dpTop(S,3); if(!top.length) return null;
+  const sysTxt=k=>k==="reprod"?(sx==="F"?"ประจำเดือนผิดปกติ ถุงน้ำรังไข่ เนื้องอกมดลูก":sx==="M"?"ต่อมลูกหมาก ฮอร์โมนเพศชาย":"ฮอร์โมนเพศ ระบบสืบพันธุ์ (ประจำเดือน/ต่อมลูกหมาก)"):DP_SYS[k][1];
+  const tipTxt=k=>k==="reprod"?"ตรวจภายในหรือตรวจต่อมลูกหมากตามวัย อย่าอายหมอ":DP_SYS[k][2];
+  const sure=top[0].w>=3.2||top[0].w>=top[1].w*1.35;
+  const rows=top.map((o,i)=>`<li><b>${DP_SYS[o.k][0]}</b>${i===0&&sure?" "+fantong():""} <span class="muted">· ระวังโรค</span> ${sysTxt(o.k)}<br><span class="muted">ป้องกัน:</span> ${tipTxt(o.k)}</li>`).join("");
+  const organ=DP_SIGN_BODY[s6];
+  const html=`<div class="ntdeep"><b class="dph">โรคที่ต้องระวัง (เรียงจากชัดที่สุด)</b><ol class="dplist">${rows}</ol>
+    <p><span class="muted">อวัยวะที่เป็นจุดอ่อนประจำตัว:</span> ${organ}${P(lord(1)).h===6||P(lord(1)).h===8?` <span class="down">· เจ้าชะตาตกเรือน ${P(lord(1)).h} ร่างกายฟ้องเร็วเมื่อฝืน</span>`:""}</p>
+    <p class="muted dpnote">อ่านตามตำราโหราศาสตร์เพื่อเป็นแนวทางดูแลตัวเอง ไม่ใช่การวินิจฉัยโรค มีอาการผิดปกติควรพบแพทย์</p></div>`;
+  const det=`ที่มาของโรคที่ต้องระวัง: `+top.map(o=>`${DP_SYS[o.k][0]} (คะแนน ${o.w.toFixed(1)}: ${o.why.slice(0,4).join(", ")})`).join(" · ");
+  const head=`${sure?"ฟันธง! ":""}จุดอ่อนหลักอยู่ที่${DP_SYS[top[0].k][0]} รองลงมาคือ${DP_SYS[top[1]?top[1].k:top[0].k][0]}`;
+  return {html,det,head};
+}
+function dpWork(N0,C){
+  const {P,sg,th,hs,lord,pow}=C; const l10=lord(10); const s10=hs(10), sa=sg(N0.ref), ss=sg(P("Sun").z);
+  const jobs=DP_JOBS.map(([name,W,signs,houses])=>{ let tw=0, v=0; const why2=[]; let best=null, worst=null;
+    Object.entries(W).forEach(([k,w])=>{ const p=pow(k); tw+=w; v+=w*p; const c=w*p; if(!best||c>best.c) best={k,c}; if(!worst||c<worst.c) worst={k,c}; });
+    v/=tw;
+    if(W[l10]){ v+=1.2*W[l10]; why2.push(`ดาว${th(l10)}เป็นเจ้าเรือนการงาน`); }
+    if(signs.includes(s10)){ v+=.7; why2.push(`เรือนการงานตกราศี${SIGNS[s10]}`); }
+    if(signs.includes(sa)){ v+=.4; why2.push(`ลัคนาราศี${SIGNS[sa]}`); }
+    if(signs.includes(ss)){ v+=.3; why2.push(`อาทิตย์ราศี${SIGNS[ss]}`); }
+    N0.P.forEach(p=>{ if(W[p.k]&&houses.includes(p.h)){ v+=.5*W[p.k]; why2.push(`ดาว${th(p.k)}อยู่เรือน ${p.h}`); } if(p.h===10&&W[p.k]){ v+=.6*W[p.k]; } });
+    return {name,v,best,worst,why2,W}; }).sort((a,b)=>b.v-a.v);
+  const good=jobs.slice(0,3), bad=jobs.slice(-3).reverse();
+  const used=new Set(); const pick=arr=>{ const f=arr.filter(x=>!used.has(x)); const r=(f.length?f:arr).slice(0,2); r.forEach(x=>used.add(x)); return r; };
+  const why=(j)=>{ const pl=Object.keys(j.W).filter(k=>pow(k)>0).sort((a,b)=>j.W[b]*pow(b)-j.W[a]*pow(a)).map(k=>{ const w=C.why(k); return `ดาว${th(k)} (${PL_KW[k]}) ${w[0]||"มีกำลังดี"}`; });
+    return pick([...j.why2,...pl]).join(" · ")||"ดาวที่คุมงานสายนี้มีกำลังพอ"; };
+  const usedB=new Set(); const whyBad=(j)=>{ const pl=Object.keys(j.W).filter(k=>pow(k)<0).sort((a,b)=>j.W[b]*pow(a)-j.W[a]*pow(b));
+    const k=pl.find(x=>!usedB.has(x))||pl[0]; if(!k) return `ดาวที่คุมงานสายนี้ (${Object.keys(j.W).map(th).join(", ")}) ไม่มีกำลังในดวง ทำได้แต่ไม่โดดเด่น`; usedB.add(k);
+    return `ดาว${th(k)} (${PL_KW[k]}) ${C.why(k).filter(x=>/นิจ|ประเกษตร|ร้าย/.test(x))[0]||"อ่อนกำลัง"} งานสายนี้จึงเหนื่อยกว่าคนอื่นมาก`; };
+  const sure=good[0].v-jobs[3].v>.6||good[0].v>=2;
+  const biz=pow("Sun")+pow("Mars")+(["Sun","Mars"].some(k=>[7,10].includes(P(k).h))?1:0), emp=pow("Saturn")+pow("Moon")+N0.P.filter(p=>p.h===6).length*.5, free=pow("Mercury")+pow("Rahu")*.6+N0.P.filter(p=>p.h===3).length*.5;
+  const st=[[biz,"เป็นเจ้าของกิจการหรือหัวหน้าทีม เพราะดวงชอบตัดสินใจเองและรับแรงกดดันได้"],[emp,"ทำงานในองค์กรใหญ่ที่มั่นคง ไต่ตามขั้น เพราะดวงได้ผลจากความสม่ำเสมอ"],[free,"ฟรีแลนซ์หรือมีหลายรายได้ ใช้ความคิดและการติดต่อสื่อสารหาเงิน"]].sort((a,b)=>b[0]-a[0])[0];
+  const html=`<div class="ntdeep"><div class="dp2"><div><b class="dph up">อาชีพที่เหมาะที่สุด Top 3</b><ol class="dplist">${good.map((j,i)=>`<li><b>${j.name}</b>${i===0&&sure?" "+fantong():""}<br><span class="muted">${why(j)}</span></li>`).join("")}</ol></div>
+    <div><b class="dph down">อาชีพที่ควรเลี่ยง 3 อันดับ</b><ol class="dplist">${bad.map(j=>`<li><b>${j.name}</b><br><span class="muted">${whyBad(j)}</span></li>`).join("")}</ol></div></div>
+    <p><span class="muted">รูปแบบการทำงานที่ใช่:</span> ${st[1]}</p></div>`;
+  const det=`อาชีพจัดอันดับจากกำลังดาวที่คุมแต่ละสาย (ราศีเกษตร/อุจจ์/นิจ เรือนที่อยู่ มุมดาว) + เจ้าเรือน 10 (ดาว${th(l10)}) + ราศีเรือน 10/ลัคนา/อาทิตย์ · คะแนน: `+jobs.map(j=>`${j.name.split(" ")[0]} ${j.v.toFixed(1)}`).join(", ");
+  const head=`${sure?"ฟันธง! ":""}งานที่รุ่งที่สุดคือสาย${good[0].name.split(" ").slice(0,2).join(" ")} เลี่ยงสาย${bad[0].name.split(" ")[0]}`;
+  return {html,det,head};
+}
+function dpMoney(N0,C){
+  const {P,sg,th,hs,lord,pow}=C; const l2=lord(2), l11=lord(11);
+  const sig=[hs(2),hs(11)], s5=hs(5);
+  const A=DP_ASSET.map(([name,W,signs,how])=>{ let tw=0,v=0; const why=[]; Object.entries(W).forEach(([k,w])=>{ tw+=w; v+=w*pow(k); }); v/=tw;
+    [l2,l11].forEach((l,i)=>{ if(W[l]){ v+=W[l]; why.push(`ดาว${th(l)}เป็นเจ้าเรือน${i?"ลาภ":"การเงิน"}`); } });
+    sig.forEach((s,i)=>{ if(signs.includes(s)){ v+=.6; why.push(`เรือน${i?"ลาภ":"การเงิน"}ตกราศี${SIGNS[s]}`); } });
+    if(signs.includes(s5)&&(W.Rahu||W.Mars)){ v+=.4; why.push(`เรือนเก็งกำไรตกราศี${SIGNS[s5]}`); }
+    N0.P.forEach(p=>{ if(W[p.k]&&[2,5,8,11].includes(p.h)){ v+=.6*W[p.k]; why.push(`ดาว${th(p.k)}อยู่เรือน ${p.h}`); } });
+    if(!why.length){ const k=Object.keys(W).sort((a,b)=>pow(b)*W[b]-pow(a)*W[a])[0]; const w=C.why(k); why.push(`ดาว${th(k)}${w[0]?" "+w[0]:" มีกำลังพอ"}`); }
+    return {name,how,v,why}; }).sort((a,b)=>b.v-a.v);
+  const cnt=[0,0,0,0]; N0.P.filter(p=>DP_C7.includes(p.k)).forEach(p=>cnt[sg(p.z)%4]++);
+  let risk=pow("Mars")*.3-pow("Saturn")*.35+cnt[0]*.25-cnt[1]*.25;
+  N0.P.forEach(p=>{ if([2,5,8,11].includes(p.h)){ if(["Mars","Rahu","Uranus"].includes(p.k)) risk+=.8; if(p.k==="Saturn") risk-=.8; } });
+  const prof=risk>1?2:risk<-.4?0:1;
+  const PROF=[["สายเก็บสะสม เสี่ยงต่ำ","เงินงอกจากความอดทน ไม่ใช่จังหวะ","เงินฝาก/พันธบัตร 40% · หุ้นปันผลหรือกองทุนดัชนี 35% · ทองคำ 20% · ของเสี่ยงสูงไม่เกิน 5%"],
+    ["สายสมดุล","รับความเสี่ยงได้ปานกลาง ถ้ามีแผนชัด","หุ้นหรือกองทุน 45% · ทองคำ 20% · เงินฝาก/พันธบัตร 25% · ของเสี่ยงสูง 10%"],
+    ["สายบุก รับความเสี่ยงสูงได้","ใจกล้า จับจังหวะเร็ว แต่ต้องมีกฎตัดขาดทุน","หุ้นเติบโต 40% · ทองคำ 15% · เงินสำรอง 25% · คริปโตหรือเทรดสั้นไม่เกิน 20%"]][prof];
+  const lg=pow("Saturn")+pow("Jupiter")>pow("Mars")+pow("Mercury");
+  const T=[]; const tr=(w,t,why)=>T.push({w,t,why}); const hasIn=(k,hh)=>hh.includes(P(k).h); const hard=(k,os)=>N0.asp.some(x=>(x.a===k||x.b===k)&&os.includes(x.a===k?x.b:x.a)&&(x.cls==="hard"||(x.ang===0&&os.some(o=>MALEFIC.includes(o)))));
+  if(hasIn("Rahu",[2,5,8,11])) tr(1.5,"ผลตอบแทนสูงเกินจริง แชร์ลูกโซ่ เงินด่วน คนชวนลงทุนที่ฟังดูดีเกินไป",`ราหูอยู่เรือน ${P("Rahu").h}`);
+  if(hasIn("Neptune",[2,8])||hard("Neptune",["Venus","Jupiter"])) tr(1.2,"ถูกหลอกเพราะข้อมูลไม่ชัด ลงทุนตามคนอื่นโดยไม่ตรวจสอบ","ดาวเนปจูนกระทบเรือนหรือดาวการเงิน");
+  if(hasIn("Mars",[2,5,8])||hard("Mars",["Jupiter","Venus"])) tr(1.3,"ใจร้อน ไล่ซื้อตอนราคาพุ่ง เข้าออกบ่อยจนขาดทุนสะสม",`ดาวอังคาร${hasIn("Mars",[2,5,8])?`อยู่เรือน ${P("Mars").h}`:"ทำมุมร้ายกับดาวการเงิน"}`);
+  if(hasIn("Saturn",[2,11])) tr(.9,"ใจร้อนอยากรวยเร็ว ขายของดีทิ้งก่อนเวลา ทั้งที่ดวงนี้รวยจากการรอ",`ดาวเสาร์อยู่เรือน ${P("Saturn").h}`);
+  if(hasIn("Jupiter",[6,8,12])||dignity("Jupiter",P("Jupiter").z)[0]<0) tr(1.1,"ค้ำประกัน ให้ยืมเงิน หรือใจดีเกินตัว ได้คืนยาก",`ดาวพฤหัส${dignity("Jupiter",P("Jupiter").z)[1]||`ตกเรือน ${P("Jupiter").h}`}`);
+  if(N0.P.some(p=>p.h===12&&MALEFIC.includes(p.k))||P(lord(12)).h===2) tr(1,"รายจ่ายแฝงและเงินรั่วไหล เช่น ค่ารักษา ค่าเดินทาง ค่าใช้จ่ายรายเดือนที่ลืมยกเลิก","เรือน 12 (รายจ่าย) มีดาวร้ายหรือเจ้าเรือนมาเรือนการเงิน");
+  if(dignity("Venus",P("Venus").z)[0]<0||hard("Venus",["Mars","Saturn"])||P("Venus").h===12) tr(1,"ใช้จ่ายกับความสวยงาม ความสุข ของแบรนด์เนม และคนรัก","ดาวศุกร์ (ดาวเงินและความสุข) ถูกกระทบ");
+  if(dignity("Moon",P("Moon").z)[0]<0||hard("Moon",["Saturn","Mars"])) tr(1.1,"ตัดสินใจเรื่องเงินตามอารมณ์ ขายตอนตกใจ ซื้อตอนโลภ","ดวงจันทร์ (อารมณ์) ถูกกระทบ");
+  if(N0.P.some(p=>p.h===7&&MALEFIC.includes(p.k))) tr(.9,"เงินกับหุ้นส่วนหรือคู่ครอง ต้องทำสัญญาและแยกบัญชีให้ชัด","มีดาวร้ายในเรือนคู่ครองและหุ้นส่วน");
+  if(N0.P.some(p=>p.h===6&&MALEFIC.includes(p.k))||[2,11].includes(P(lord(6)).h)) tr(.8,"หนี้บัตรเครดิต หนี้ผ่อน ดอกเบี้ยกินรายได้","เรือนหนี้ (เรือน 6) เชื่อมกับเรือนการเงิน");
+  if(T.length<2) tr(.5,"ซื้อตามกระแสโดยไม่ศึกษา เพราะดวงนี้ได้เงินจากความรู้ ไม่ใช่จากโชค","");
+  T.sort((a,b)=>b.w-a.w); const traps=T.slice(0,3);
+  const src=P(l2).h, src2=P(l11).h;
+  const sure=A[0].v-A[3].v>.8||A[0].v>=2;
+  const html=`<div class="ntdeep"><b class="dph up">การลงทุนที่เหมาะกับดวงนี้ (เรียงจากเข้ากับดวงที่สุด)</b><ol class="dplist">${A.slice(0,3).map((a,i)=>`<li><b>${a.name}</b>${i===0&&sure?" "+fantong():""} · ${a.how}<br><span class="muted">${a.why.slice(0,2).join(" · ")}</span></li>`).join("")}</ol>
+    <p><span class="muted">ไม่เข้ากับดวง:</span> ${A.slice(-2).map(a=>a.name).join(" และ ")} ทำแล้วมักไม่คุ้มเหนื่อย</p>
+    <p><span class="muted">สไตล์ที่ใช่:</span> <b>${PROF[0]}</b> ${PROF[1]} · ระยะเวลาที่เหมาะ: <b>${lg?"ถือยาว 3–10 ปี":"ระยะกลาง 6 เดือน–2 ปี"}</b><br><span class="muted">สัดส่วนตัวอย่าง:</span> ${PROF[2]}</p>
+    <p><span class="muted">เงินก้อนหลักมาจาก:</span> เรื่อง${HOUSE_TH[src-1]}${src2!==src?` และเรื่อง${HOUSE_TH[src2-1]}`:""}</p>
+    <b class="dph down">เรื่องเงินที่ต้องระวัง</b><ol class="dplist">${traps.map(t=>`<li>${t.t}</li>`).join("")}</ol>
+    <p class="muted dpnote">นี่คือคำทำนายตามตำรา ส่วนผลทดสอบดวงกับราคาจริงย้อนหลังดูได้ที่แท็บ "ดวงการลงทุน" ด้านบน ไม่ใช่คำแนะนำการลงทุน</p></div>`;
+  const det=`เจ้าเรือนการเงิน (เรือน 2) ดาว${th(l2)} อยู่เรือน ${src} · เจ้าเรือนลาภ (เรือน 11) ดาว${th(l11)} อยู่เรือน ${src2} · ความกล้าเสี่ยง ${risk.toFixed(1)} (ธาตุไฟ ${cnt[0]} ดิน ${cnt[1]}) · `+A.map(a=>`${a.name.split(" ")[0]} ${a.v.toFixed(1)}`).join(", ")+(traps.some(t=>t.why)?` · ที่มาของข้อควรระวัง: ${traps.filter(t=>t.why).map(t=>t.why).join(", ")}`:"");
+  const head=`${sure?"ฟันธง! ":""}เหมาะกับ${A[0].name.split(" ")[0]} สาย${PROF[0].split(" ")[0].replace("สาย","")} ระวัง${traps[0].t.split(" ")[0]}`;
+  return {html,det,head};
+}
+function dpLove(N0,C){
+  const {P,sg,th,hs,lord,pow}=C; const sx=(document.getElementById("nSex")||{}).value||"";
+  const s7=hs(7), l7=lord(7), p7=P(l7), in7=N0.P.filter(p=>p.h===7);
+  const kar=sx==="F"?["Mars","Jupiter"]:["Venus"]; const kv=P(kar[0]);
+  const DP_P7L={Sun:"มีราศี ดูภูมิฐาน",Moon:"ผิวขาว หน้ากลม",Mercury:"หน้าเด็กกว่าอายุ",Venus:"หน้าตาดีเด่นกว่าคนทั่วไป",Mars:"รูปร่างแข็งแรงแบบนักกีฬา อาจมีแผลเป็น",Jupiter:"ร่างใหญ่หรือท้วม ดูใจดี",Saturn:"ผอม ผิวคล้ำ ดูโตกว่าวัย",Rahu:"หน้าตาออกแนวต่างชาติหรือลูกครึ่ง สไตล์แปลกตา",Ketu:"ผอมบาง ดูสมถะ"};
+  const look=[DP_LOOK[s7],...in7.map(p=>DP_P7L[p.k]).filter(Boolean).slice(0,2)];
+  const pers=`${SIGN_TRAIT[s7]}${in7.length?" · "+in7.map(p=>DP_P7[p.k]).slice(0,2).join(" · "):""}`;
+  const jobs=[...new Set([l7,...in7.map(p=>p.k)])].slice(0,2).map(k=>DP_PL_JOB[k]).filter(Boolean).join(" หรือ ");
+  let age=0; const aw=[];
+  if(in7.some(p=>p.k==="Saturn")){ age+=3; aw.push("ดาวเสาร์อยู่เรือนคู่"); } if(l7==="Saturn"){ age+=2; aw.push("ดาวเสาร์เป็นเจ้าเรือนคู่"); }
+  if(in7.some(p=>p.k==="Jupiter")){ age+=1.5; aw.push("ดาวพฤหัสอยู่เรือนคู่"); } if(l7==="Jupiter"){ age+=1; aw.push("ดาวพฤหัสเป็นเจ้าเรือนคู่"); }
+  if(in7.some(p=>p.k==="Sun")) age+=1; if(in7.some(p=>p.k==="Mercury")||l7==="Mercury"){ age-=1.5; aw.push("ดาวพุธคุมเรือนคู่"); } if(in7.some(p=>p.k==="Moon")) age-=.5;
+  const ageTxt2=age>=2.5?`อายุมากกว่าคุณชัดเจน ราว 5 ปีขึ้นไป ${fantong()}`:age>=1?"อายุมากกว่าเล็กน้อย ราว 2–5 ปี":age<=-1?"อายุน้อยกว่าหรือรุ่นเดียวกัน และดูเด็กกว่าวัย":"อายุไล่เลี่ยกัน ห่างไม่เกิน 3 ปี";
+  const late=in7.some(p=>p.k==="Saturn")||[6,8,12].includes(p7.h)||N0.asp.some(x=>[x.a,x.b].includes("Venus")&&[x.a,x.b].includes("Saturn")&&x.cls!=="soft");
+  const early=!late&&(in7.some(p=>BENEFIC.includes(p.k))||(pow(l7)>1.5));
+  const when=late?"คู่ที่จริงจังมักมาช้า ส่วนใหญ่หลังอายุ 30 ยิ่งช้ายิ่งได้คู่ที่มั่นคง":early?"มีโอกาสเจอคู่จริงเร็ว ราวอายุ 23–28":"คู่จริงมักมาราวอายุ 27–32";
+  const warn=[]; const W7=in7.concat(N0.P.filter(p=>p.h===8));
+  if(W7.some(p=>p.k==="Mars")) warn.push("ทะเลาะแรง ต่างฝ่ายต่างไม่ยอม ต้องมีคนลดก่อน");
+  if(W7.some(p=>p.k==="Rahu")) warn.push("ระวังมือที่สาม หรือคบคนที่ยังไม่เคลียร์อดีต");
+  if(W7.some(p=>p.k==="Ketu")) warn.push("ความสัมพันธ์มีช่วงห่างเหิน ต้องหาเวลาร่วมกัน");
+  if(W7.some(p=>p.k==="Saturn")) warn.push("คู่อาจเย็นชาหรือมีภาระครอบครัว ต้องอดทนในช่วงแรก");
+  if([2,5,8,11].includes(sg(p7.z))&&(dignity(l7,p7.z)[0]<0||[6,8,12].includes(p7.h))) warn.push("มีแนวโน้มรักจริงจังมากกว่าหนึ่งครั้งก่อนเจอคนที่ใช่");
+  const ideal=kar.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}: ${SIGN_TRAIT[sg(P(k).z)].split(" ").slice(0,3).join(" ")}`).join(" · ");
+  const strong=in7.length>0||pow(l7)>=1.5||pow(l7)<=-1;
+  const html=`<div class="ntdeep"><b class="dph">ลักษณะคู่ครองของดวงนี้</b>${strong?" "+fantong():""}<ul class="dplist">
+    <li><b>หน้าตาและรูปร่าง:</b> ${look.join(" · ")}</li>
+    <li><b>นิสัย:</b> ${pers}</li>
+    <li><b>อาชีพที่เป็นไปได้:</b> ${jobs||"งานทั่วไป"}</li>
+    <li><b>อายุ:</b> ${ageTxt2}</li>
+    <li><b>เจอกันแบบไหน:</b> ${DP_MEET[p7.h-1]}</li>
+    <li><b>จังหวะได้คู่:</b> ${when}</li>
+    <li><b>สเปกในใจของคุณ:</b> ${ideal}</li>
+    </ul>${warn.length?`<p><span class="down">จุดที่ต้องระวังในชีวิตคู่:</span> ${warn.slice(0,3).join(" · ")}</p>`:""}</div>`;
+  const det=`เรือน 7 (คู่ครอง) ราศี${SIGNS[s7]} · เจ้าเรือน 7 ดาว${th(l7)} อยู่เรือน ${p7.h} ราศี${SIGNS[sg(p7.z)]} · ดาวในเรือน 7: ${in7.length?in7.map(p=>th(p.k)).join(", "):"ไม่มี"} · ดาวแทนคู่${sx==="F"?" (ผู้หญิงดูดาวอังคารและพฤหัส)":sx==="M"?" (ผู้ชายดูดาวศุกร์)":" (ไม่ระบุเพศ ใช้ดาวศุกร์)"}: ${kar.map(k=>`${th(k)} ราศี${SIGNS[sg(P(k).z)]} เรือน ${P(k).h}`).join(", ")}${aw.length?` · อายุคู่: ${aw.join(", ")}`:""}`;
+  const head=`${strong?"ฟันธง! ":""}คู่เป็นคน${SIGN_TRAIT[s7].split(" ").slice(0,2).join(" ")} ${age>=1?"อายุมากกว่า":age<=-1?"อายุน้อยกว่าหรือรุ่นเดียวกัน":"อายุไล่เลี่ยกัน"} เจอกัน${DP_MEET[p7.h-1].split(" ")[0].replace(/^ผ่าน/,"ผ่าน")}`;
+  return {html,det,head};
+}
+function natalDeep(N0){
+  const C=dpCtx(N0); const o={};
+  [["health",dpHealth],["work",dpWork],["money",dpMoney],["love",dpLove]].forEach(([k,f])=>{ try{ o[k]=f(N0,C); }catch(e){ console.error(e); } });
+  return o;
+}
+/* ---------- special configurations (classical yogas, stelliums, patterns) + body marks ---------- */
+const DP_PMP={Mars:["รุจกะโยค (Ruchaka)","กล้าหาญ มีอำนาจ เป็นผู้นำ เหมาะงานที่ต้องสั่งการหรือใช้กำลัง"],Mercury:["ภัทรโยค (Bhadra)","ฉลาด พูดเก่ง ค้าขายเก่ง ความจำดี"],Jupiter:["หังสะโยค (Hamsa)","มีคุณธรรม คนนับถือ มีครูบาอาจารย์หรือผู้ใหญ่คุ้มครอง"],Venus:["มาลวยโยค (Malavya)","มีเสน่ห์ ชีวิตสุขสบาย มีทรัพย์ มีรสนิยม"],Saturn:["ศศะโยค (Sasa)","อดทน ปกครองคนได้ มีอำนาจในวัยกลางคนขึ้นไป"]};
+function natalSpecial(N0){
+  const C=dpCtx(N0); const {P,sg,th,hs,lord}=C; const it=[]; const add=(w,t,d,why,tag)=>it.push({w,t,d,why,tag});
+  const hasT=N0.asc!=null; const sd=(a,b)=>((sg(P(b).z)-sg(P(a).z))+12)%12;
+  // Pancha Mahapurusha
+  if(hasT) Object.keys(DP_PMP).forEach(k=>{ const p=P(k); if(dignity(k,p.z)[0]>0&&[1,4,7,10].includes(p.h)) add(3,DP_PMP[k][0],DP_PMP[k][1],`ดาว${th(k)}${dignity(k,p.z)[1]} และอยู่เรือน ${p.h} (เกณฑ์)`,"ยอดโยค 1 ใน 5 ของตำรา"); });
+  // Gajakesari
+  { const d=sd("Moon","Jupiter"); if(d%3===0) add(2.2,"คชเกสรีโยค (Gajakesari)","ฉลาด มีชื่อเสียง ผู้ใหญ่ยกย่อง ยามคับขันมีคนช่วยเสมอ",`ดาวพฤหัสอยู่${d===0?"ราศีเดียวกับ":`ห่างจาก`}ดวงจันทร์${d?` ${d+1} ราศี (เกณฑ์จากจันทร์)`:""}`); }
+  if(sg(P("Sun").z)===sg(P("Mercury").z)) add(1,"พุธาทิตยโยค (Budhaditya)","หัวดี เรียนเก่ง พูดมีน้ำหนัก คนเชื่อถือความคิด","ดาวอาทิตย์และดาวพุธอยู่ราศีเดียวกัน");
+  if(sg(P("Moon").z)===sg(P("Mars").z)) add(1.8,"จันทรมังคลโยค (Chandra-Mangala)","หาเงินเก่ง กล้าได้กล้าเสีย ทำธุรกิจได้","ดวงจันทร์และดาวอังคารอยู่ราศีเดียวกัน");
+  // Kemadruma
+  { const ms=sg(P("Moon").z); const near=["Mercury","Venus","Mars","Jupiter","Saturn"].filter(k=>{ const s=sg(P(k).z); return s===ms||s===(ms+1)%12||s===(ms+11)%12; });
+    if(!near.length){ const canc=["Mercury","Venus","Mars","Jupiter","Saturn"].some(k=>sd("Moon",k)%3===0)||(hasT&&[1,4,7,10].includes(P("Moon").h)); add(canc?.8:1.6,"เกมทรุมโยค (Kemadruma)",canc?"มีช่วงที่รู้สึกโดดเดี่ยวต้องพึ่งตัวเอง แต่ในดวงมีตัวแก้ จึงไม่หนัก":"มีช่วงชีวิตที่โดดเดี่ยว ต้องสู้ด้วยตัวเอง ฝึกพึ่งตัวเองได้จะแข็งแกร่งมาก","ไม่มีดาวอยู่ข้างดวงจันทร์ทั้งสองฝั่ง"+(canc?" (มีดาวในเกณฑ์จากจันทร์ ช่วยแก้)":""),"โยคเตือน"); } }
+  // Kala Sarpa
+  { const r=P("Rahu").z; const d=DP_C7.map(k=>wrap360(P(k).z-r)); if(d.every(x=>x<180)||d.every(x=>x>180)) add(2,"กาลสรรปโยค (Kala Sarpa)","ชีวิตขึ้นลงแรง ช่วงแรกเหนื่อยและติดขัด แต่พอถึงจุดหนึ่งพุ่งขึ้นเร็วกว่าคนทั่วไป","ดาวทั้ง 7 ดวงอยู่ฝั่งเดียวกันระหว่างราหูกับเกตุ","โยคพิเศษ"); }
+  // Mangal dosha
+  if(hasT&&[1,2,4,7,8,12].includes(P("Mars").h)) add(1.3,"มังคลิกโทษ (ดาวอังคารแรงต่อคู่ครอง)","เรื่องคู่ครองมีแรงปะทะสูง ตำราอินเดียแนะให้คู่กับคนที่ดาวอังคารแรงเหมือนกัน หรือแต่งงานหลังอายุ 28",`ดาวอังคารอยู่เรือน ${P("Mars").h}`,"โยคเตือน");
+  // Raja / Dhana / Vipreet
+  if(hasT){ const K=[1,4,7,10].map(lord), T=[1,5,9].map(lord);
+    const yk=[...new Set(K.filter(k=>T.includes(k)&&k!==lord(1)))]; yk.forEach(k=>add(2.2,`ดาว${th(k)}เป็นโยคการกะ (Yogakaraka)`,`ดาว${th(k)}คุมทั้งเรือนเด่นและเรือนบุญ เป็นดาวตัวช่วยใหญ่ที่สุดในดวง ช่วงที่ดาว${th(k)}มีกำลังชีวิตจะก้าวกระโดด`,"เจ้าเรือนเกณฑ์และเจ้าเรือนตรีโกณเป็นดาวดวงเดียวกัน"));
+    const pairs=[]; [4,7,10].forEach(a=>[5,9].forEach(b=>{ const A=lord(a), B=lord(b); if(A!==B&&sg(P(A).z)===sg(P(B).z)) pairs.push(`เจ้าเรือน ${a} (${th(A)}) กุมเจ้าเรือน ${b} (${th(B)})`); }));
+    if(pairs.length) add(2.5,"ราชโยค (Raja Yoga)","มีวาสนาขึ้นสู่ตำแหน่งสูง มีอำนาจหรือชื่อเสียงในวงการของตัวเอง",pairs.slice(0,2).join(", "));
+    const dh=[]; [2,11].forEach(a=>[1,5,9].forEach(b=>{ const A=lord(a), B=lord(b); if(A!==B&&sg(P(A).z)===sg(P(B).z)) dh.push(`เจ้าเรือน ${a} (${th(A)}) กุมเจ้าเรือน ${b} (${th(B)})`); }));
+    if(dh.length) add(2.3,"ธนโยค (Dhana Yoga)","มีบุญเรื่องทรัพย์ สะสมเงินได้มากกว่าคนทั่วไป ยิ่งอายุมากยิ่งมั่งคั่ง",dh.slice(0,2).join(", "));
+    const vp=[6,8,12].filter(h=>[6,8,12].includes(P(lord(h)).h)); if(vp.length) add(1.7,"วิปรีตราชโยค (Viparita Raja)","ร้ายกลายเป็นดี พลิกวิกฤตเป็นโอกาส ยิ่งเจอปัญหายิ่งได้ดี",vp.map(h=>`เจ้าเรือน ${h} (${th(lord(h))}) ไปอยู่เรือน ${P(lord(h)).h}`).join(", "));
+    const ll=P(lord(1)); if(dignity(lord(1),ll.z)[0]>0) add(1.6,"ดาวเจ้าชะตามีกำลัง",`ร่างกายและจิตใจแข็งแรง มีพลังผลักดันชีวิตตัวเองสูง`,`ดาว${th(lord(1))} (เจ้าเรือนลัคนา) ${dignity(lord(1),ll.z)[1]}`); }
+  // Stellium
+  { const g={}; N0.P.filter(p=>!DP_OUTER.includes(p.k)).forEach(p=>{ const s=sg(p.z); (g[s]=g[s]||[]).push(p); });
+    Object.entries(g).forEach(([s,a])=>{ if(a.length>=3) add(1.5+.4*(a.length-3),`ดาวกุมกัน ${a.length} ดวงที่ราศี${SIGNS[+s]}`,`พลังชีวิตรวมอยู่ที่เรื่อง${HOUSE_TH[a[0].h-1]} เป็นศูนย์กลางชีวิต ทั้งได้ดีและเหนื่อยที่สุดก็เรื่องนี้`,a.map(p=>th(p.k)).join(", ")+` อยู่เรือน ${a[0].h}`); }); }
+  // Grand trine / T-square from aspects
+  { const A=N0.asp, has=(a,b,ang)=>A.some(x=>x.ang===ang&&((x.a===a&&x.b===b)||(x.a===b&&x.b===a))); const ks=[...new Set(A.flatMap(x=>[x.a,x.b]))]; let gt=null, ts=null;
+    for(let i=0;i<ks.length;i++) for(let j=i+1;j<ks.length;j++) for(let k=j+1;k<ks.length;k++){ const [a,b,c]=[ks[i],ks[j],ks[k]];
+      if(!gt&&has(a,b,120)&&has(b,c,120)&&has(a,c,120)) gt=[a,b,c];
+      if(!ts){ [[a,b,c],[a,c,b],[b,c,a]].forEach(([x,y,z])=>{ if(!ts&&has(x,y,180)&&has(x,z,90)&&has(y,z,90)) ts=[x,y,z]; }); } }
+    if(gt) add(2,"แกรนด์ไทรน์ (ตรีโกณใหญ่)","มีพรสวรรค์ติดตัว ทำเรื่องยากให้ดูง่าย ข้อควรระวังคือสบายจนไม่ผลักตัวเอง",`ดาว${gt.map(th).join(", ")} ทำมุมตรีโกณ 120° ครบสามเหลี่ยม`);
+    if(ts) add(1.6,"ทีสแควร์ (T-square)","มีแรงกดดันในชีวิตสูงแต่เป็นแรงขับให้สำเร็จ คนดวงนี้มักทำงานหนักและไปได้ไกล",`ดาว${th(ts[0])}เล็งดาว${th(ts[1])} โดยมีดาว${th(ts[2])}ทำมุมฉากกับทั้งคู่`,"รูปแบบเข้ม"); }
+  // dignities
+  const ex=DP_C7.filter(k=>EXALT[k]===sg(P(k).z)), own=DP_C7.filter(k=>RULER[sg(P(k).z)]===k), deb=DP_C7.filter(k=>(EXALT[k]+6)%12===sg(P(k).z));
+  if(ex.length) add(1.4+.3*ex.length,`ดาวอุจจ์ ${ex.length} ดวง (${ex.map(th).join(", ")})`,`ด้าน${ex.map(k=>PL_KW[k]).join(" / ")} ทำได้ดีเกินมาตรฐาน เป็นพรสวรรค์ที่ติดตัวมา`,ex.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "));
+  if(own.length) add(1.1+.3*own.length,`ดาวเกษตร ${own.length} ดวง (${own.map(th).join(", ")})`,`ด้าน${own.map(k=>PL_KW[k]).join(" / ")} มั่นคง พึ่งตัวเองได้`,own.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "));
+  if(deb.length) add(1+.2*deb.length,`ดาวนิจ ${deb.length} ดวง (${deb.map(th).join(", ")})`,`ด้าน${deb.map(k=>PL_KW[k]).join(" / ")} ต้องฝึกมากกว่าคนอื่น แต่ถ้าฝึกได้จะกลายเป็นจุดแข็ง (ตำราเรียกนิจภังค์)`,deb.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "),"ต้องฝึก");
+  { const d=Math.abs(wrap180(P("Moon").lon-P("Sun").lon)); if(d<12) add(1,"เกิดใกล้วันเดือนดับ","เป็นคนเริ่มต้นสิ่งใหม่ มีพลังภายในแรง ทำตามใจตัวเองมากกว่าตามคนอื่น",`ดวงจันทร์ห่างดวงอาทิตย์ ${d.toFixed(0)}°`); else if(d>168) add(1,"เกิดใกล้วันเพ็ญ","อารมณ์และเหตุผลดึงกันสองทาง ความสัมพันธ์กับคนอื่นสำคัญมากในชีวิต",`ดวงจันทร์เล็งดวงอาทิตย์ (ห่าง ${d.toFixed(0)}°)`); }
+  { const rx=N0.P.filter(p=>p.sp<0&&!["Rahu","Ketu","Sun","Moon"].includes(p.k)&&!DP_OUTER.includes(p.k)); if(rx.length>=2) add(.9+.2*rx.length,`ดาวพักร์ (ถอยหลัง) ${rx.length} ดวง`,`ด้าน${rx.map(p=>PL_KW[p.k]).join(" / ")} คิดลึก ทำซ้ำจนเก่ง ได้ผลช้าแต่แน่น ตำราว่าดาวพักร์มีกำลังมากขึ้น`,rx.map(p=>th(p.k)).join(", ")); }
+  it.sort((a,b)=>b.w-a.w);
+  // body marks (Kalapurusha: house -> body part; houses 2-6 right side, 8-12 left side)
+  const mk=[]; N0.P.forEach(p=>{ if(!DP_MARK[p.k]) return; const f={1:1.5,6:1.3,8:1.3}[p.h]||1; const base={Rahu:1,Mars:1,Saturn:.9,Ketu:.8,Sun:.6}[p.k]*f; const side=p.h>=2&&p.h<=6?"ด้านขวา":p.h>=8?"ด้านซ้าย":"แนวกลางลำตัว";
+    mk.push({w:base,t:`${DP_MARK[p.k]} บริเวณ${DP_HOUSE_BODY[p.h-1]} (${side})`,why:`ดาว${th(p.k)}อยู่เรือน ${p.h}`}); });
+  { const r=P("Rahu"); mk.push({w:.7,t:`ไฝหรือปานบริเวณ${DP_SIGN_BODY[sg(r.z)].split(" ").slice(0,2).join(" ")}`,why:`ราหูอยู่ราศี${SIGNS[sg(r.z)]}`}); }
+  mk.sort((a,b)=>b.w-a.w); const marks=mk.slice(0,4);
+  const lg=sg(N0.ref);
+  const items=it.slice(0,9).map((x,i)=>`<li><b>${x.t}</b>${x.tag?` <span class="evl ${x.tag==="โยคเตือน"||x.tag==="ต้องฝึก"||x.tag==="รูปแบบเข้ม"?"down":"up"}">${x.tag}</span>`:""}${x.w>=2.2?" "+fantong():""}<br>${x.d}</li>`).join("");
+  const html=`<div class="ntdeep"><b class="dph">ดาวเรียงตัวพิเศษตามตำรา</b>${items?`<ul class="dplist">${items}</ul>`:`<p>ดวงนี้ไม่มีโยคใหญ่เด่นชัด เป็นดวงเรียบ ๆ ที่ได้ผลตามแรงที่ลงไป ข้อดีคือไม่มีโยคร้ายหนักเช่นกัน</p>`}
+    <b class="dph">จุดสำคัญบนร่างกาย (ไฝ ปาน แผลเป็น)</b><ul class="dplist">${marks.map(m=>`<li>${m.t}</li>`).join("")}<li>ลัคนาราศี${SIGNS[lg]}: ${["จุดเด่นอยู่ที่ศีรษะและหน้าผาก มักมีรอยหรือไฝแถวคิ้วหรือไรผม","จุดเด่นอยู่ที่ลำคอและใบหน้า เสียงเป็นเอกลักษณ์","จุดเด่นอยู่ที่แขนและมือ ท่าทางมือเยอะเวลาพูด","จุดเด่นอยู่ที่ใบหน้ากลมและหน้าอก","จุดเด่นอยู่ที่ผมและแผ่นหลัง ยืนตัวตรง","จุดเด่นอยู่ที่มือและช่วงท้อง ดูเรียบร้อย","จุดเด่นอยู่ที่รอยยิ้มและเอว อาจมีลักยิ้ม","จุดเด่นอยู่ที่ดวงตาคม ตำราว่ามักมีไฝในที่ร่มผ้า","จุดเด่นอยู่ที่ต้นขาและสะโพก ช่วงขายาว","จุดเด่นอยู่ที่หัวเข่าและโครงกระดูกชัด","จุดเด่นอยู่ที่น่องและข้อเท้า","จุดเด่นอยู่ที่เท้าและดวงตา"][lg]}</li></ul>
+    <p class="muted dpnote">อ่านตามตำรากาลปุรุษ (เรือน 1 = ศีรษะ ไล่ลงไปถึงเรือน 12 = เท้า; เรือน 2–6 ด้านขวา เรือน 8–12 ด้านซ้าย)${hasT?"":" · ไม่ทราบเวลาเกิด ตำแหน่งบนร่างกายอาจคลาด"} ลองเช็กดูว่าตรงไหม · ใช้เป็นแนวทางและเพื่อความบันเทิง</p></div>`;
+  const det=`โยคที่พบ: ${it.length?it.map(x=>`${x.t} (${x.why})`).join(" · "):"ไม่มี"} · จุดบนร่างกาย: ${marks.map(m=>m.why).join(", ")}${hasT?"":" · ไม่ทราบเวลาเกิด ตรวจโยคที่ต้องใช้ลัคนาไม่ได้"}`;
+  return {html,det,n:it.length};
+}
 function natalTopics(N0){
   const P=k=>N0.P.find(p=>p.k===k), sg=z=>Math.floor(z/30), th=k=>nbody(k).th;
+  let DEEP={}; try{ DEEP=natalDeep(N0); }catch(e){ console.error(e); }
   return NT_DEF.map(T=>{
     let sc=0; const plus=[], minus=[]; const parts=[]; const noun=NT_NOUN[T.k];
     const add=(arr,t,pl)=>arr.push({t,p:pl});
@@ -2474,7 +2757,7 @@ function natalTopics(N0){
       if(v>0) add(plus,txt,`ด้าน${PL_KW[a.a]} กับ${PL_KW[a.b]} ไปด้วยกันได้ดี ช่วยเสริม${noun}`); else if(v<0) add(minus,txt,`ด้าน${PL_KW[a.a]} กับ${PL_KW[a.b]} มักดึงกันไปคนละทาง ทำให้ลังเลหรือตัดสินใจพลาดได้`); else parts.push(txt); });
     const L=sc>=1.6?0: sc>=.5?1: sc>-.5?2: sc>-1.6?3:4;
     const word=["เด่นมาก","ดี","กลาง ๆ","ต้องระวัง","อ่อน"][L];
-    const summary = L<=1? T.good : L>=3? T.bad : `มีทั้งจุดดีและจุดที่ต้องระวังพอ ๆ กัน ${T.good.split(" ")[0]} แต่${T.bad.split(" ")[0]}`;
+    const DP=DEEP[T.k]; const summary = L<=1? T.good : L>=3? T.bad : DP&&DP.head? DP.head : `มีทั้งจุดดีและจุดที่ต้องระวังพอ ๆ กัน ${T.good.split(" ")[0]} แต่${T.bad.split(" ")[0]}`;
     const uniq=a=>[...new Set(a.map(x=>x.p))];
     const pp=uniq(plus).slice(0,2), mp=uniq(minus).slice(0,2);
     const html=`<span class="evl ${LVL_CLS[L]}">${word}</span> <b>${summary}</b><br>${NT_LONG[T.k][L]}`
@@ -2484,8 +2767,9 @@ function natalTopics(N0){
       +`<span class="ntper" data-tp="${T.k}"></span>`;
     const det=parts.join(" · ")
       +(plus.length?`<br><span class="up">จุดแข็ง:</span> ${plus.slice(0,3).map(x=>x.t).join(" · ")}`:"")
-      +(minus.length?`<br><span class="down">จุดที่ต้องระวัง:</span> ${minus.slice(0,3).map(x=>x.t).join(" · ")}`:"");
-    return {k:T.k, title:T.title, html, det, L};
+      +(minus.length?`<br><span class="down">จุดที่ต้องระวัง:</span> ${minus.slice(0,3).map(x=>x.t).join(" · ")}`:"")
+      +(DP&&DP.det?`<br>${DP.det}`:"");
+    return {k:T.k, title:T.title, html, det, L, deep:DP?DP.html:""};
   });
 }
 /* good / careful periods ahead for each life area, from the life chart's yearly scores */
@@ -2538,7 +2822,7 @@ function luckyHtml(N0){
     <p class="note">เป็นความเชื่อตามคติโบราณ ใช้เพื่อความสบายใจและความบันเทิง</p></div>`;
 }
 /* ---------- ภาพรวมชีวิต (ฟันธง): one decisive summary card on top of the natal reading ---------- */
-Object.assign(NT_IC,{sum:['#c9a227','<path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>']});
+Object.assign(NT_IC,{spec:['#b8509e','<path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15.2l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8zM5.5 15.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/>'],sum:['#c9a227','<path d="M12 2.8l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.8l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>']});
 /* ---------- ทายเหตุการณ์ในอดีต: past-event guesses from the life chart, with a self-check and random decoys ---------- */
 const PAST_KEY="mo-pastcheck-v1";
 const PAST_TXT={
@@ -2664,7 +2948,8 @@ function drawNatal(){
   const elDet=`นับจากราศีของดาว 7 ดวงหลัก${N0.asc!=null?"และลัคนา":""}: ไฟ ${cnt[0]} · ดิน ${cnt[1]} · ลม ${cnt[2]} · น้ำ ${cnt[3]}`;
   if(cnt[top]===cnt[low]) secs.push(["ธาตุเด่น (สมดุลทั้งสี่ธาตุ)", `ธาตุทั้งสี่สมดุลกัน เป็นคนปรับตัวได้หลายแบบ ไม่สุดโต่งไปทางใด เข้ากับคนได้หลายประเภท`, elDet,"elem","elbal"]); else secs.push([`ธาตุเด่น (ธาตุ${ELEM[top][0]})`, `เป็นคน${ELEM[top][1]} (ธาตุ${ELEM[top][0]}) สิ่งที่ควรฝึกเพิ่มคือ${ELEM_LACK[low]} (ธาตุ${ELEM[low][0]}) ถ้าเติมส่วนนี้ได้ ชีวิตจะสมดุลขึ้นมาก`, elDet,"elem","el"+top]);
   // life areas: money, work, love, health, luck
-  natalTopics(N0).forEach(t=>secs.push([t.title, t.html, t.det, t.k]));
+  natalTopics(N0).forEach(t=>secs.push([t.title, t.html, t.det, t.k, undefined, t.deep]));
+  try{ const SP=natalSpecial(N0); secs.push(["ลักษณะพิเศษของดวงนี้ (ดาวเรียงตัวตามตำรา และจุดบนร่างกาย)", "", SP.det, "spec", undefined, SP.html]); }catch(e){ console.error(e); }
   secs.push(["สีนำโชค สิ่งศักดิ์สิทธิ์ และเลขนำโชค (ตามคติไทย)", luckyHtml(N0), "", "lucky"]);
   // aspects
   const aspTxt=N0.asp.slice(0,6).map(a=>`<li><span class="chip ${a.cls}">${ASPECTS.find(x=>x.a===a.ang).th}</span> ${nbody(a.a).th}–${nbody(a.b).th}: ${PL_KW[a.a]} กับ${PL_KW[a.b]} ${ASP_PHRASE[a.ang]} <span class="muted mono">(ห่าง ${a.off.toFixed(1)}°)</span></li>`).join("");
@@ -2673,7 +2958,7 @@ function drawNatal(){
   drawNatalEvents(N0);
   const openDet=starDetOpen();
   let OV=null; try{ OV=natalOverview(N0); }catch(e){ console.error(e); }
-  $("natalOut").innerHTML = (OV?`<div class="rd ntcard ntwide" data-sec="sum" style="${ntStyle("sum")}">${ntHead("ภาพรวมชีวิต (ฟันธง อะไรเด่น อะไรต้องระวัง)","sum")}${OV.html}<details class="stardet" data-k="sum"${openDet.includes("sum")?" open":""}><summary>ดูข้อมูลดาว</summary><p>${OV.det}</p></details></div>`:"") + secs.map(([h,p,d,k,ik])=>`<div class="rd conj ntcard" data-sec="${k||""}" style="${ntStyle(ik||k)}">${ntHead(h,k,ik)}<p>${p}</p>${d?`<details class="stardet" data-k="${k}"${openDet.includes(k)?" open":""}><summary>ดูข้อมูลดาว</summary><p>${d}</p></details>`:""}</div>`).join("")
+  $("natalOut").innerHTML = (OV?`<div class="rd ntcard ntwide" data-sec="sum" style="${ntStyle("sum")}">${ntHead("ภาพรวมชีวิต (ฟันธง อะไรเด่น อะไรต้องระวัง)","sum")}${OV.html}<details class="stardet" data-k="sum"${openDet.includes("sum")?" open":""}><summary>ดูข้อมูลดาว</summary><p>${OV.det}</p></details></div>`:"") + secs.map(([h,p,d,k,ik,x])=>`<div class="rd conj ntcard" data-sec="${k||""}" style="${ntStyle(ik||k)}">${ntHead(h,k,ik)}${p?`<p>${p}</p>`:""}${x||""}${d?`<details class="stardet" data-k="${k}"${openDet.includes(k)?" open":""}><summary>ดูข้อมูลดาว</summary><p>${d}</p></details>`:""}</div>`).join("")
     + `<div class="rd ntcard" data-sec="asp" style="${ntStyle("asp")}">${ntHead("มุมดาวสำคัญในดวงกำเนิด","asp")}<details class="stardet" data-k="asp"${openDet.includes("asp")?" open":""}><summary>ดูข้อมูลดาว</summary><ul class="nlist">${aspTxt||'<li class="muted">ไม่มีมุมแคบ</li>'}</ul></details></div>`
     + `<div class="rd ntcard" data-sec="tr" style="${ntStyle("tr")}">${ntHead(`ดาวจร ณ ${thDate(curDay)} (${ageTxt(N0,curDay+0.5)})`,"tr")}<details class="stardet" data-k="tr"${openDet.includes("tr")?" open":""}><summary>ดูข้อมูลดาว${tr.length?` (${tr.length} รายการ)`:""}</summary><ul class="nlist">${trTxt}</ul></details><p class="note">เปลี่ยนวันที่จากแถบด้านบนเพื่อดูดาวจรวันอื่น</p></div>`;
   try{ const box=$("nAscBoth"); const A0=N0.ascAuto;
@@ -2737,6 +3022,7 @@ function pdfBlocks(N0, full, extra){
   const pers=["asc","notime","sun","moon","elem"].map(card).filter(Boolean);
   for(let i=0;i<pers.length;i+=2) B.push({br:i===0, html:(i===0?pdfBanner("pers"):"")+`<div class="pdf2c">${pers[i]}${pers[i+1]||"<div></div>"}</div>`});
   NT_DEF.forEach((T,i)=>{ const h=card(T.k); if(h) B.push({br:i===0, html:(i===0?pdfBanner("areas"):"")+h}); });
+  { const sp=card("spec"); if(sp) B.push({html:sp}); }
   const lk=card("lucky"); if(lk) B.push({html:lk});
   // ---- life chart, highlights, next 10 years
   const svg=document.querySelector("#lifeOut svg"); const Y=lifeCompute(N0); const nowAge=ageAt(N0,nowDay).y;
@@ -2755,7 +3041,7 @@ function pdfBlocks(N0, full, extra){
   (extra?window.PDF_EXTRA||[]:[]).forEach(f=>{ try{ (f(N0)||[]).forEach(b=>B.push(b)); }catch(e){ console.error(e); } });
   if(full){
     const tbl=$("natalTbl"); B.push({br:true, html:pdfBanner("apx")+`<p class="pdfsub">${esc($("natalMeta").textContent)}</p>${tbl?`<table class="pdftbl">${tbl.innerHTML}</table>`:""}`});
-    ["asc","sun","moon","elem",...NT_DEF.map(T=>T.k),"asp"].forEach(k=>{ const h=det(k); if(h) B.push(h); });
+    ["asc","sun","moon","elem",...NT_DEF.map(T=>T.k),"spec","asp"].forEach(k=>{ const h=det(k); if(h) B.push(h); });
   }
   return B.map(b=>typeof b==="string"?{html:b}:b);
 }
