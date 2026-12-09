@@ -208,6 +208,14 @@ html{overflow-anchor:none}
 .pglist li{display:flex;gap:6px;align-items:flex-start;border-left:3px solid var(--c,var(--line));padding-left:8px;line-height:1.5}
 .urdialwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:start;margin:8px 16px 0}
 @media(max-width:800px){.urdialwrap{grid-template-columns:1fr}}
+.bmwrap{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:12px;align-items:start;margin:4px 0 2px}
+.bmwrap svg.bodymap{width:100%;max-width:350px;display:block;margin:0 auto}
+@media(max-width:640px){.bmwrap{grid-template-columns:1fr}.bmwrap svg.bodymap{max-width:330px}}
+.bmlist{list-style:none;margin:0;padding:0}.bmlist li{display:flex;gap:8px;align-items:flex-start;margin:5px 0}
+.bmn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-weight:700;font-size:.78rem;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);margin-top:2px}
+.bmleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;margin:2px 0 4px}.bmleg span{display:inline-flex;align-items:center;gap:5px}.bmleg i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.bmside{font-size:.78rem;color:var(--muted)}
+.pdfroot .bmwrap{grid-template-columns:260px 1fr}
 .urtbl{font-size:.86rem;width:100%}.urtbl td,.urtbl th{padding:3px 8px}
 .pdfroot .urdialwrap{grid-template-columns:330px 1fr;margin:6px 0 0}
 .pgline{position:relative;height:130px;margin:4px 6px 10px}
@@ -2921,6 +2929,39 @@ const DP_P7={Sun:"มีความเป็นผู้นำ ถือตั�
 const DP_PL_JOB={Sun:"ราชการ ผู้บริหาร",Moon:"งานบริการ อาหาร พยาบาล",Mercury:"ค้าขาย ไอที สื่อสาร บัญชี",Venus:"ศิลปะ ความงาม แฟชั่น บันเทิง",Mars:"ทหาร ตำรวจ วิศวกร แพทย์ นักกีฬา",Jupiter:"ครู กฎหมาย การเงินการธนาคาร",Saturn:"วิศวกรรม อสังหา งานระบบ งานราชการ",Rahu:"ธุรกิจต่างประเทศ เทคโนโลยี สื่อออนไลน์",Ketu:"งานวิจัย การแพทย์ งานศาสนา",Uranus:"เทคโนโลยี นวัตกรรม",Neptune:"ศิลปะ ดนตรี งานเยียวยา",Pluto:"งานวิจัย การเงินเชิงลึก"};
 const DP_MEET=["คุณเป็นฝ่ายเจอเอง หรือเขาเดินเข้ามาหาโดยตรง","ผ่านเรื่องงานเงิน การค้า หรือคนในครอบครัวแนะนำ","ผ่านเพื่อนบ้าน พี่น้อง โซเชียลมีเดีย หรือการเดินทางใกล้ ๆ","ผ่านครอบครัว ญาติผู้ใหญ่ หรือคนแถวบ้าน","ผ่านงานสังสรรค์ งานอดิเรก ที่เรียน หรือกิจกรรมสนุก ๆ","ที่ทำงาน เพื่อนร่วมงาน หรือสถานที่บริการ เช่น โรงพยาบาล ฟิตเนส","ผ่านการติดต่องาน หุ้นส่วน หรือคนที่ตั้งใจหาคู่ให้","แบบกะทันหัน ในช่วงชีวิตมีวิกฤตหรือความเปลี่ยนแปลง","ผ่านการเดินทางไกล ต่างประเทศ มหาวิทยาลัย หรือวัด","ที่ทำงาน วงการอาชีพ หรือเป็นคนที่มีตำแหน่งสูงกว่า","ผ่านกลุ่มเพื่อน ชมรม หรือคอมมูนิตี้ออนไลน์","ที่ไกลหรือต่างแดน หรือความสัมพันธ์เริ่มแบบเงียบ ๆ ไม่เปิดเผย"];
 const DP_MARK={Mars:"แผลเป็นจากของมีคม แผลไฟลวก หรือรอยผ่าตัด",Saturn:"ไฝสีเข้ม ปานคล้ำ หรือผิวหยาบเป็นจุด",Rahu:"ไฝดำ หรือปานดำ",Ketu:"แผลเป็นเล็ก ๆ ไฝแดง หรือรอยที่จำที่มาไม่ได้",Sun:"ปานแดง หรือรอยจากความร้อน"};
+// body-figure pins: region -> [view f/b, dx (owner's right +), y] in a 120x300 figure
+const BM_REG={head:["f",0,15],face:["f",6,24],neck:["f",5,50],shoulder:["f",27,63],arm:["f",36,100],chest:["f",13,77],upabd:["f",10,98],waist:["f",12,116],lowbelly:["f",0,134],groin:["f",0,150],
+  hipthigh:["f",15,168],knee:["f",13,200],shin:["f",13,238],foot:["f",11,288],upback:["b",0,84],lowback:["b",0,122],tail:["b",0,144],calf:["b",13,238]};
+const BM_HOUSE=["head","face","neck","chest","upabd","waist","lowbelly","tail","hipthigh","knee","shin","foot"];
+const BM_SIGN=[["head",0],["neck",0],["shoulder",2],["chest",0],["upback",0],["upabd",0],["lowback",0],["groin",0],["hipthigh",2],["knee",2],["calf",2],["foot",2]];
+const BM_LG=[["head",0],["neck",0],["arm",2],["chest",0],["upback",0],["upabd",0],["waist",0],["face",0],["hipthigh",2],["knee",2],["calf",2],["foot",2]];
+const BM_TYP={mole:["#4a4f7a","ไฝ"],birth:["#d23f5f","ปาน"],scar:["#e07b1f","แผลเป็น"],lg:["#c9a24d","จุดเด่นตามลัคนา"]};
+const BM_PTYP={Mars:"scar",Saturn:"mole",Rahu:"mole",Ketu:"scar",Sun:"birth"};
+let BM_PATH=null;
+function bmPath(){ if(BM_PATH) return BM_PATH;
+  const H=[[7,44],[8,54],[20,58],[31,63],[35,72],[37,92],[39,112],[41,132],[42,146],[41,156],[37,158],[34,150],[33,134],[30,112],[28,92],[26,79],[25,92],[22,112],[25,128],[27,145],[25,170],[21,198],[20,212],[20,232],[16,262],[14,278],[19,289],[16,293],[5,293],[5,280],[6,262],[7,232],[6,212],[5,198],[4,172],[1,155]];
+  const pts=[...H.map(([x,y])=>[60+x,y]),[60,153],...H.slice().reverse().map(([x,y])=>[60-x,y])], n=pts.length, f=v=>v.toFixed(1);
+  let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for(let i=0;i<n;i++){ const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`; }
+  return BM_PATH=d+"Z"; }
+function bodyMapSvg(marks){
+  const OX={f:15,b:165}, OY=8, gold="#c9a24d", used=[];
+  const fig=(ox,lab,lt,rt)=>`<g transform="translate(${ox} ${OY})"><ellipse cx="60" cy="26" rx="14" ry="17" fill="${gold}" fill-opacity=".13" stroke="${gold}" stroke-opacity=".85" stroke-width="1.3"/><path d="${bmPath()}" fill="${gold}" fill-opacity=".13" stroke="${gold}" stroke-opacity=".85" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="60" y1="46" x2="60" y2="150" stroke="${gold}" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="3 3"/>
+    <text x="2" y="58" font-size="10" fill="${gold}" text-anchor="start">${lt}</text><text x="118" y="58" font-size="10" fill="${gold}" text-anchor="end">${rt}</text>
+    <text x="60" y="310" font-size="11.5" font-weight="700" fill="${gold}" text-anchor="middle">${lab}</text></g>`;
+  let s=`<svg class="bodymap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330" font-family="Sarabun,'Noto Sans Thai',Tahoma,sans-serif">`;
+  s+=fig(OX.f,"ด้านหน้า","ขวา","ซ้าย")+fig(OX.b,"ด้านหลัง","ซ้าย","ขวา");
+  marks.forEach((m,i)=>{ const [v,dx,y]=BM_REG[m.pin.reg]; const c=BM_TYP[m.typ][0];
+    const sides=m.pin.s===2&&dx?[1,-1]:[m.pin.s===2?0:m.pin.s];
+    sides.forEach(sd=>{ let x=OX[v]+60+(v==="f"?-1:1)*dx*sd, yy=OY+y;
+      { const x0=x,y0=yy, OFF=[[0,0],[0,19],[0,-19],[19,0],[-19,0],[0,38],[0,-38],[19,19],[-19,19]]; for(const [ax,ay] of OFF){ x=x0+ax; yy=y0+ay; if(!used.some(u=>Math.hypot(u[0]-x,u[1]-yy)<19)) break; } }
+      used.push([x,yy]);
+      s+=`<circle cx="${x}" cy="${yy}" r="11" fill="${c}" fill-opacity=".28"/>`+(m.typ==="lg"
+        ?`<path d="M${x} ${yy-9}L${x+2.6} ${yy-2.8}L${x+8.6} ${yy-2.8}L${x+3.8} ${yy+1.2}L${x+5.6} ${yy+7.6}L${x} ${yy+3.8}L${x-5.6} ${yy+7.6}L${x-3.8} ${yy+1.2}L${x-8.6} ${yy-2.8}L${x-2.6} ${yy-2.8}Z" fill="${c}" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>`
+        :`<circle cx="${x}" cy="${yy}" r="7.5" fill="${c}" stroke="#ffffff" stroke-width="1.5"/><text x="${x}" y="${yy+3.4}" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">${i+1}</text>`); }); });
+  return s+`</svg>`; }
 let DP_SURE=true, DP_CERT="";
 const fantong=()=>DP_SURE?`<span class="ovtag">ฟันธง!</span>`:"";
 const ftH=s=>DP_SURE&&s?"ฟันธง! ":"";
@@ -3132,14 +3173,16 @@ function natalSpecial(N0){
   { const rx=N0.P.filter(p=>p.sp<0&&!["Rahu","Ketu","Sun","Moon"].includes(p.k)&&!DP_OUTER.includes(p.k)); if(rx.length>=2) add(.9+.2*rx.length,`ดาวพักร์ (ถอยหลัง) ${rx.length} ดวง`,`ด้าน${rx.map(p=>PL_KW[p.k]).join(" / ")} คิดลึก ทำซ้ำจนเก่ง ได้ผลช้าแต่แน่น ตำราว่าดาวพักร์มีกำลังมากขึ้น`,rx.map(p=>th(p.k)).join(", ")); }
   it.sort((a,b)=>b.w-a.w);
   // body marks (Kalapurusha: house -> body part; houses 2-6 right side, 8-12 left side)
-  const mk=[]; N0.P.forEach(p=>{ if(!DP_MARK[p.k]) return; const f={1:1.5,6:1.3,8:1.3}[p.h]||1; const base={Rahu:1,Mars:1,Saturn:.9,Ketu:.8,Sun:.6}[p.k]*f; const side=p.h>=2&&p.h<=6?"ด้านขวา":p.h>=8?"ด้านซ้าย":"แนวกลางลำตัว";
-    mk.push({w:base,t:`${DP_MARK[p.k]} บริเวณ${DP_HOUSE_BODY[p.h-1]} (${side})`,why:`ดาว${th(p.k)}อยู่เรือน ${p.h}`}); });
-  { const r=P("Rahu"); mk.push({w:.7,t:`ไฝหรือปานบริเวณ${DP_SIGN_BODY[sg(r.z)].split(" ").slice(0,2).join(" ")}`,why:`ราหูอยู่ราศี${SIGNS[sg(r.z)]}`}); }
+  const mk=[]; N0.P.forEach(p=>{ if(!DP_MARK[p.k]) return; const f={1:1.5,6:1.3,8:1.3}[p.h]||1; const base={Rahu:1,Mars:1,Saturn:.9,Ketu:.8,Sun:.6}[p.k]*f; const sd=p.h>=2&&p.h<=6?1:p.h>=8?-1:0; const side=["ด้านซ้าย","แนวกลางลำตัว","ด้านขวา"][sd+1];
+    mk.push({w:base,t:`${DP_MARK[p.k]} บริเวณ${DP_HOUSE_BODY[p.h-1]} (${side})`,why:`ดาว${th(p.k)}อยู่เรือน ${p.h}`,typ:BM_PTYP[p.k],pin:{reg:BM_HOUSE[p.h-1],s:sd}}); });
+  { const r=P("Rahu"), rs=sg(r.z); mk.push({w:.7,t:`ไฝหรือปานบริเวณ${DP_SIGN_BODY[rs].split(" ").slice(0,2).join(" ")}${BM_SIGN[rs][1]===2?" (ข้างใดข้างหนึ่ง)":""}`,why:`ราหูอยู่ราศี${SIGNS[rs]}`,typ:"mole",pin:{reg:BM_SIGN[rs][0],s:BM_SIGN[rs][1]}}); }
   mk.sort((a,b)=>b.w-a.w); const marks=mk.slice(0,4);
   const lg=sg(N0.ref);
   const items=it.slice(0,9).map((x,i)=>`<li><b>${x.t}</b>${x.tag?` <span class="evl ${x.tag==="โยคเตือน"||x.tag==="ต้องฝึก"||x.tag==="รูปแบบเข้ม"?"down":"up"}">${x.tag}</span>`:""}${x.w>=2.5?" "+fantong():""}<br>${x.d}</li>`).join("");
   const html=`<div class="ntdeep">${DP_CERT?`<p class="dpcert">⚠️ ${DP_CERT}</p>`:""}<b class="dph">ดาวเรียงตัวพิเศษตามตำรา</b>${items?`<ul class="dplist">${items}</ul>`:`<p>ดวงนี้ไม่มีโยคใหญ่เด่นชัด เป็นดวงเรียบ ๆ ที่ได้ผลตามแรงที่ลงไป ข้อดีคือไม่มีโยคร้ายหนักเช่นกัน</p>`}
-    <b class="dph">จุดสำคัญบนร่างกาย (ไฝ ปาน แผลเป็น)</b><ul class="dplist">${marks.map(m=>`<li>${m.t}</li>`).join("")}<li>ลัคนาราศี${SIGNS[lg]}: ${["จุดเด่นอยู่ที่ศีรษะและหน้าผาก มักมีรอยหรือไฝแถวคิ้วหรือไรผม","จุดเด่นอยู่ที่ลำคอและใบหน้า เสียงเป็นเอกลักษณ์","จุดเด่นอยู่ที่แขนและมือ ท่าทางมือเยอะเวลาพูด","จุดเด่นอยู่ที่ใบหน้ากลมและหน้าอก","จุดเด่นอยู่ที่ผมและแผ่นหลัง ยืนตัวตรง","จุดเด่นอยู่ที่มือและช่วงท้อง ดูเรียบร้อย","จุดเด่นอยู่ที่รอยยิ้มและเอว อาจมีลักยิ้ม","จุดเด่นอยู่ที่ดวงตาคม ตำราว่ามักมีไฝในที่ร่มผ้า","จุดเด่นอยู่ที่ต้นขาและสะโพก ช่วงขายาว","จุดเด่นอยู่ที่หัวเข่าและโครงกระดูกชัด","จุดเด่นอยู่ที่น่องและข้อเท้า","จุดเด่นอยู่ที่เท้าและดวงตา"][lg]}</li></ul>
+    <b class="dph">จุดสำคัญบนร่างกาย (ไฝ ปาน แผลเป็น)</b>${(()=>{ const LGT=["จุดเด่นอยู่ที่ศีรษะและหน้าผาก มักมีรอยหรือไฝแถวคิ้วหรือไรผม","จุดเด่นอยู่ที่ลำคอและใบหน้า เสียงเป็นเอกลักษณ์","จุดเด่นอยู่ที่แขนและมือ ท่าทางมือเยอะเวลาพูด","จุดเด่นอยู่ที่ใบหน้ากลมและหน้าอก","จุดเด่นอยู่ที่ผมและแผ่นหลัง ยืนตัวตรง","จุดเด่นอยู่ที่มือและช่วงท้อง ดูเรียบร้อย","จุดเด่นอยู่ที่รอยยิ้มและเอว อาจมีลักยิ้ม","จุดเด่นอยู่ที่ดวงตาคม ตำราว่ามักมีไฝในที่ร่มผ้า","จุดเด่นอยู่ที่ต้นขาและสะโพก ช่วงขายาว","จุดเด่นอยู่ที่หัวเข่าและโครงกระดูกชัด","จุดเด่นอยู่ที่น่องและข้อเท้า","จุดเด่นอยู่ที่เท้าและดวงตา"]; const all=[...marks,{t:`ลัคนาราศี${SIGNS[lg]}: ${LGT[lg]}`,typ:"lg",pin:{reg:BM_LG[lg][0],s:BM_LG[lg][1]}}];
+      const tys=[...new Set(all.map(m=>m.typ))];
+      return `<div class="bmwrap">${bodyMapSvg(all)}<div><div class="bmleg">${tys.map(t=>`<span><i style="background:${BM_TYP[t][0]}"></i>${BM_TYP[t][1]}</span>`).join("")}</div><ol class="bmlist">${all.map((m,i)=>`<li><span class="bmn" style="background:${BM_TYP[m.typ][0]}">${m.typ==="lg"?"★":i+1}</span><span>${m.t}</span></li>`).join("")}</ol><div class="bmside">ซ้าย/ขวา คือข้างของเจ้าของดวงเอง (รูปด้านหน้าเหมือนยืนหันหน้าเข้าหาเรา ข้างขวาของเจ้าของดวงจึงอยู่ทางซ้ายของภาพ)</div></div></div>`; })()}
     <p class="muted dpnote">อ่านตามตำรากาลปุรุษ (เรือน 1 = ศีรษะ ไล่ลงไปถึงเรือน 12 = เท้า; เรือน 2–6 ด้านขวา เรือน 8–12 ด้านซ้าย)${hasT?"":" · ไม่ทราบเวลาเกิด ตำแหน่งบนร่างกายอาจคลาด"} ลองเช็กดูว่าตรงไหม · ใช้เป็นแนวทางและเพื่อความบันเทิง</p></div>`;
   const det=`โยคที่พบ: ${it.length?it.map(x=>`${x.t} (${x.why})`).join(" · "):"ไม่มี"} · จุดบนร่างกาย: ${marks.map(m=>m.why).join(", ")}${hasT?"":" · ไม่ทราบเวลาเกิด ตรวจโยคที่ต้องใช้ลัคนาไม่ได้"}`;
   return {html,det,n:it.length};
@@ -3481,7 +3524,7 @@ function pdfBanner(id){ const [c,ic,t,sub]=PDF_SEC[id]; const path=(NT_IC[ic]||N
   return `<div class="pdfban" style="background:linear-gradient(90deg,${c},${hexRgba(c,.75)})"><span class="pdfbic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></div>`; }
 function pdfBlocks(N0, full, extra){
   const B=[]; const out=$("natalOut"); const inp=N0.inp; const nowDay=Date.now()/DAY;
-  const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot").forEach(d=>d.remove()); c.classList.add("pdfcard"); return c.outerHTML; };
+  const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot").forEach(d=>d.remove()); const bs=el.querySelector("svg.bodymap"), bc=c.querySelector("svg.bodymap"); if(bs&&bc){ const t=document.createElement("div"); t.innerHTML=pdfImg(bs,260); bc.replaceWith(t.firstChild); } c.classList.add("pdfcard"); return c.outerHTML; };
   const det=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`)||document.querySelector(`#natalTech .rd[data-sec="${k}"]`); const d=el&&el.querySelector("details.stardet>:not(summary)"); return d?`<div class="pdfap"><b>${esc(el.querySelector(".ntmain")?el.querySelector(".ntmain").textContent:el.querySelector("h3").textContent)}</b>${d.outerHTML}</div>`:""; };
   const place=inp.place==="custom"?`ละติจูด ${inp.lat.toFixed(2)} ลองจิจูด ${inp.lon.toFixed(2)}`:esc(inp.place);
   // ---- cover: dark banner + natal wheel + legend + quick overview
