@@ -365,7 +365,7 @@ footer p{margin:4px 0}
 .rkseal{position:absolute;top:14px;right:18px;width:70px;height:70px;transform:rotate(-9deg);filter:drop-shadow(0 0 6px rgba(200,53,46,.35));opacity:.92}
 .rkseal svg{width:100%;height:100%;display:block}
 .rkeye{font-size:.72rem;letter-spacing:.24em;color:var(--brass);font-family:var(--f-mono);margin-top:2px}
-.rktitle{font-size:1.15rem;font-weight:700;margin:4px 0 2px;font-family:var(--f-display)}
+.rktitle{font-size:1.15rem;font-weight:700;margin:4px 0 2px;font-family:var(--f-display);padding:0 64px;line-height:1.35}
 .rkdate{font-size:1.45rem;font-weight:700;font-family:var(--f-display);background:linear-gradient(90deg,#f6dc9c,#e0ad4c 50%,#f6dc9c);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.3;padding:0 56px}
 :root[data-theme="light"] .rkdate{background:linear-gradient(90deg,#8a5a0c,#c08a1e 50%,#8a5a0c);-webkit-background-clip:text;background-clip:text}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .rkdate{background:linear-gradient(90deg,#8a5a0c,#c08a1e 50%,#8a5a0c);-webkit-background-clip:text;background-clip:text}}
@@ -402,7 +402,7 @@ footer p{margin:4px 0}
 .rkoth{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px 0 0;font-size:.78rem}.rkoth small{width:100%;color:var(--brass)}
 .rkoth span{padding:2px 8px;border-radius:999px;border:1px solid var(--lv,var(--line))}.rkoth span b{color:var(--lv);font-family:var(--f-mono)}.rkoth span.cur{background:var(--brass-soft)}
 .rksrc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:14px}.rksrc li{margin:2px 0}
-@media(max-width:600px){.rkcell{min-height:62px;padding:4px}.rkcl{display:none}.rkcd{font-size:.85rem}.rkdate{font-size:1.2rem;padding:0 50px}.rkseal{width:54px;height:54px;top:10px;right:10px}.rkcard{padding:16px 10px 28px}}
+@media(max-width:600px){.rkcell{min-height:62px;padding:4px}.rkcl{display:none}.rkcd{font-size:.85rem}.rkdate{font-size:1.2rem;padding:0 50px}.rktitle{padding:0 52px;font-size:1.02rem}.rkseal{width:54px;height:54px;top:10px;right:10px}.rkcard{padding:16px 10px 28px}}
 </style>
 
 <div class="wrap">
@@ -4386,7 +4386,8 @@ const RK_ACT={
   trip:{t:"เดินทางไกล · ย้ายงาน",ic:"✈️",good:["เทศาตรี","มหัทธโน","ราชา"],kala:"thong",merc:.6},
   invest:{t:"เริ่มลงทุน · เปิดพอร์ต",ic:"📈",good:["มหัทธโน","ราชา"],kala:"thong",money:1,merc:.6},
   job:{t:"สมัครงาน · สอบ · สัมภาษณ์",ic:"🎓",good:["ราชา","มหัทธโน","เทวี"],kala:"athi",thu:1},
-  merit:{t:"ทำบุญ · บวช · ขอพร",ic:"🪷",good:["สมโณ","เทวี","ราชา"],kala:"athi",thu:1,pra:1}
+  merit:{t:"ทำบุญ · บวช · ขอพร",ic:"🪷",good:["สมโณ","เทวี","ราชา"],kala:"athi",thu:1,pra:1},
+  gov:{t:"ส่งเอกสารจัดตั้งคณะกรรมการหมู่บ้าน · ยื่นเรื่องราชการ",ic:"📜",good:["ราชา","ภูมิปาโล","มหัทธโน"],kala:"thong athi",merc:1,hard:1}
 };
 const RK_WED_MD={1:2,4:2,5:6,8:6,6:4,3:4,7:8,10:8,9:10,12:10,11:12,2:12};   // เดือน -> ห้ามขึ้น/แรม n ค่ำ (งานแต่ง)
 const RK_WED_WD=[12,11,7,3,6,12,12];                                          // วัน -> ห้ามขึ้น/แรม n ค่ำ (งานแต่ง)
@@ -4417,8 +4418,8 @@ function rkDay(day,act,owners,night,sky){
   const A=RK_ACT[act], l=rkLunar(day); if(!l) return null; const wd=new Date(day*864e5).getUTCDay(), wn=wd+1; const cs=rkCS(day), K=rkKala(cs);
   const good=[], bad=[]; let s=0; const add=(v,txt,src)=>{ s+=v; (v>=0?good:bad).push({v,txt,src}); };
   const isT=K.thong.wd===wn, isA=K.athi.wd===wn, isU=K.ubat.wd===wn, isL=K.loka.wd===wn; const flags={isT,isA,isU,isL};
-  if(isT) add(A.kala==="thong"?16:12,`วันธงชัย ปี จ.ศ. ${cs} (วัน${RK_WD[wd]}) ทำการใดสำเร็จ มีชัย${A.kala==="thong"?" ตรงกับงานประเภทนี้":""}`,"กาลโยค");
-  if(isA) add(A.kala==="athi"?16:12,`วันอธิบดี ปี จ.ศ. ${cs} ให้คุณเรื่องอำนาจ บารมี ผู้ใหญ่${A.kala==="athi"?" ตรงกับงานประเภทนี้":""}`,"กาลโยค");
+  if(isT) add(A.kala.includes("thong")?16:12,`วันธงชัย ปี จ.ศ. ${cs} (วัน${RK_WD[wd]}) ทำการใดสำเร็จ มีชัย${A.kala.includes("thong")?" ตรงกับงานประเภทนี้":""}`,"กาลโยค");
+  if(isA) add(A.kala.includes("athi")?16:12,`วันอธิบดี ปี จ.ศ. ${cs} ให้คุณเรื่องอำนาจ บารมี ผู้ใหญ่${A.kala.includes("athi")?" ตรงกับงานประเภทนี้":""}`,"กาลโยค");
   if(isU) add(-20,`วันอุบาทว์ ปี จ.ศ. ${cs} ตำราห้ามทำการมงคลเฉพาะตัว`,"กาลโยค");
   if(isL) add(-24,`วันโลกาวินาศ ปี จ.ศ. ${cs} ตำราห้ามทำการมงคลทุกอย่าง${isT?" (ตรงกับวันธงชัยด้วย ดีร้ายหักล้าง ควรเลี่ยง)":""}`,"กาลโยค");
   const tt=l.wax?l.n:15+l.n;
@@ -4499,7 +4500,7 @@ function drawRoek(){
   $("rkOwn").innerHTML=rkOwnerOpts(st.own||"","ไม่ระบุ (ดูฤกษ์กลาง)"); $("rkOwn2").innerHTML=rkOwnerOpts(st.own2||"","ไม่มี");
   if(st.own&&$("rkOwn").value!==st.own) $("rkOwn").value=""; if(st.own2&&$("rkOwn2").value!==st.own2) $("rkOwn2").value="";
   if(!$("rkStart").value) $("rkStart").value=rkIso(rkToday());
-  const act=$("rkAct").value||"wed"; $("rkOwn2W").hidden=act!=="wed"&&act!=="deal"&&act!=="house";
+  const act=$("rkAct").value||"wed"; $("rkOwn2W").hidden=!["wed","deal","house","gov"].includes(act);
   const [ra,rb]=rkRange(); let d0=Math.round(Date.parse($("rkStart").value+"T00:00:00Z")/864e5); if(!isFinite(d0)) d0=rkToday(); d0=Math.max(ra,Math.min(rb,d0)); const d1=Math.min(rb,d0+(+$("rkSpan").value||30)-1);
   const all=rkOwners(); const pick=id=>{ const x=all.find(o=>o.id===id); return x?rkOwnerInfo(x.inp):null; };
   const owners=[pick($("rkOwn").value)].concat($("rkOwn2W").hidden?[]:[pick($("rkOwn2").value)]).filter(Boolean);
@@ -4520,7 +4521,7 @@ function drawRoek(){
 
 /* v58: report for one chosen day (+ optional time) */
 function rkOwnersNow(act){ const all=rkOwners(); const pick=id=>{ const x=all.find(o=>o.id===id); return x?rkOwnerInfo(x.inp):null; };
-  return [pick($("rkOwn").value)].concat(act==="wed"||act==="deal"||act==="house"?[pick($("rkOwn2").value)]:[]).filter(Boolean); }
+  return [pick($("rkOwn").value)].concat(act==="wed"||act==="deal"||act==="house"||act==="gov"?[pick($("rkOwn2").value)]:[]).filter(Boolean); }
 function drawRoekOne(){
   const box=$("rkOneOut"), v=$("rkOne").value; $("rkOneX").hidden=!v; if(!v){ box.innerHTML=""; return; }
   const [ra,rb]=rkRange(); let day=Math.round(Date.parse(v+"T00:00:00Z")/864e5);
