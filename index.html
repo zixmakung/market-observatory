@@ -393,6 +393,14 @@ footer p{margin:4px 0}
 .rkkala{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:4px 14px 10px}
 .rkkala>div{display:flex;flex-direction:column;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.8rem}
 .rkkala>div.good{border-color:rgba(60,196,140,.6)}.rkkala>div.bad{border-color:rgba(217,83,79,.6)}.rkkala b{font-size:1rem}.rkkala span{color:var(--muted)}
+.rkonebox{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:6px 10px;border:1px dashed rgba(224,173,76,.6);border-radius:12px}
+.rkonewrap{margin-top:6px;grid-template-columns:minmax(0,760px)}
+.rkyt{margin:10px 0 0;text-align:left}.rkyth{font-size:.8rem;color:var(--brass);margin:0 0 4px}.rkyth small{color:var(--muted);margin-left:8px}
+.rkyt table{font-size:.78rem;width:100%}.rkyt td,.rkyt th{padding:3px 6px;text-align:left;vertical-align:top}.rkyt td small{color:var(--muted)}
+.rkyt tr.best td{background:rgba(224,173,76,.12)}.rkyt tr.hit td{outline:1px solid var(--brass);background:rgba(224,173,76,.2)}
+@media(max-width:600px){.rkyt table{font-size:.7rem}.rkyt td small{display:none}.rkyt td,.rkyt th{padding:3px 3px}}
+.rkoth{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px 0 0;font-size:.78rem}.rkoth small{width:100%;color:var(--brass)}
+.rkoth span{padding:2px 8px;border-radius:999px;border:1px solid var(--lv,var(--line))}.rkoth span b{color:var(--lv);font-family:var(--f-mono)}.rkoth span.cur{background:var(--brass-soft)}
 .rksrc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:14px}.rksrc li{margin:2px 0}
 @media(max-width:600px){.rkcell{min-height:62px;padding:4px}.rkcl{display:none}.rkcd{font-size:.85rem}.rkdate{font-size:1.2rem;padding:0 50px}.rkseal{width:54px;height:54px;top:10px;right:10px}.rkcard{padding:16px 10px 28px}}
 </style>
@@ -503,8 +511,10 @@ footer p{margin:4px 0}
     <label class="field">เจ้าของงาน<select id="rkOwn"></select></label>
     <label class="field" id="rkOwn2W">คู่ / อีกฝ่าย<select id="rkOwn2"></select></label>
     <label class="field">ยามที่ใช้<select id="rkNight"><option value="0" selected>กลางวัน 06:00–18:00</option><option value="1">รวมหัวค่ำถึง 22:30</option></select></label>
+    <span class="rkonebox"><label class="field">ดูวันที่ระบุเอง<input type="date" id="rkOne"></label><label class="field">เวลา (ไม่บังคับ)<input type="time" id="rkOneT" class="tin"></label><button id="rkOneGo" class="pdfbtn">🔍 ดูวันนี้</button><button id="rkOneX" hidden>ปิด</button></span>
     <label class="field">แสดงอันดับ<select id="rkTop"><option value="3" selected>3 วัน</option><option value="5">5 วัน</option><option value="8">8 วัน</option></select></label>
   </div>
+  <div id="rkOneOut"></div>
   <div id="rkOut"></div>
   <ul class="rksrc">
     <li><b>ปฏิทินจันทรคติ</b> ใช้ชนิดปี (ปกติ อธิกวาร อธิกมาส) ของปฏิทินจันทรคติไทย พ.ศ. 2457–2700 ตรวจทุกวันกับ myhora.com เดือน ธ.ค. 2569 และ ม.ค. 2571 ตรงกันหมด และตรงกับวันมาฆบูชา วิสาขบูชา อาสาฬหบูชา ลอยกระทง ปี 2567–2569</li>
@@ -4436,40 +4446,43 @@ function rkDay(day,act,owners,night,sky){
     if(A.venus&&sky.venus.has(day)) add(-6,"ดาวศุกร์ถอยหลัง โหราศาสตร์สากลไม่นิยมเริ่มความสัมพันธ์","ดาวจริง"); }
   /* ยาม windows */
   const W=[]; const ys=[rkYamPlanets(wn,false),rkYamPlanets(wn,true)];
-  for(let n=0;n<2;n++) for(let i=0;i<(n?(night?3:0):8);i++){
+  for(let n=0;n<2;n++) for(let i=0;i<(n?(night===2?8:night?3:0):8);i++){
     const m0=(n?18*60:6*60)+i*90, pl=ys[n][i], pk=RK_PK[pl-1]; const nk=rkNakAt(day,m0+45); let v=0; const why=[];
-    if(A.good.includes(nk.name)){ v+=10; why.push(`${nk.name}ฤกษ์`); } else if(["โจโร","เพชฌฆาต"].includes(nk.name)){ v-=12; why.push(`${nk.name}ฤกษ์ (ร้าย)`); } else if(nk.name==="ทลิทโท"&&A.money){ v-=8; why.push("ทลิทโทฤกษ์ (ไม่เหมาะเรื่องเงิน)"); } else why.push(`${nk.name}ฤกษ์`);
+    if(A.good.includes(nk.name)){ v+=10; why.push(`${nk.name}ฤกษ์`); } else if(["โจโร","เพชฌฆาต"].includes(nk.name)){ v-=22; why.push(`${nk.name}ฤกษ์ (ร้าย)`); } else if(nk.name==="ทลิทโท"&&A.money){ v-=8; why.push("ทลิทโทฤกษ์ (ไม่เหมาะเรื่องเงิน)"); } else why.push(`${nk.name}ฤกษ์`);
     if(TH_SUBH.includes(pk)){ v+=4; } else if(pk==="Mars"||pk==="Saturn") v-=4;
     const yk=i+1; const ky=[]; if(K.thong.yam===yk){ v+=6; ky.push("ยามธงชัย"); } if(K.athi.yam===yk){ v+=6; ky.push("ยามอธิบดี"); } if(K.ubat.yam===yk){ v-=8; ky.push("ยามอุบาทว์"); } if(K.loka.yam===yk){ v-=8; ky.push("ยามโลกาวินาศ"); }
     const oy=[]; owners.forEach(o=>{ const r=o.role(pk); if(r==="กาลกิณี"){ v-=10; oy.push(`ยามกาลกิณีของ ${o.name||"เจ้าของงาน"}`); } else if(["ศรี","เดช","มนตรี"].includes(r)){ v+=5; oy.push(`ยาม${r}ของ ${o.name||"เจ้าของงาน"}`); } });
     W.push({m0,m1:m0+90,night:!!n,yam:yk,pk,nk,v,why,ky,oy});
   }
   W.sort((a,b)=>b.v-a.v||a.m0-b.m0); const best=W[0];
+  if(best){ const nk=best.nk.name, gd=A.good.includes(nk), bd=["โจโร","เพชฌฆาต"].includes(nk)||(nk==="ทลิทโท"&&A.money);
+    if(best.v<0) bad.push({v:-9,txt:`ทั้งช่วงเวลาที่ใช้ ไม่มียามไหนดีพอ ดวงจันทร์อยู่ใน${nk}ฤกษ์${bd?" ซึ่งเป็นฤกษ์ร้ายสำหรับงานนี้":""}`,src:"ฤกษ์ ๙"});
+    else if(gd) good.push({v:9,txt:`ดวงจันทร์ผ่าน${nk}ฤกษ์ (${best.nk.naks}) ${RK_NAK_T[nk]}`,src:"ฤกษ์ ๙"}); }
   const score=Math.max(0,Math.min(100,Math.round(50+s+(best?best.v*.8:0))));
   const veto=isU||isL||owners.some(o=>o.role(RK_PK[wd])==="กาลกิณี");
-  const lvl=veto||score<45?0:score<60?1:score<75?2:3;
+  let lvl=veto||score<45?0:score<60?1:score<75?2:3; if(best&&best.v<0) lvl=Math.min(lvl,1);
   return {day,wd,l,cs,K,flags,good,bad,W,best,score:veto?Math.min(score,40):score,lvl,veto};
 }
 const RK_LV=[["ควรเลี่ยง","#d9534f"],["พอใช้","#9aa3b5"],["ดี","#3cc48c"],["ดีมาก","var(--brass)"]];
 function rkWinTxt(w){ return `${rkHM(w.m0)}–${rkHM(w.m1)} น.`; }
 function rkWinSub(w){ return [`ยาม${w.night?"กลางคืน":"กลางวัน"}ที่ ${RK_TD(w.yam)} ยาม${TH_PN[w.pk]}`].concat(w.why,w.ky,w.oy).join(" · "); }
 function rkLagnaAt(day,min){ try{ const t=thaiLagna({date:rkIso(day),time:rkHM(min),lon:100.5018,tz:7}); return SIGNS[Math.floor(t.asc/30)]; }catch(e){ return ""; } }
-function rkCard(D,ctx,rank){
+function rkCard(D,ctx,rank,extra){
   const A=RK_ACT[ctx.act], lv=RK_LV[D.lvl]; const own=ctx.owners.map(o=>`${o.name?esc(o.name):"เจ้าของงาน"} (เกิดวัน${o.bd.k==="Rahu"?"พุธกลางคืน":TH_PN[o.bd.k]})`).join(" · ");
   const w1=D.best, w2=D.W.find(w=>w!==w1&&w.v>=0&&Math.abs(w.m0-w1.m0)>=90);
   const li=x=>`<li><span>${esc(x.txt)}</span><em>${x.src}</em></li>`;
   return `<div class="chartcard rkcard" data-lv="${D.lvl}"><i class="ccorn tl"></i><i class="ccorn tr"></i><i class="ccorn bl"></i><i class="ccorn br"></i>
   <div class="rkseal" aria-hidden="true">${sealSvg(`${ctx.act}|${D.day}|${ctx.owners.map(o=>o.name+o.date).join("|")}`)}</div>
-  <div class="rkeye">✦ ${rank?`ฤกษ์ดีอันดับ ${RK_TD(rank)}`:"ฤกษ์ประจำวัน"} ✦</div>
+  <div class="rkeye">✦ ${rank===-1?"รายงานวันที่เลือก":rank?`ฤกษ์ดีอันดับ ${RK_TD(rank)}`:"ฤกษ์ประจำวัน"} ✦</div>
   <div class="rktitle">${A.ic} ฤกษ์${esc(A.t.split(" · ")[0])}</div>
   <div class="rkdate">${rkDateTh(D.day,true)}</div>
   <div class="rklunar">${rkLunarTxt(D.l)} · ปี${RK_ANIMAL[(D.cs-1)%12]} จ.ศ. ${RK_TD(D.cs)}${D.l.pra?" · วันพระ":""}</div>
   <div class="rkscore" style="--lv:${lv[1]}"><b>${D.score}</b><span>/100</span><i>${lv[0]}</i></div>
-  ${D.veto?`<div class="rktime bad"><small>ไม่แนะนำวันนี้</small><b>${esc((D.bad[0]||{}).txt||"")}</b></div>`:`<div class="rktime"><small>เวลาฤกษ์ดีที่สุด</small><b>${rkWinTxt(w1)}</b><span>${esc(rkWinSub(w1))}</span><span class="rklag">ลัคนาขณะเริ่มฤกษ์: ราศี${rkLagnaAt(D.day,w1.m0+10)}</span></div>
+  ${D.veto||D.best.v<0?`<div class="rktime bad"><small>${D.veto?"ไม่แนะนำวันนี้":"วันนี้ไม่มียามที่ดีสำหรับงานนี้"}</small><b>${esc((D.veto?[...D.bad].sort((a,b)=>a.v-b.v)[0]:D.bad.find(x=>x.src==="ฤกษ์ ๙"))?.txt||"")}</b></div>`:`<div class="rktime"><small>เวลาฤกษ์ดีที่สุด</small><b>${rkWinTxt(w1)}</b><span>${esc(rkWinSub(w1))}</span><span class="rklag">ลัคนาขณะเริ่มฤกษ์: ราศี${rkLagnaAt(D.day,w1.m0+10)}</span></div>
   ${w2?`<div class="rktime alt"><small>เวลาสำรอง</small><b>${rkWinTxt(w2)}</b><span>${esc(rkWinSub(w2))}</span></div>`:""}`}
   ${D.good.length?`<ul class="rkli good">${D.good.sort((a,b)=>b.v-a.v).map(li).join("")}</ul>`:""}
   ${D.bad.length?`<ul class="rkli bad">${D.bad.sort((a,b)=>a.v-b.v).map(li).join("")}</ul>`:""}
-  <div class="rkown">${own?`สำหรับ ${own} · `:""}${esc(A.t)} · เวลาประเทศไทย</div>
+  ${extra||""}<div class="rkown">${own?`สำหรับ ${own} · `:""}${esc(A.t)} · เวลาประเทศไทย</div>
   <div class="ntfoot"><span class="ntbless">❖ ขอให้งานนี้สำเร็จลุล่วง มีชัย ปราศจากอุปสรรค ขอให้ท่านจงโชคดี และระลึกถึงบารมีครูบาอาจารย์แห่งศาสตร์นี้</span>หอดูดาวตลาด · ฤกษ์ตามตำราไทย (กาลโยค ยามอัฐกาล ฤกษ์ ๙ ทักษา) · ตำแหน่งดาวจาก NASA</div></div>`;
 }
 function rkCalendar(R,ctx){ const d0=R[0].day, d1=R[R.length-1].day; const lead=new Date(d0*864e5).getUTCDay();
@@ -4504,13 +4517,42 @@ function drawRoek(){
       ${rkKalaCard(css)}`; });
   }catch(e){ console.error(e); box.innerHTML=`<p class="note">คำนวณไม่สำเร็จ: ${esc(e.message)}</p>`; } },20);
 }
+
+/* v58: report for one chosen day (+ optional time) */
+function rkOwnersNow(act){ const all=rkOwners(); const pick=id=>{ const x=all.find(o=>o.id===id); return x?rkOwnerInfo(x.inp):null; };
+  return [pick($("rkOwn").value)].concat(act==="wed"||act==="deal"||act==="house"?[pick($("rkOwn2").value)]:[]).filter(Boolean); }
+function drawRoekOne(){
+  const box=$("rkOneOut"), v=$("rkOne").value; $("rkOneX").hidden=!v; if(!v){ box.innerHTML=""; return; }
+  const [ra,rb]=rkRange(); let day=Math.round(Date.parse(v+"T00:00:00Z")/864e5);
+  if(!isFinite(day)||day<ra||day>rb){ box.innerHTML=`<p class="note">เลือกวันระหว่าง ${rkDateTh(ra)} ถึง ${rkDateTh(rb)}</p>`; return; }
+  const act=$("rkAct").value||"wed", owners=rkOwnersNow(act); const tv=$("rkOneT").value; let tm=null, tday=day, early=false;
+  if(tv){ const [h,m]=tv.split(":").map(Number); tm=h*60+m; if(tm<360){ tday=day-1; tm+=1440; early=true; } }
+  const sky=rkSky(Math.min(day,tday)-1,day+1); const D=rkDay(day,act,owners,$("rkNight").value==="1",sky), F=rkDay(day,act,owners,2,sky);
+  const T=tm!=null?rkDay(tday,act,owners,2,sky):null; const tw=T?T.W.find(w=>tm>=w.m0&&tm<w.m1):null;
+  const vtxt=x=>x>=8?["ดี","#3cc48c"]:x>=0?["พอใช้","#9aa3b5"]:["ควรเลี่ยง","#d9534f"];
+  let ex="";
+  if(tw){ const [vt,vc]=vtxt(tw.v); const ok=!T.veto&&tw.v>=0;
+    ex+=`<div class="rktime" style="border-color:${vc}"><small>เวลาที่เลือก ${tv} น.${early?" (ก่อน 6 โมงเช้า คติไทยนับเป็นกลางคืนของวันก่อน)":""}</small><b style="color:${vc}">${ok?(tw.v>=8?"ใช้ได้ดี":"พอใช้ได้"):"ไม่แนะนำ"} · ยาม${vt}</b><span>${esc(rkWinTxt(tw)+" · "+rkWinSub(tw))}</span><span class="rklag">ลัคนาขณะนั้น: ราศี${rkLagnaAt(tday,tm)}</span>${T.veto?`<span style="color:#d9534f">${esc(rkDateTh(tday,true))} เป็นวันที่ควรเลี่ยงทั้งวัน</span>`:""}</div>`; }
+  const rows=[...F.W].sort((a,b)=>a.m0-b.m0).map(w=>{ const [vt,vc]=vtxt(w.v); const hit=tw&&tday===day&&w.m0===tw.m0; const best=!D.veto&&D.best&&D.best.v>=0&&w.m0===D.best.m0;
+    return `<tr class="${hit?"hit":""}${best?" best":""}"><td class="mono">${rkHM(w.m0===1440?0:w.m0)}–${rkHM(w.m1)}${w.m0>=1440?"*":""}</td><td style="color:${vc};font-weight:700">${best?"★ ":""}${vt==="ควรเลี่ยง"?"เลี่ยง":vt}</td><td>${w.night?"คืน":"วัน"} ${RK_TD(w.yam)} · ${TH_PN[w.pk]}</td><td>${esc(w.nk.name)}<small> (${esc(w.nk.naks)})</small></td><td>${esc(w.ky.concat(w.oy).join(" · "))}</td></tr>`; }).join("");
+  ex+=`<div class="rkyt"><div class="rkyth">ทุกยามของวันนี้ ${tday!==day?"":""}<small>* = หลังเที่ยงคืน (ยังนับเป็นคืนของวันนี้)</small></div><div class="tblwrap"><table class="nftbl"><thead><tr><th>เวลา</th><th>ผล</th><th>ยาม · ดาว</th><th>ฤกษ์ (ดวงจันทร์)</th><th>กาลโยค / ทักษา</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  const others=Object.keys(RK_ACT).map(k=>({k,D:rkDay(day,k,rkOwnersNow(k),$("rkNight").value==="1",sky)})).sort((a,b)=>b.D.score-a.D.score);
+  ex+=`<div class="rkoth"><small>วันนี้เหมาะกับงานไหนบ้าง</small>${others.map(o=>{ const lv=RK_LV[o.D.lvl]; return `<span class="${o.k===act?"cur":""}" style="--lv:${lv[1]}">${RK_ACT[o.k].ic} ${esc(RK_ACT[o.k].t.split(" · ")[0])} <b>${o.D.score}</b></span>`; }).join("")}</div>`;
+  const K=D.K; ex+=`<div class="rkoth"><small>กาลโยคปี จ.ศ. ${RK_TD(D.cs)}</small><span>🚩 ธงชัย วัน${RK_WD[K.thong.wd-1]}</span><span>👑 อธิบดี วัน${RK_WD[K.athi.wd-1]}</span><span>⚠️ อุบาทว์ วัน${RK_WD[K.ubat.wd-1]}</span><span>✖️ โลกาวินาศ วัน${RK_WD[K.loka.wd-1]}</span></div>`;
+  const ctx={act,owners,sel:day}; stableScroll(()=>{ box.innerHTML=`<div class="rktop one rkonewrap">${rkCard(D,ctx,-1,ex)}</div>`; });
+}
+function roekOneInit(){ const [ra,rb]=rkRange(); $("rkOne").min=rkIso(ra); $("rkOne").max=rkIso(rb);
+  $("rkOneGo").onclick=()=>{ if(!$("rkOne").value) $("rkOne").value=rkIso(rkToday()); drawRoekOne(); setTimeout(()=>{ const c=$("rkOneOut").querySelector(".rkcard"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); },80); };
+  ["rkOne","rkOneT"].forEach(id=>$(id).addEventListener("change",drawRoekOne));
+  $("rkOneX").onclick=()=>{ $("rkOne").value=""; $("rkOneT").value=""; drawRoekOne(); };
+  ["rkAct","rkNight","rkOwn","rkOwn2"].forEach(id=>$(id).addEventListener("change",()=>{ if($("rkOne").value) setTimeout(drawRoekOne,0); })); }
 function roekInit(){
   $("rkAct").innerHTML=Object.entries(RK_ACT).map(([k,a])=>`<option value="${k}">${a.ic} ${a.t}</option>`).join("");
   { const PR=loadPrefs(); if(PR&&PR.sel&&PR.sel.rkAct) setSel("rkAct",PR.sel.rkAct); }
   const [ra,rb]=rkRange(); $("rkStart").min=rkIso(ra); $("rkStart").max=rkIso(rb);
   ["rkAct","rkSpan","rkNight","rkTop","rkStart"].forEach(id=>$(id).addEventListener("change",()=>{ try{ savePrefs(); }catch(e){} drawRoek(); }));
   $("rkOwn").addEventListener("change",()=>{ rkPut({own:$("rkOwn").value}); drawRoek(); }); $("rkOwn2").addEventListener("change",()=>{ rkPut({own2:$("rkOwn2").value}); drawRoek(); });
-  $("rkToday").onclick=()=>{ $("rkStart").value=rkIso(rkToday()); drawRoek(); };
+  $("rkToday").onclick=()=>{ $("rkStart").value=rkIso(rkToday()); drawRoek(); }; roekOneInit();
   $("rkOut").addEventListener("click",ev=>{ const b=ev.target.closest("[data-rkd]"); if(!b||!RK_LAST) return; const d=+b.dataset.rkd; RK_LAST.ctx.sel=d; const D=RK_LAST.R.find(x=>x.day===d); if(!D) return;
     $("rkOut").querySelectorAll(".rkcell.sel").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); const det=$("rkDet"); det.innerHTML=rkCard(D,RK_LAST.ctx,0); det.scrollIntoView({behavior:"smooth",block:"nearest"}); });
 }
