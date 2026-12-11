@@ -241,6 +241,8 @@ html{overflow-anchor:none}
 .ntart{position:relative;height:104px;margin:2px 16px 8px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.ntart>svg{display:block;width:100%;height:100%}.ntartcap{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.38);color:#fff;font-size:.78rem;line-height:1.3;padding:2px 10px;border-radius:999px}
 .ntcard:not(#natalOut .ntcard)>.ntart{margin:2px 6px 8px 14px}.pdfroot .ntart{height:84px;margin:4px 10px 6px 12px}.pdfroot .ntartcap{font-size:10.5px}
 @media(max-width:600px){.ntart{height:84px}}
+.ptwrap{display:flex;gap:16px;align-items:flex-start}.ptwrap>.dplist{flex:1;min-width:0}.ptfig{flex:0 0 190px;text-align:center}.ptimg{width:190px;height:228px;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.25)}.ptimg>svg{display:block}.pttags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}.pttags span{font-size:.74rem;padding:1px 8px;border-radius:999px;background:var(--nct);color:var(--nc);border:1px solid var(--nc)}.ptcap{font-size:.72rem;color:var(--muted);margin:4px 0 2px!important;line-height:1.35}.ptsexl{font-size:.76rem;color:var(--muted)}.ptsex{font-size:.76rem;padding:1px 4px}
+@media(max-width:640px){.ptwrap{flex-direction:column;align-items:center}.ptwrap>.dplist{width:100%}}.pdfroot .ptfig{flex-basis:150px}.pdfroot .ptimg{width:150px;height:180px}
 .dp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:640px){.dp2{grid-template-columns:1fr}}
 .ntdeep .ovtag{background:#d23f5f;font-weight:700}
 .pdfroot .ntdeep{background:var(--pcard);border-color:var(--pline)}
@@ -3286,6 +3288,84 @@ function dpMoney(N0,C){
   const head=`${ftH(sure)}เหมาะกับ${A[0].name.split(" ")[0]} สาย${PROF[0].split(" ")[0].replace("สาย","")} ระวัง${traps[0].t.split(" ")[0]}`;
   return {html,det,head};
 }
+/* v67 partner portrait (Keng: "ให้วาดรูปหน้าตาออกมาเลย"): stylised avatar drawn from the same look text as the spouse card; literal colours so it also renders in the PDF and card screenshots */
+const PT_SEX_KEY="mo-partnersex-v1";
+function ptTraits(txt,s7){ const has=(...w)=>w.some(x=>txt.includes(x));
+  const T={face:"oval",skin:1,build:"avg",brow:"n",eye:"n",mouth:"soft",dimple:false,blush:false,scar:false,foreign:false,young:false,older:false,dressy:false,sporty:false,volume:false,glasses:false,neck:false,tags:[]};
+  if(has("หน้ากลม")){ T.face="round"; T.tags.push("หน้ากลม"); } else if(has("กระดูกชัด","เคร่งขรึม")){ T.face="long"; T.tags.push("หน้าเรียว โครงชัด"); } else if(has("ไหล่กว้าง","แข็งแรง")){ T.face="square"; T.tags.push("โครงหน้าชัด"); } else if(has("หน้าตาสมส่วน","สมส่วน")) T.tags.push("หน้ารูปไข่สมส่วน");
+  if(has("ผิวขาว")){ T.skin=0; T.tags.push("ผิวขาว"); } else if(has("ผิวคล้ำ")){ T.skin=3; T.tags.push("ผิวคล้ำ"); } else if(has("ผิวพรรณดี","ผิวนุ่ม")){ T.skin=1; T.tags.push("ผิวพรรณดี"); } else if(has("กลางแจ้ง","นักกีฬา")) T.skin=2;
+  if(has("ผอม","เพรียว","ค่อนข้างบาง")){ T.build="slim"; T.tags.push("รูปร่างเพรียว"); } else if(has("ร่างใหญ่","ท้วม")){ T.build="large"; T.tags.push("ร่างใหญ่"); } else if(has("อวบ")){ T.build="soft"; T.tags.push("อวบนิด ๆ"); } if(has("แข็งแรง","นักกีฬา","ไหล่กว้าง")){ if(T.build==="avg") T.build="ath"; T.tags.push("แข็งแรง"); }
+  if(has("คิ้วเข้ม")){ T.brow="thick"; T.tags.push("คิ้วเข้ม"); } if(has("เคร่งขรึม","นิ่ง")) T.brow=T.brow==="thick"?"thickflat":"flat";
+  if(has("ตาคมลึก")){ T.eye="deep"; T.tags.push("ตาคมลึก"); } else if(has("ตาคม")){ T.eye="sharp"; T.tags.push("ตาคม"); } else if(has("ตาสวย","ตาเป็นประกาย","ตาฝันหวาน")){ T.eye="big"; T.tags.push("ตาสวยเป็นประกาย"); }
+  if(has("ยิ้มสวย","ร่าเริง","ใจดี","อบอุ่น","เป็นมิตร")) T.mouth="smile"; if(has("เคร่งขรึม","ลึกลับ")) T.mouth="flat"; if(has("ลักยิ้ม")){ T.dimple=true; T.tags.push("มีลักยิ้ม"); }
+  if(has("อบอุ่น","อ่อนโยน","ใจดี")) T.blush=true; if(has("แผลเป็น")){ T.scar=true; T.tags.push("อาจมีแผลเป็น"); }
+  if(has("ต่างชาติ","ลูกครึ่ง","แปลกตา","ไม่เหมือนใคร","เอกลักษณ์")){ T.foreign=true; T.tags.push(has("ต่างชาติ","ลูกครึ่ง")?"ออกแนวลูกครึ่ง":"สไตล์มีเอกลักษณ์"); }
+  if(has("หน้าเด็ก","หน้าอ่อนกว่าวัย")){ T.young=true; T.tags.push("หน้าเด็กกว่าอายุ"); } if(has("โตกว่าวัย")){ T.older=true; T.tags.push("ดูโตกว่าวัย"); }
+  if(has("แต่งตัวดี","รสนิยม","ภูมิฐาน","มีราศี","เรียบร้อย")) T.dressy=true; if(has("นักกีฬา","กลางแจ้ง","คล่องแคล่ว")) T.sporty=true;
+  if(has("ผมดก")){ T.volume=true; T.tags.push("ผมดก"); } if(has("พูดเก่ง")&&s7===2) T.glasses=true; if(has("คอสวย")){ T.neck=true; T.tags.push("คอสวย"); }
+  if(has("สูงโปร่ง","สูง ขายาว","ค่อนข้างสูง")) T.tags.push("ตัวสูง"); else if(has("ไม่สูงมาก")) T.tags.push("ตัวไม่สูงมาก");
+  T.tags=[...new Set(T.tags)].slice(0,7); return T; }
+function ptSvg(T,sex,s7,seed){ const SK=[["#f7dfc8","#e8bf9c"],["#f0cba6","#dca77f"],["#d9a679","#bf8a5e"],["#a87250","#8a5a3c"]][T.skin];
+  const EC=["#e2553b","#8a6a3a","#2c9fc4","#2f78d0"][s7%4], BG=["#fde3d9","#efe4d2","#dcf0f7","#dde7f8"][s7%4], BG2=["#f6b7a3","#d8c3a0","#a9d9ea","#aec4ee"][s7%4];
+  const hair=T.foreign?["#7a4a2a","#a0652e","#5b3a29"][seed%3]:T.older?"#3a3533":"#241c1a", hairHi=T.foreign?"#c08a55":"#4a3a35";
+  const W={slim:.86,avg:1,ath:1.14,large:1.22,soft:1.1}[T.build];
+  const fx={oval:[41,52],round:[46,48],long:[38,55],square:[44,50]}[T.face]; let rx=fx[0], ry=fx[1]; if(T.young){ rx+=2; ry-=2; } if(T.build==="large"||T.build==="soft") rx+=3;
+  const cx=100, cy=102, chin=cy+ry, eyeY=cy+4, F=sex==="F", M=sex==="M";
+  let s=`<svg class="ptsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="100%" height="100%"><defs><radialGradient id="ptbg${seed}" cx=".5" cy=".42" r=".65"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="${BG}"/><stop offset="1" stop-color="${BG2}"/></radialGradient></defs><rect width="200" height="240" rx="18" fill="url(#ptbg${seed})"/>`;
+  for(let i=0;i<9;i++){ const a=(seed*7+i*53)%200, b=(seed*13+i*37)%120+8; s+=`<circle cx="${a}" cy="${b}" r="${1+(i%3)*.6}" fill="#ffffff" opacity=".8"/>`; }
+  // long hair behind (F / neutral bob)
+  if(F) s+=`<path d="M${cx-rx-8} ${cy-10}C${cx-rx-16} ${cy+50} ${cx-rx-10} ${cy+92} ${cx-rx+6} ${cy+104}H${cx+rx-6}C${cx+rx+10} ${cy+92} ${cx+rx+16} ${cy+50} ${cx+rx+8} ${cy-10}Z" fill="${hair}"/>`;
+  else if(!M) s+=`<path d="M${cx-rx-7} ${cy-8}C${cx-rx-10} ${cy+30} ${cx-rx-6} ${cy+50} ${cx-rx+4} ${cy+56}H${cx+rx-4}C${cx+rx+6} ${cy+50} ${cx+rx+10} ${cy+30} ${cx+rx+7} ${cy-8}Z" fill="${hair}"/>`;
+  // shoulders + outfit
+  const sw=62*W, ny=chin-6, nw=(T.neck?11:14)*Math.min(W,1.12);
+  s+=`<path d="M${cx-sw-14} 240C${cx-sw-12} 214 ${cx-sw+4} 198 ${cx-nw-10} 192L${cx+nw+10} 192C${cx+sw-4} 198 ${cx+sw+12} 214 ${cx+sw+14} 240Z" fill="${EC}"/>`;
+  if(T.dressy&&!T.sporty) s+=`<path d="M${cx-nw-10} 192L${cx-6} 236L${cx-22} 210M${cx+nw+10} 192L${cx+6} 236L${cx+22} 210" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2.2" stroke-linejoin="round"/><path d="M${cx-nw-4} 193L${cx} 222L${cx+nw+4} 193Z" fill="#ffffff" opacity=".85"/>`;
+  else if(T.sporty) s+=`<path d="M${cx-nw-8} 192Q${cx} 214 ${cx+nw+8} 192" fill="none" stroke="#ffffff" stroke-width="4" opacity=".7"/><path d="M${cx-sw+6} 222L${cx-sw+30} 214M${cx+sw-6} 222L${cx+sw-30} 214" stroke="#ffffff" stroke-width="3" opacity=".5"/>`;
+  else s+=`<path d="M${cx-nw-6} 192Q${cx} 210 ${cx+nw+6} 192" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".6"/>`;
+  // neck
+  s+=`<path d="M${cx-nw} ${ny-8}V${190}Q${cx} ${202} ${cx+nw} 190V${ny-8}Z" fill="${SK[1]}"/>`;
+  // ears
+  s+=`<ellipse cx="${cx-rx+1}" cy="${eyeY+6}" rx="7" ry="10" fill="${SK[1]}"/><ellipse cx="${cx+rx-1}" cy="${eyeY+6}" rx="7" ry="10" fill="${SK[1]}"/>`;
+  if(T.foreign||F) s+=`<circle cx="${cx-rx+1}" cy="${eyeY+17}" r="2.6" fill="${T.foreign?"#e9c27a":"#ffffff"}" stroke="#b08a3a" stroke-width=".8"/><circle cx="${cx+rx-1}" cy="${eyeY+17}" r="2.6" fill="${T.foreign?"#e9c27a":"#ffffff"}" stroke="#b08a3a" stroke-width=".8"/>`;
+  // head
+  if(T.face==="square") s+=`<path d="M${cx-rx} ${cy-16}C${cx-rx} ${cy-ry-4} ${cx+rx} ${cy-ry-4} ${cx+rx} ${cy-16}V${cy+20}C${cx+rx} ${chin-6} ${cx+16} ${chin} ${cx} ${chin}C${cx-16} ${chin} ${cx-rx} ${chin-6} ${cx-rx} ${cy+20}Z" fill="${SK[0]}"/>`;
+  else if(T.face==="long") s+=`<path d="M${cx-rx} ${cy-10}C${cx-rx} ${cy-ry-6} ${cx+rx} ${cy-ry-6} ${cx+rx} ${cy-10}C${cx+rx} ${cy+30} ${cx+12} ${chin} ${cx} ${chin}C${cx-12} ${chin} ${cx-rx} ${cy+30} ${cx-rx} ${cy-10}Z" fill="${SK[0]}"/>`;
+  else s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${SK[0]}"/>`;
+  // front hair
+  { const side=M?-8:6, fr=M?.62:.42, sideY=M?cy-4:cy+8, part=(seed%2?1:-1);
+    s+=`<path d="M${cx-rx-5} ${sideY}C${cx-rx-8} ${cy-ry*1.33-22} ${cx+rx+8} ${cy-ry*1.33-22} ${cx+rx+5} ${sideY}C${cx+rx-1} ${cy-ry*.3} ${cx+part*rx*.35} ${cy-ry*(fr+.05)} ${cx+part*6} ${cy-ry*fr}C${cx-part*rx*.3} ${cy-ry*(fr-.1)} ${cx-rx+1} ${cy-ry*.25} ${cx-rx-5} ${sideY}Z" fill="${hair}"/>`; }
+  s+=`<path d="M${cx-20} ${cy-ry*.82}Q${cx} ${cy-ry*1.02} ${cx+22} ${cy-ry*.8}" fill="none" stroke="${hairHi}" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`;
+  if(T.volume) s+=`<path d="M${cx-rx-6} ${cy-6}Q${cx} ${cy-ry*1.6-14} ${cx+rx+6} ${cy-6}" fill="none" stroke="${hair}" stroke-width="9" stroke-linecap="round"/>`;
+  if(T.sporty&&!T.dressy) s+=`<path d="M${cx-rx+1} ${cy-24}Q${cx} ${cy-ry-2} ${cx+rx-1} ${cy-24}" fill="none" stroke="${EC}" stroke-width="5" stroke-linecap="round"/>`;
+  // brows
+  const bw=T.brow.startsWith("thick")?4:2.4, flat=T.brow.includes("flat"), by=eyeY-14;
+  s+=`<path d="M${cx-29} ${by+ (flat?0:3)}Q${cx-19} ${by-(flat?1:5)} ${cx-9} ${by+1}M${cx+9} ${by+1}Q${cx+19} ${by-(flat?1:5)} ${cx+29} ${by+(flat?0:3)}" fill="none" stroke="${hair}" stroke-width="${bw}" stroke-linecap="round"/>`;
+  // eyes
+  const er=T.eye==="big"||T.young?6.2:5;
+  [-1,1].forEach(d=>{ const ex=cx+d*19;
+    if(T.eye==="sharp"||T.eye==="deep"){ s+=`<path d="M${ex-9} ${eyeY}Q${ex} ${eyeY-7} ${ex+9} ${eyeY-1}Q${ex} ${eyeY+5} ${ex-9} ${eyeY}Z" fill="#ffffff"/><circle cx="${ex+d*.5}" cy="${eyeY-1}" r="3.6" fill="#2a1d18"/><path d="M${ex-9} ${eyeY}Q${ex} ${eyeY-8} ${ex+10+(d>0?2:0)} ${eyeY-3}" fill="none" stroke="#1d1411" stroke-width="2" stroke-linecap="round"/>`; if(T.eye==="deep") s+=`<path d="M${ex-10} ${eyeY-5}Q${ex} ${eyeY-11} ${ex+10} ${eyeY-5}" fill="none" stroke="${SK[1]}" stroke-width="3" opacity=".8"/>`; }
+    else { s+=`<ellipse cx="${ex}" cy="${eyeY}" rx="${er+1.5}" ry="${er}" fill="#ffffff"/><circle cx="${ex}" cy="${eyeY+.5}" r="${er-1.4}" fill="${T.foreign?"#5a4030":"#2a1d18"}"/><circle cx="${ex+1.6}" cy="${eyeY-1.6}" r="1.5" fill="#ffffff"/>${T.eye==="big"?`<circle cx="${ex-1.8}" cy="${eyeY+1.6}" r=".8" fill="#ffffff"/>`:""}<path d="M${ex-er-2} ${eyeY-1}Q${ex} ${eyeY-er-3} ${ex+er+2} ${eyeY-1}" fill="none" stroke="#1d1411" stroke-width="1.8" stroke-linecap="round"/>`; }
+    if(F) s+=`<path d="M${ex+d*8} ${eyeY-3}l${d*3} -3" stroke="#1d1411" stroke-width="1.4" stroke-linecap="round"/>`; });
+  if(T.glasses) s+=`<g fill="none" stroke="#3b3b4a" stroke-width="2"><circle cx="${cx-19}" cy="${eyeY}" r="11"/><circle cx="${cx+19}" cy="${eyeY}" r="11"/><path d="M${cx-8} ${eyeY}H${cx+8}"/></g>`;
+  // nose + mouth + cheeks
+  s+=`<path d="M${cx-1} ${eyeY+8}Q${cx-4} ${eyeY+18} ${cx+3} ${eyeY+19}" fill="none" stroke="${SK[1]}" stroke-width="2.2" stroke-linecap="round"/>`;
+  const my=eyeY+30;
+  if(T.mouth==="smile") s+=`<path d="M${cx-13} ${my-2}Q${cx} ${my+11} ${cx+13} ${my-2}Q${cx} ${my+4} ${cx-13} ${my-2}Z" fill="#b5475a"/><path d="M${cx-9} ${my}Q${cx} ${my+4} ${cx+9} ${my}" fill="none" stroke="#ffffff" stroke-width="2"/>`;
+  else if(T.mouth==="flat") s+=`<path d="M${cx-10} ${my+1}Q${cx} ${my+3} ${cx+10} ${my+1}" fill="none" stroke="#a24a52" stroke-width="2.6" stroke-linecap="round"/>`;
+  else s+=`<path d="M${cx-11} ${my}Q${cx} ${my+7} ${cx+11} ${my}" fill="none" stroke="#b5475a" stroke-width="2.6" stroke-linecap="round"/>`;
+  if(F) s+=`<path d="M${cx-8} ${my-1}Q${cx} ${my+2} ${cx+8} ${my-1}" fill="none" stroke="#d0606f" stroke-width="1.2" opacity=".6"/>`;
+  if(T.dimple) s+=`<path d="M${cx-20} ${my-1}q-2 3 0 5M${cx+20} ${my-1}q2 3 0 5" fill="none" stroke="${SK[1]}" stroke-width="1.6" stroke-linecap="round"/>`;
+  if(T.blush||F) s+=`<ellipse cx="${cx-27}" cy="${eyeY+17}" rx="8" ry="4.5" fill="#f08a8a" opacity=".35"/><ellipse cx="${cx+27}" cy="${eyeY+17}" rx="8" ry="4.5" fill="#f08a8a" opacity=".35"/>`;
+  if(T.scar) s+=`<path d="M${cx+25} ${eyeY-10}l7 10M${cx+26} ${eyeY-5}l3 -1.6M${cx+29} ${eyeY-1}l3 -1.6" fill="none" stroke="#b06a5a" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>`;
+  if(T.older) s+=`<path d="M${cx-30} ${eyeY+3}l-4 2M${cx+30} ${eyeY+3}l4 2M${cx-12} ${by-8}h24" fill="none" stroke="${SK[1]}" stroke-width="1.2" stroke-linecap="round"/>`;
+  if(M&&T.older) s+=`<path d="M${cx-rx+6} ${cy+18}Q${cx} ${chin+6} ${cx+rx-6} ${cy+18}" fill="none" stroke="${hair}" stroke-width="1.2" stroke-dasharray="1 3" opacity=".6"/>`;
+  return s+`</svg>`; }
+function ptSex(){ let v="auto"; try{ v=localStorage.getItem(PT_SEX_KEY)||"auto"; }catch(e){} if(v!=="auto") return v; const o=(document.getElementById("nSex")||{}).value||""; return o==="M"?"F":o==="F"?"M":"N"; }
+function ptHtml(look,s7,N0){ const T=ptTraits(look,s7), sex=ptSex(); let sel="auto"; try{ sel=localStorage.getItem(PT_SEX_KEY)||"auto"; }catch(e){}
+  const seed=(sealHash?sealHash(look+"|"+N0.inp.date):7)%997;
+  return `<div class="ptfig"><div class="ptimg">${ptSvg(T,sex,s7,seed)}</div><div class="pttags">${T.tags.map(t=>`<span>${t}</span>`).join("")}</div><p class="ptcap">ภาพวาดเชิงสัญลักษณ์จากลักษณะในดวง ไม่ใช่หน้าตาจริงของใคร</p><label class="ptsexl noexp">วาดเป็น <select class="ptsex">${[["auto","ตามเพศที่กรอก"],["F","ผู้หญิง"],["M","ผู้ชาย"],["N","ไม่ระบุ"]].map(([v,t])=>`<option value="${v}"${v===sel?" selected":""}>${t}</option>`).join("")}</select></label></div>`; }
+document.addEventListener("change",e=>{ const t=e.target; if(!t.classList||!t.classList.contains("ptsex")) return; try{ localStorage.setItem(PT_SEX_KEY,t.value); }catch(err){} stableScroll(()=>drawNatal()); });
+
 function dpLove(N0,C){
   const {P,sg,th,hs,lord,pow}=C; const sx=(document.getElementById("nSex")||{}).value||"";
   const s7=hs(7), l7=lord(7), p7=P(l7), in7=N0.P.filter(p=>p.h===7);
@@ -3310,7 +3390,7 @@ function dpLove(N0,C){
   if([2,5,8,11].includes(sg(p7.z))&&(dignity(l7,p7.z)[0]<0||[6,8,12].includes(p7.h))) warn.push("มีแนวโน้มรักจริงจังมากกว่าหนึ่งครั้งก่อนเจอคนที่ใช่");
   const ideal=kar.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}: ${SIGN_TRAIT[sg(P(k).z)].split(" ").slice(0,3).join(" ")}`).join(" · ");
   const strong=in7.length>0&&(pow(l7)>=1.5||pow(l7)<=-1);
-  const html=`<div class="ntdeep"><b class="dph">ลักษณะคู่ครองของดวงนี้</b>${strong?" "+fantong():""}<ul class="dplist">
+  const html=`<div class="ntdeep"><b class="dph">ลักษณะคู่ครองของดวงนี้</b>${strong?" "+fantong():""}<div class="ptwrap">${(()=>{ try{ return ptHtml(look.join(" · "),s7,N0); }catch(e){ console.error(e); return ""; } })()}<ul class="dplist">
     <li><b>หน้าตาและรูปร่าง:</b> ${look.join(" · ")}</li>
     <li><b>นิสัย:</b> ${pers}</li>
     <li><b>อาชีพที่เป็นไปได้:</b> ${jobs||"งานทั่วไป"}</li>
@@ -3318,7 +3398,7 @@ function dpLove(N0,C){
     <li><b>เจอกันแบบไหน:</b> ${DP_MEET[p7.h-1]}</li>
     <li><b>จังหวะได้คู่:</b> ${when}</li>
     <li><b>สเปกในใจของคุณ:</b> ${ideal}</li>
-    </ul>${warn.length?`<p><span class="down">จุดที่ต้องระวังในชีวิตคู่:</span> ${warn.slice(0,3).join(" · ")}</p>`:""}</div>`;
+    </ul></div>${warn.length?`<p><span class="down">จุดที่ต้องระวังในชีวิตคู่:</span> ${warn.slice(0,3).join(" · ")}</p>`:""}</div>`;
   const det=`เรือน 7 (คู่ครอง) ราศี${SIGNS[s7]} · เจ้าเรือน 7 ดาว${th(l7)} อยู่เรือน ${p7.h} ราศี${SIGNS[sg(p7.z)]} · ดาวในเรือน 7: ${in7.length?in7.map(p=>th(p.k)).join(", "):"ไม่มี"} · ดาวแทนคู่${sx==="F"?" (ผู้หญิงดูดาวอังคารและพฤหัส)":sx==="M"?" (ผู้ชายดูดาวศุกร์)":" (ไม่ระบุเพศ ใช้ดาวศุกร์)"}: ${kar.map(k=>`${th(k)} ราศี${SIGNS[sg(P(k).z)]} เรือน ${P(k).h}`).join(", ")}${aw.length?` · อายุคู่: ${aw.join(", ")}`:""}`;
   const head=`${ftH(strong)}คู่เป็นคน${SIGN_TRAIT[s7].split(" ").slice(0,2).join(" ")} ${age>=1?"อายุมากกว่า":age<=-1?"อายุน้อยกว่าหรือรุ่นเดียวกัน":"อายุไล่เลี่ยกัน"} เจอกัน${DP_MEET[p7.h-1].split(" ")[0].replace(/^ผ่าน/,"ผ่าน")}`;
   return {html,det,head};
@@ -3761,7 +3841,7 @@ async function ntSnap(card){ const btn=card.querySelector(".ntsnap"); if(!btn||b
   try{ await pdfLoad(PDF_LIBS.h2c,()=>!!window.html2canvas); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
     const bg=getComputedStyle(card).backgroundColor; const body=getComputedStyle(document.body).backgroundColor;
     const cv=await window.html2canvas(card,{scale:2,backgroundColor:bg&&bg!=="rgba(0, 0, 0, 0)"?bg:body,logging:false,useCORS:true,
-      ignoreElements:el=>!!(el.classList&&(el.classList.contains("ntsnap")||el.classList.contains("stardet")))});
+      ignoreElements:el=>!!(el.classList&&(el.classList.contains("ntsnap")||el.classList.contains("noexp")||el.classList.contains("stardet")))});
     const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
     const t=(card.querySelector(".ntmain")||{}).textContent||"ดวง"; const nm=(LAST_N0&&LAST_N0.inp.name)||"ดวงชะตา";
     const fname=`${nm}-${t}`.replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"-").slice(0,60)+".png";
@@ -3802,7 +3882,7 @@ function pdfBanner(id){ const [c,ic,t,sub]=PDF_SEC[id]; const path=(NT_IC[ic]||N
   return `<div class="pdfban" style="background:linear-gradient(90deg,${c},${hexRgba(c,.75)})"><span class="pdfbic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></div>`; }
 function pdfBlocks(N0, full, extra){
   const B=[]; const out=$("natalOut"); const inp=N0.inp; const nowDay=Date.now()/DAY;
-  const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot").forEach(d=>d.remove()); const bs=el.querySelector("svg.bodymap"), bc=c.querySelector("svg.bodymap"); if(bs&&bc){ const t=document.createElement("div"); t.innerHTML=pdfImg(bs,260); bc.replaceWith(t.firstChild); } c.classList.add("pdfcard"); return c.outerHTML; };
+  const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot,.noexp").forEach(d=>d.remove()); const bs=el.querySelector("svg.bodymap"), bc=c.querySelector("svg.bodymap"); if(bs&&bc){ const t=document.createElement("div"); t.innerHTML=pdfImg(bs,260); bc.replaceWith(t.firstChild); } c.classList.add("pdfcard"); return c.outerHTML; };
   const det=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`)||document.querySelector(`#natalTech .rd[data-sec="${k}"]`); const d=el&&el.querySelector("details.stardet>:not(summary)"); return d?`<div class="pdfap"><b>${esc(el.querySelector(".ntmain")?el.querySelector(".ntmain").textContent:el.querySelector("h3").textContent)}</b>${d.outerHTML}</div>`:""; };
   const place=inp.place==="custom"?`ละติจูด ${inp.lat.toFixed(2)} ลองจิจูด ${inp.lon.toFixed(2)}`:esc(inp.place);
   // ---- cover: dark banner + natal wheel + legend + quick overview
