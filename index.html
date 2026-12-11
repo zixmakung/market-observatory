@@ -403,6 +403,57 @@ footer p{margin:4px 0}
 .rkoth span{padding:2px 8px;border-radius:999px;border:1px solid var(--lv,var(--line))}.rkoth span b{color:var(--lv);font-family:var(--f-mono)}.rkoth span.cur{background:var(--brass-soft)}
 .rksrc{font-size:.8rem;color:var(--muted);line-height:1.6;margin-top:14px}.rksrc li{margin:2px 0}
 @media(max-width:600px){.rkcell{min-height:62px;padding:4px}.rkcl{display:none}.rkcd{font-size:.85rem}.rkdate{font-size:1.2rem;padding:0 50px}.rktitle{padding:0 52px;font-size:1.02rem}.rkseal{width:54px;height:54px;top:10px;right:10px}.rkcard{padding:16px 10px 28px}}
+/* v62 city chart wheel + share card */
+.csrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:16px;align-items:start}
+@media(max-width:1000px){.csrow{grid-template-columns:minmax(0,1fr)}}
+.cschart{margin-top:6px}.cschart .mapbox svg{width:100%;height:auto;display:block;max-width:620px;margin:0 auto}
+.cslegend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:8px;font-size:.82rem}
+.cslg b{font-weight:400;margin-right:3px}.cslg em{font-style:normal;color:var(--muted)}
+.csstudio{min-width:0;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surface)}
+.csctrl{align-items:flex-end;gap:10px;flex-wrap:wrap;margin:8px 0 12px}
+.csyr{display:inline-flex;align-items:center;gap:6px}.csyr b{min-width:6.2em;text-align:center}
+.csbox{position:relative;width:100%;overflow:hidden}
+.csbox .cscard{transform-origin:0 0;margin:0 auto}
+.cscard{position:relative;overflow:hidden;border-radius:22px;color:var(--ink);font-family:"IBM Plex Sans Thai","Noto Sans Thai",Tahoma,sans-serif;line-height:1.5;box-sizing:border-box}
+.cscard.csdark{border:1px solid rgba(232,183,92,.55)}.cscard.cslight{border:1px solid rgba(154,106,18,.45)}
+.cscard .cs-c{position:absolute;width:30px;height:30px;border:2px solid var(--brass);opacity:.9}
+.cs-c.tl{top:10px;left:10px;border-right:0;border-bottom:0;border-top-left-radius:12px}.cs-c.tr{top:10px;right:10px;border-left:0;border-bottom:0;border-top-right-radius:12px}
+.cs-c.bl{bottom:10px;left:10px;border-right:0;border-top:0;border-bottom-left-radius:12px}.cs-c.br{bottom:10px;right:10px;border-left:0;border-top:0;border-bottom-right-radius:12px}
+.cs-stars{position:absolute;inset:0;background:radial-gradient(1px 1px at 12% 18%,rgba(255,236,190,.8),rgba(255,236,190,0)),radial-gradient(1px 1px at 82% 9%,rgba(255,236,190,.7),rgba(255,236,190,0)),radial-gradient(1.5px 1.5px at 93% 44%,rgba(255,236,190,.6),rgba(255,236,190,0)),radial-gradient(1px 1px at 5% 52%,rgba(255,236,190,.6),rgba(255,236,190,0)),radial-gradient(1px 1px at 40% 97%,rgba(255,236,190,.5),rgba(255,236,190,0)),radial-gradient(1px 1px at 70% 88%,rgba(255,236,190,.6),rgba(255,236,190,0)),radial-gradient(1px 1px at 28% 6%,rgba(255,236,190,.6),rgba(255,236,190,0))}
+.cs-in{position:relative;height:100%;display:flex;flex-direction:column;padding:26px 30px 20px;gap:10px}
+.cs-hd{text-align:center}
+.cs-eye{font-size:11px;letter-spacing:.22em;color:var(--brass)}
+.cs-t{font-family:"Chakra Petch","IBM Plex Sans Thai",sans-serif;font-size:27px;font-weight:700;color:var(--gold2);line-height:1.25;margin-top:2px}
+.cs-y{display:inline-block;margin-top:5px;padding:1px 14px;border-radius:999px;background:var(--brass);color:var(--bg);font-weight:700;font-size:15px}
+.cs-mid{display:flex;gap:14px;align-items:center}
+.cs-wh{flex:none}.cs-wh svg{width:100%;height:100%;display:block}
+.cs-whc{display:flex;justify-content:center}
+.cs-vd{flex:1;min-width:0}
+.cs-lv{display:inline-block;font-size:15px;font-weight:700;padding:1px 12px;border:1.5px solid;border-radius:999px}
+.cs-sum{font-size:18px;font-weight:700;line-height:1.35;margin:6px 0 8px}
+.cs-tops{display:flex;flex-direction:column;gap:5px}
+.cs-tp{display:grid;grid-template-columns:1fr auto 44px;align-items:center;gap:6px;font-size:13.5px;padding:3px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line)}
+.cs-tp em{font-style:normal;font-weight:600;text-align:right;font-size:12.5px}
+.cs-dots{display:inline-flex;gap:3px}.cs-dots i{display:block;width:9px;height:9px;border-radius:50%}
+.cs-why{font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:7px 12px}
+.cs-why p{margin:2px 0}
+.cs-sp{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.cs-sp>div{border:1px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--surface)}.cs-sp b{display:block;font-size:12.5px}
+.cs-strip{display:flex;gap:4px;margin-top:auto}
+.csst{flex:1;border-radius:8px;padding:4px 0 3px;text-align:center;color:#fff;opacity:.88}
+.cslight .csst{color:#fff}
+.csst b{display:block;font-size:12px;line-height:1.2}.csst span{display:block;font-size:10px;line-height:1.2}
+.csst.on{opacity:1;outline:2px solid var(--brass);outline-offset:2px}
+.cs-ft{text-align:center;border-top:1px solid var(--line);padding-top:7px}
+.cs-bl{font-size:12.5px;font-style:italic;color:var(--brass)}
+.cs-br{font-size:10.5px;color:var(--muted);margin-top:2px}.cs-br b{color:var(--ink)}
+.cs-sq .cs-t{font-size:24px}.cs-sq .cs-sum{font-size:17px}.cs-sq .cs-in{gap:8px;padding:22px 26px 16px}
+.cs-st .cs-in{padding:38px 32px 28px}.cs-st .cs-t{font-size:32px}.cs-st .cs-sum{font-size:22px;text-align:center}.cs-st .cs-vd{text-align:center}.cs-st .cs-tp{text-align:left}.cs-st .cs-why{font-size:14.5px}
+.cschart .ccseal{width:78px;height:78px;right:14px;top:-2px}.cschart .cchead{padding:4px 92px 6px}
+@media(max-width:600px){.cschart .cchead{padding:2px 4px 6px}.cschart .ccseal{right:auto;top:0}}
+.cs-tp>span:first-child{white-space:nowrap}
+.cs-st .cs-tops{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cs-st .cs-in{gap:12px}
+.cs-why p+p{margin-top:4px}
 </style>
 
 <div class="wrap">
@@ -4248,17 +4299,122 @@ function drawCity(){
     const basics=`<p>${esc(C.name)} · ${C.note}</p><p>ลัคนาเมืองราศี<b>${SIGNS[ascS]}</b> (แบบไทย) บ้านเมืองมีลักษณะ${SIGN_TRAIT[ascS]} ดาวเจ้าเมือง (ดาว${nbody(lord).th}) อยู่เรือน ${lp.h} คือเรื่อง${HOUSE_TH[lp.h-1]} เป็นเรื่องที่บ้านเมืองให้น้ำหนักตลอดมา</p>
       <details class="stardet" data-k="city-tbl"${starDetOpen().includes("city-tbl")?" open":""}><summary>ดูข้อมูลดาว</summary><p class="muted">ลัคนา ${fmtDeg(N0.asc)} · ${N0.P.map(p=>`${nbody(p.k).th} ${fmtDeg(p.z)} เรือน ${p.h}`).join(" · ")}</p></details>`;
     const cal=`<p class="note">เทียบกับเหตุการณ์จริง ${R.evIn.length} ปี (จุดสีทองใต้กราฟ): ${R.evLow} ปีตกอยู่ในระดับ "ระวัง" หรือ "หนัก" (${Math.round(R.evLow/Math.max(1,R.evIn.length)*100)}%) เทียบกับปีทั่วไปที่เป็นแบบนี้ ${Math.round(R.baseLow*100)}% ${R.evLow/Math.max(1,R.evIn.length)>R.baseLow+.15?"ปีที่มีเหตุการณ์ใหญ่มีแนวโน้มตรงกับปีที่ดวงเมืองหนักมากกว่าปกติ":"ยังไม่ต่างจากปีทั่วไปชัดเจน ใช้เป็นแนวทางตามตำรา ไม่ใช่การพยากรณ์ที่พิสูจน์ได้"}</p>`;
-    stableScroll(()=>{ box.innerHTML=`<div class="reading">${sumHtml}<div class="rd ntcard ntwide" style="${ntStyle("asc")}">${ntHead("ลักษณะดวงเมือง (พื้นดวง)","asc")}${basics}</div></div>
+    stableScroll(()=>{ box.innerHTML=`<div class="reading">${sumHtml}<div class="rd ntcard ntwide" style="${ntStyle("asc")}">${ntHead("ลักษณะดวงเมือง (พื้นดวง)","asc")}${basics}</div></div>${csHtml(R)}
       <h3 style="margin:16px 0 4px">10 ปีข้างหน้า</h3><div class="nfmgrid">${cards}</div>
       <h3 style="margin:16px 0 4px">ไทม์ไลน์ดวงเมือง ${ERA()} ${YR(R.y0)}–${YR(R.y1)}</h3><p class="note" style="margin-top:0">แท่งขึ้น = ดาวจรส่งเสริม · แท่งลง = กดดัน · จุดสีทอง = เหตุการณ์สำคัญในประวัติศาสตร์ · คลิกที่ปีไหนก็ได้เพื่ออ่านปีนั้น</p>
       <div style="border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px"><svg id="citySvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;cursor:pointer">${sv}</svg></div>
       <div class="nfdaydet" id="cityDet">${cityYearHtml(R,Y.find(x=>x.y===CITY_SEL))}</div>${cal}
-      <h3 style="margin:16px 0 4px">เหตุการณ์สำคัญที่ผ่านมา เทียบกับดวงเมือง</h3><div class="tblwrap"><table class="nftbl"><thead><tr><th>${ERA()}</th><th>เหตุการณ์</th><th>ดวงเมืองปีนั้น</th><th>เรื่องเด่นในดวง</th></tr></thead><tbody>${CITY_EV.filter(e=>e[0]-543>=R.y0&&e[0]-543<=nowY).map(([be,t])=>{ const x=Y.find(q=>q.y===be-543); const b=cityWhy(x,-1,1)[0]||cityWhy(x,1,1)[0]; return `<tr data-cy="${x.y}" style="cursor:pointer"><td class="mono">${YR(x.y)}</td><td>${t}</td><td><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></td><td class="muted">${b?cityTx(b):"-"}</td></tr>`; }).join("")}</tbody></table></div>`; });
+      <h3 style="margin:16px 0 4px">เหตุการณ์สำคัญที่ผ่านมา เทียบกับดวงเมือง</h3><div class="tblwrap"><table class="nftbl"><thead><tr><th>${ERA()}</th><th>เหตุการณ์</th><th>ดวงเมืองปีนั้น</th><th>เรื่องเด่นในดวง</th></tr></thead><tbody>${CITY_EV.filter(e=>e[0]-543>=R.y0&&e[0]-543<=nowY).map(([be,t])=>{ const x=Y.find(q=>q.y===be-543); const b=cityWhy(x,-1,1)[0]||cityWhy(x,1,1)[0]; return `<tr data-cy="${x.y}" style="cursor:pointer"><td class="mono">${YR(x.y)}</td><td>${t}</td><td><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></td><td class="muted">${b?cityTx(b):"-"}</td></tr>`; }).join("")}</tbody></table></div>`; csRender(); });
   }catch(e){ console.error(e); box.innerHTML=`<p class="note">คำนวณไม่สำเร็จ: ${esc(e.message)}</p>`; } },20);
 }
+/* ---------- city mode: chart wheel + share card (v62, cs* functions) ---------- */
+const CS_KEY="mo-cityshare-v1";
+const CS_PAL={
+  dark:{"--sky":"#101836","--bg":"#0b1020","--surface":"#151d3a","--ink":"#ecf0f8","--muted":"#a5b0cc","--line":"#2e3a64","--brass":"#e8b75c","--up":"#4fd39b","--down":"#ff7f88","--card":"#131b37","--gold2":"#f6dc9c"},
+  light:{"--sky":"#fbf7ee","--bg":"#f3eddf","--surface":"#ffffff","--ink":"#1d2333","--muted":"#5b6475","--line":"#ddd5c3","--brass":"#9a6a12","--up":"#14845a","--down":"#c23a43","--card":"#ffffff","--gold2":"#8a5a0c"}};
+const CS_RATIO={p45:[540,675,"4:5 โพสต์"],sq:[540,540,"1:1 จัตุรัส"],st:[540,960,"9:16 สตอรี่"]};
+function csPrefs(){ try{ return Object.assign({theme:"dark",ratio:"p45"},JSON.parse(localStorage.getItem(CS_KEY)||"{}")); }catch(e){ return {theme:"dark",ratio:"p45"}; } }
+function csSavePrefs(p){ try{ localStorage.setItem(CS_KEY,JSON.stringify(p)); }catch(e){} }
+const CS_TR=["Jupiter","Saturn","Rahu","Uranus","Neptune","Pluto"];
+function csTransits(y){ const d=new Date(Date.UTC(y,6,1)); const ay=ayanamsa(d); return CS_TR.map(k=>({k, z:wrap360((k==="Rahu"?trueNode(d):geoLon(k,d))-ay)})); }
+/* wheel as a string; pal=null uses CSS variables (page), else resolved colours (share card / html2canvas) */
+function csWheel(N0, y, pal, opt){ opt=opt||{};
+  const c=v=>pal?(pal[v]||"#888"):`var(${v})`; const F=pal?"IBM Plex Sans Thai, Noto Sans Thai, Tahoma, sans-serif":"var(--f-body)", FM=pal?"IBM Plex Mono, Menlo, monospace":"var(--f-mono)";
+  const rot=N0.ref, pp=(r,z)=>polar(300,300,r,z-rot), f=n=>n.toFixed(1), K=opt.k||1, fz=n=>(n*K).toFixed(1);
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${K>1?"-52 -52 704 704":"-30 -30 660 660"}" class="cswheel" role="img" aria-label="ผังดวงเมือง">`;
+  if(!opt.clear) s+=`<rect x="-30" y="-30" width="660" height="660" fill="${c("--sky")}" rx="14"/>`;
+  s+=`<circle cx="300" cy="300" r="300" fill="none" stroke="${c("--brass")}" stroke-opacity=".6" stroke-width="1.5"/><circle cx="300" cy="300" r="292" fill="none" stroke="${c("--brass")}" stroke-opacity=".45"/>`;
+  for(let i=0;i<72;i++){ const [x1,y1]=pp(i%6?296:292,i*5),[x2,y2]=pp(300,i*5); s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c("--brass")}" stroke-opacity=".55"/>`; }
+  s+=`<circle cx="300" cy="300" r="258" fill="none" stroke="${c("--line")}"/><circle cx="300" cy="300" r="222" fill="none" stroke="${c("--line")}" stroke-dasharray="2 4"/><circle cx="300" cy="300" r="170" fill="none" stroke="${c("--line")}"/><circle cx="300" cy="300" r="60" fill="none" stroke="${c("--line")}"/>`;
+  for(let k=0;k<12;k++){ const [x0,y0]=pp(258,k*30),[x1,y1]=pp(292,k*30); s+=`<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${c("--line")}"/>`; const [tx,ty]=pp(275,k*30+15); s+=`<text x="${f(tx)}" y="${f(ty)}" text-anchor="middle" dominant-baseline="central" font-size="${fz(12)}" fill="${c("--muted")}" font-family="${F}">${SIGNS[k]}</text>`; }
+  for(let h=0;h<12;h++){ const st=(Math.floor(N0.ref/30)+h)*30; const [x0,y0]=pp(60,st),[x1,y1]=pp(258,st); s+=`<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${c("--line")}" stroke-dasharray="${h%3===0?"none":"2 3"}"/>`; const [hx,hy]=pp(72,st+15); s+=`<text x="${f(hx)}" y="${f(hy)}" text-anchor="middle" dominant-baseline="central" font-size="${fz(10)}" fill="${c("--muted")}" font-family="${FM}">${h+1}</text>`; }
+  if(N0.asc!=null){ const [ax,ay2]=pp(292,N0.asc),[bx,by]=pp(60,N0.asc); s+=`<line x1="${f(ax)}" y1="${f(ay2)}" x2="${f(bx)}" y2="${f(by)}" stroke="${c("--brass")}" stroke-width="2.2"/>`; const [lx,ly]=pp(312,N0.asc); s+=`<text x="${f(lx)}" y="${f(ly)}" text-anchor="middle" dominant-baseline="central" font-size="${fz(12)}" font-weight="600" fill="${c("--brass")}" font-family="${F}">ลัคนา</text>`;
+    const [mx,my]=pp(292,N0.mc),[nx,ny]=pp(170,N0.mc); s+=`<line x1="${f(mx)}" y1="${f(my)}" x2="${f(nx)}" y2="${f(ny)}" stroke="${c("--brass")}" stroke-width="1.5" stroke-dasharray="4 3"/>`; const [qx,qy]=pp(312,N0.mc); s+=`<text x="${f(qx)}" y="${f(qy)}" text-anchor="middle" dominant-baseline="central" font-size="${fz(11)}" fill="${c("--brass")}" font-family="${FM}">MC</text>`; }
+  (N0.asp||[]).forEach(a=>{ if(a.ang===0) return; const pa=N0.P.find(p=>p.k===a.a), pb=N0.P.find(p=>p.k===a.b); if(!pa||!pb) return; const [x1,y1]=pp(160,pa.z),[x2,y2]=pp(160,pb.z); s+=`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${a.cls==="hard"?c("--down"):c("--up")}" stroke-width="1" opacity=".6"/>`; });
+  const spread=(arr,gap)=>{ const d=arr.map(p=>p.z); for(let it=0;it<40;it++) for(let j=0;j<d.length;j++){ const k=(j+1)%d.length; if(k===j) break; const dd=wrap360(d[k]-d[j]); if(dd<gap){ const pu=(gap-dd)/2; d[j]-=pu; d[k]+=pu; } } return d; };
+  const pts=[...N0.P].sort((a,b)=>a.z-b.z), disp=spread(pts,8.5*Math.min(K,1.25));
+  pts.forEach((p,j)=>{ const b=nbody(p.k); const [tx,ty]=pp(170,p.z),[lx,ly]=pp(198,disp[j]); s+=`<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(lx)}" y2="${f(ly)}" stroke="${c("--line")}"/><circle cx="${f(tx)}" cy="${f(ty)}" r="2.6" fill="${b.c}"/><circle cx="${f(lx)}" cy="${f(ly)}" r="${fz(12.5)}" fill="${c("--surface")}" stroke="${b.c}" stroke-width="1.6"><title>${b.th} ${fmtDeg(p.z)} เรือน ${p.h}</title></circle><text x="${f(lx)}" y="${f(ly+0.5)}" text-anchor="middle" dominant-baseline="central" font-size="${fz(14)}" fill="${b.c}">${b.g+VS}</text>`; if(p.sp<0&&!["Rahu","Ketu","Sun","Moon"].includes(p.k)) s+=`<text x="${f(lx+11)}" y="${f(ly+12)}" font-size="9" fill="${c("--down")}" font-family="${FM}">R</text>`; });
+  if(y!=null){ const T=csTransits(y).sort((a,b)=>a.z-b.z), td=spread(T,9*Math.min(K,1.3));
+    T.forEach((t,j)=>{ const b=nbody(t.k); const [x,yy]=pp(240,td[j]),[x0,y0]=pp(258,t.z); s+=`<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(pp(250,td[j])[0])}" y2="${f(pp(250,td[j])[1])}" stroke="${b.c}" stroke-opacity=".7"/><circle cx="${f(x)}" cy="${f(yy)}" r="${fz(10)}" fill="${c("--sky")}" stroke="${b.c}" stroke-width="1.4" stroke-dasharray="2.5 2"><title>${b.th}จร ${fmtDeg(t.z)}</title></circle><text x="${f(x)}" y="${f(yy+0.5)}" text-anchor="middle" dominant-baseline="central" font-size="${fz(11)}" fill="${b.c}">${b.g+VS}</text>`; });
+    s+=`<text x="300" y="${f(300-8*K)}" text-anchor="middle" font-size="${fz(12)}" fill="${c("--muted")}" font-family="${F}">ดาวจรปี</text><text x="300" y="${f(300+14*K)}" text-anchor="middle" font-size="${fz(17)}" font-weight="700" fill="${c("--brass")}" font-family="${F}">${ERA()} ${YR(y)}</text>`; }
+  return s+`</svg>`; }
+function csOwner(R){ const C=R.C, N0=R.N0; return `${thBirth(C.date)} เวลา ${C.time} น. · ${esc(C.place)} · ลัคนาราศี${SIGNS[Math.floor(N0.asc/30)]} (แบบไทย)`; }
+/* page block: wheel chart card + share-card studio, placed right under the summary */
+function csHtml(R){ const N0=R.N0, C=R.C, p=csPrefs();
+  const leg=N0.P.map(q=>{ const b=nbody(q.k); return `<span class="cslg"><b style="color:${b.c}">${b.g+VS}</b>${b.th} <em>${SIGNS[Math.floor(q.z/30)]}</em></span>`; }).join("");
+  const opt=(o,cur)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===cur?" selected":""}>${v}</option>`).join("");
+  return `<div class="csrow">
+  <div class="chartcard cschart"><i class="ccorn tl"></i><i class="ccorn tr"></i><i class="ccorn bl"></i><i class="ccorn br"></i>
+    <div class="cchead"><div class="ccseal" aria-hidden="true">${sealSvg("city|"+R.key+"|"+C.date+"|"+C.time)}</div><div class="cceye">✦ ผังดวงเมือง ✦</div><div class="cctitle">${esc(C.short)}</div><div class="ccown">${csOwner(R)}</div></div>
+    <div class="mapbox" id="csWheel">${csWheel(N0,CITY_SEL,null)}</div>
+    <div class="cslegend">${leg}</div>
+    <p class="note" style="text-align:center;margin:6px 0 0">วงในคือดาวในดวงเมือง · วงนอกเส้นประคือดาวจรดวงใหญ่กลางปี <b id="csYrTxt">${ERA()} ${YR(CITY_SEL)}</b> · คลิกปีบนไทม์ไลน์หรือการ์ดรายปีเพื่อเปลี่ยน</p>
+    <div class="blessing"><span class="blorn">❖</span><p>ขอให้บ้านเมืองร่มเย็นเป็นสุข ผู้นำตั้งมั่นในทศพิธราชธรรม และประชาชนอยู่ดีมีสุขถ้วนหน้า</p><span class="blbrand">หอดูดาวตลาด</span></div>
+    <p class="note srcnote" style="text-align:center">ตำแหน่งดาว: ตรวจเทียบกับ NASA JPL Horizons คลาดไม่เกิน 0.005° · ราหู: จุดโหนดจริงของดวงจันทร์ · นิรายนะ (ลาหิรี)</p></div>
+  <div class="csstudio"><div class="eyebrow">Share card</div><h3 style="margin:2px 0 4px">การ์ดคำทำนายสำหรับลงโซเชียล</h3>
+    <p class="note" style="margin-top:0">แคปหน้าจอการ์ดนี้ได้เลย หรือกดบันทึกเป็นรูปความละเอียดสูง (กว้าง 1080 พิกเซล)</p>
+    <div class="ctrl csctrl"><span class="csyr"><button type="button" class="btn" data-csy="-1" aria-label="ปีก่อน">‹</button><b id="csYr">${ERA()} ${YR(CITY_SEL)}</b><button type="button" class="btn" data-csy="1" aria-label="ปีถัดไป">›</button></span>
+      <label class="field">ขนาด<select id="csRatio">${opt(Object.fromEntries(Object.entries(CS_RATIO).map(([k,v])=>[k,v[2]])),p.ratio)}</select></label>
+      <label class="field">โทนสี<select id="csTheme">${opt({dark:"มืด ขลัง",light:"สว่าง"},p.theme)}</select></label>
+      <button type="button" class="btn primary" id="csSave">💾 บันทึกรูป (PNG)</button></div>
+    <div class="csbox" id="csBox"></div></div>
+  </div>`; }
+function csDots(L,pal){ let s=""; for(let i=0;i<5;i++) s+=`<i style="background:${i<5-L?(L<=1?pal["--up"]:L>=3?pal["--down"]:pal["--brass"]):pal["--line"]}"></i>`; return s; }
+function csCard(R, y, theme, ratio){
+  const pal=CS_PAL[theme]||CS_PAL.dark, [W,H]=CS_RATIO[ratio]||CS_RATIO.p45, C=R.C, Y=R.Y, x=Y.find(q=>q.y===y)||Y[Y.length-1]; const nowY=new Date().getUTCFullYear();
+  const col=L=>L<=1?pal["--up"]:L>=3?pal["--down"]:pal["--muted"];
+  const CS_TN={econ:"เศรษฐกิจ",gov:"การเมือง ผู้นำ",people:"ประชาชน",sec:"ความมั่นคง"}, CS_LW=["ดีมาก","ดี","ทรงตัว","ระวัง","หนัก"]; const tops=CITY_TOP.map(([k,n])=>({n:CS_TN[k]||n,L:x["L_"+k]}));
+  const srt=[...tops].sort((a,b)=>a.L-b.L);
+  const nw=ratio==="p45"?2:1, g=cityWhy(x,1,nw).map(cityTx), b=cityWhy(x,-1,nw).map(cityTx);
+  const gs=citySpans(Y,x.y+1,true).slice(0,2), bs=citySpans(Y,x.y+1,false).slice(0,2), sp=s=>s.a===s.b?`${YR(s.a)}`:`${YR(s.a)}–${YR(s.b)}`;
+  const nY=ratio==="sq"?8:10, strip=Y.filter(q=>q.y>=x.y&&q.y<x.y+nY).map(q=>`<div class="csst${q.y===x.y?" on":""}" style="background:${col(q.L)}"><b>${YR(q.y)}</b><span>${CS_LW[q.L]}</span></div>`).join("");
+  const isDark=theme!=="light", wsz=ratio==="st"?380:ratio==="sq"?224:250;
+  const when=x.y===nowY?"ปีนี้":x.y>nowY?"ปีข้างหน้า":"ย้อนดูปี";
+  const head=`<div class="cs-hd"><div class="cs-eye">✦ ดวงเมือง · คำทำนาย${when} ✦</div><div class="cs-t">${esc(C.short)}</div><div class="cs-y">${ERA()} ${YR(x.y)}</div></div>`;
+  const verdict=`<div class="cs-vd"><span class="cs-lv" style="color:${col(x.L)};border-color:${col(x.L)}">${LVL_WORD[x.L]}</span><div class="cs-sum">${CITY_SUM[x.L]}</div>
+    <div class="cs-tops">${tops.map(t=>`<div class="cs-tp"><span>${t.n}</span><span class="cs-dots">${csDots(t.L,pal)}</span><em style="color:${col(t.L)}">${CS_LW[t.L]}</em></div>`).join("")}</div></div>`;
+  const wheel=`<div class="cs-wh" style="width:${wsz}px;height:${wsz}px">${csWheel(R.N0,x.y,pal,{clear:true,k:ratio==="st"?1.35:1.6})}</div>`;
+  const why=`<div class="cs-why">${g.length?`<p><b style="color:${pal["--up"]}">✚ จุดเด่น</b> ${g.join(" · ")}</p>`:""}${b.length?`<p><b style="color:${pal["--down"]}">⚠ ระวัง</b> ${b.join(" · ")}</p>`:""}${!g.length&&!b.length?`<p>ปีนี้ดาวจรดวงใหญ่ไม่ทำมุมแรงกับดวงเมือง บ้านเมืองเดินไปตามแรงเดิม</p>`:""}</div>`;
+  const spans=ratio==="sq"?"":`<div class="cs-sp"><div><b style="color:${pal["--up"]}">ช่วงดีที่จะมาถึง</b><span>${gs.map(s=>`${ERA()} ${sp(s)}`).join(" · ")||"ไม่มีช่วงเด่นชัด"}</span></div><div><b style="color:${pal["--down"]}">ช่วงที่ต้องระวัง</b><span>${bs.map(s=>`${ERA()} ${sp(s)}`).join(" · ")||"ไม่มีช่วงหนักชัด"}</span></div></div>`;
+  const foot=`<div class="cs-ft"><div class="cs-bl">❖ ขอให้บ้านเมืองร่มเย็นเป็นสุข ประชาชนอยู่ดีมีสุขถ้วนหน้า ❖</div><div class="cs-br"><b>หอดูดาวตลาด</b> · อ่านตามตำราโหราศาสตร์บ้านเมือง เพื่อความบันเทิง · ตำแหน่งดาวระดับ NASA</div></div>`;
+  const body=ratio==="st"? `${head}<div class="cs-whc">${wheel}</div>${verdict}${why}${spans}<div class="cs-strip">${strip}</div>${foot}`
+    : `${head}<div class="cs-mid">${wheel}${verdict}</div>${why}${spans}<div class="cs-strip">${strip}</div>${foot}`;
+  const vars=Object.entries(pal).map(([k,v])=>`${k}:${v}`).join(";");
+  const bg=isDark?`radial-gradient(ellipse at 50% -10%,rgba(232,183,92,.28),rgba(232,183,92,0) 55%),radial-gradient(circle at 10% 95%,rgba(143,148,255,.22),rgba(143,148,255,0) 45%),radial-gradient(circle at 92% 70%,rgba(79,211,155,.10),rgba(79,211,155,0) 40%),linear-gradient(180deg,#0e1533,#0a0f24)`
+    :`radial-gradient(ellipse at 50% -10%,rgba(192,138,30,.20),rgba(192,138,30,0) 55%),radial-gradient(circle at 10% 95%,rgba(79,85,217,.10),rgba(79,85,217,0) 45%),linear-gradient(180deg,#fdfaf2,#f3ecdb)`;
+  return `<div class="cscard cs-${ratio} ${isDark?"csdark":"cslight"}" style="width:${W}px;height:${H}px;${vars};background:${bg}"><i class="cs-c tl"></i><i class="cs-c tr"></i><i class="cs-c bl"></i><i class="cs-c br"></i>${isDark?`<div class="cs-stars"></div>`:""}<div class="cs-in">${body}</div></div>`; }
+function csFit(){ const box=$("csBox"); if(!box) return; const c=box.querySelector(".cscard"); if(!c) return; const W=c.offsetWidth, H=c.offsetHeight, s=Math.min(1,(box.clientWidth||W)/W);
+  c.style.transform=s<1?`scale(${s})`:""; box.style.height=Math.ceil(H*s)+"px"; }
+function csRender(){ const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R||!$("csBox")) return; const p=csPrefs();
+  $("csBox").innerHTML=csCard(R,CITY_SEL,p.theme,p.ratio); csFit();
+  const w=$("csWheel"); if(w) w.innerHTML=csWheel(R.N0,CITY_SEL,null);
+  const t=`${ERA()} ${YR(CITY_SEL)}`; if($("csYr")) $("csYr").textContent=t; if($("csYrTxt")) $("csYrTxt").textContent=t; }
+async function csSave(){ const btn=$("csSave"), R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!btn||btn.disabled||!R) return; btn.disabled=true; const old=btn.textContent; btn.textContent="⏳ กำลังสร้างรูป…";
+  const host=document.createElement("div"); host.style.cssText="position:fixed;left:-12000px;top:0;z-index:-1;pointer-events:none";
+  try{ await pdfLoad(PDF_LIBS.h2c,()=>!!window.html2canvas); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const p=csPrefs(); host.innerHTML=csCard(R,CITY_SEL,p.theme,p.ratio); document.body.appendChild(host); const card=host.firstElementChild;
+    const cv=await window.html2canvas(card,{scale:2,backgroundColor:p.theme==="light"?"#fbf7ee":"#0b1020",logging:false,useCORS:true});
+    const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+    const fname=`ดวงเมือง-${R.C.short}-${ERA()}${YR(CITY_SEL)}-${p.ratio}`.replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"-")+".png";
+    window.__lastCitySnap={w:cv.width,h:cv.height,size:blob.size,name:fname};
+    const dl=window.claude&&window.claude.use? await window.claude.use("downloads").catch(()=>null):null;
+    if(dl){ await dl.save({filename:fname,data:blob}); }
+    else if(navigator.canShare&&navigator.share&&/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare({files:[new File([blob],fname,{type:"image/png"})]})){ await navigator.share({files:[new File([blob],fname,{type:"image/png"})]}); }
+    else { const u=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=u; a.download=fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
+    btn.textContent="✓ บันทึกแล้ว"; setTimeout(()=>{ btn.textContent=old; },1800);
+  }catch(e){ if(!(e&&(e.code==="declined"||e.name==="AbortError"))){ console.error(e); btn.textContent="บันทึกไม่สำเร็จ ลองแคปหน้าจอแทน"; setTimeout(()=>{ btn.textContent=old; },2500); } else btn.textContent=old; }
+  finally{ host.remove(); btn.disabled=false; } }
+function csInit(){
+  document.addEventListener("click",ev=>{ const t=ev.target; if(!t.closest) return;
+    const sv=t.closest("#csSave"); if(sv){ ev.preventDefault(); csSave(); return; }
+    const st=t.closest("[data-csy]"); if(st){ const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const ny=Math.max(R.y0,Math.min(R.y1,CITY_SEL+(+st.dataset.csy))); if(ny===CITY_SEL) return; CITY_SEL=ny; const d=$("cityDet"); if(d) d.innerHTML=cityYearHtml(R,R.Y.find(x=>x.y===CITY_SEL)); csRender(); } });
+  document.addEventListener("change",ev=>{ const id=ev.target&&ev.target.id; if(id!=="csRatio"&&id!=="csTheme") return; const p=csPrefs(); if(id==="csRatio") p.ratio=ev.target.value; else p.theme=ev.target.value; csSavePrefs(p); csRender(); });
+  window.addEventListener("resize",()=>{ clearTimeout(csInit._t); csInit._t=setTimeout(csFit,120); });
+}
 function cityInit(){
+  csInit();
   $("cityPick").addEventListener("change",()=>{ CITY_SEL=null; savePrefs(); drawCity(); });
-  $("cityOut").addEventListener("click",ev=>{ const t=ev.target.closest("[data-cy]"); if(!t) return; CITY_SEL=+t.dataset.cy; const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const d=$("cityDet"); d.innerHTML=cityYearHtml(R,R.Y.find(x=>x.y===CITY_SEL)); if(!t.closest("#citySvg")) d.scrollIntoView({behavior:"smooth",block:"nearest"}); });
+  $("cityOut").addEventListener("click",ev=>{ const t=ev.target.closest("[data-cy]"); if(!t) return; CITY_SEL=+t.dataset.cy; const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const d=$("cityDet"); d.innerHTML=cityYearHtml(R,R.Y.find(x=>x.y===CITY_SEL)); csRender(); if(!t.closest("#citySvg")) d.scrollIntoView({behavior:"smooth",block:"nearest"}); });
 }
 
 function setMode(m){
