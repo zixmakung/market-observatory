@@ -457,6 +457,35 @@ footer p{margin:4px 0}
 .csyr{flex-wrap:wrap;align-items:flex-end}.csyr .btn{align-self:flex-end}
 #csBox [data-csgo]{cursor:pointer}
 .csst.csm b{font-size:11px}.csst.csm span{font-size:9px}
+.csnedit{margin:-4px 0 12px}.csnedit label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.csnedit textarea{width:100%;font:inherit;font-size:.88rem;line-height:1.6;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}
+.csnbar{display:flex;gap:10px;align-items:center;margin-top:6px}
+.cs-nar{font-size:14px;line-height:1.6;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--brass);border-radius:12px;padding:8px 12px}
+.cs-nar p{margin:0 0 3px}.cs-nar.long p:first-child{font-weight:600;color:var(--gold2)}
+.cs-st .cs-nar{font-size:15px}
+/* end v62 city */
+/* v63 NASA ทำนาย */
+.nsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.nscard h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nsdot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.nsbadge{font-size:.8rem;padding:1px 10px;border-radius:999px;border:1px solid var(--muted);color:var(--muted)}
+.nsbadge.up{color:var(--up);border-color:var(--up)}.nsbadge.down{color:var(--down);border-color:var(--down)}
+.nsconf{font-size:.76rem;color:var(--muted);font-weight:400}
+.nsmain{font-size:.98rem!important}
+.nsnow{border-left-color:var(--sig)!important}
+.nsul{margin:6px 0 0 18px;padding:0;font-size:.85rem;display:flex;flex-direction:column;gap:6px}
+.nswhen{font-size:.76rem;color:var(--brass)}
+.nstr{font-size:.72rem;padding:0 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.nstr.t3{color:var(--up);border-color:var(--up)}.nstr.t2{color:var(--brass);border-color:var(--brass)}
+.nsbox{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px}
+.nssvg{width:100%;height:auto;display:block}
+.nsbt td{vertical-align:top;font-size:.8rem}.nsbt td.t3{background:rgba(60,196,140,.08)}
+.nsdet{margin-top:16px}
+#nsAssetIn{font-size:.85rem;margin-left:6px}
+.nsdaybox{display:inline-flex;gap:6px;align-items:flex-end;flex-wrap:wrap}.nsdaybox button{padding:6px 10px}
+.nsreal{font-size:.86rem!important;margin:4px 0!important}.nsreal .ok{color:var(--up)}.nsreal .bad{color:var(--down)}
+tr.nsrow{cursor:pointer}tr.nsrow:hover td{background:var(--surface2)}
+.nssum{border-left-color:var(--brass)!important;margin-top:14px}.nssum .tblwrap{margin:6px 0 8px 14px}
 </style>
 
 <div class="wrap">
@@ -583,10 +612,11 @@ footer p{margin:4px 0}
 <section class="panel" id="nasaSec" hidden>
   <div class="eyebrow">NASA space weather</div>
   <h2>NASA ทำนาย</h2>
-  <p class="note">ใช้ข้อมูลจริงจาก NASA (OMNI, DONKI) และ NOAA (พยากรณ์อวกาศ) ดูว่าพายุสุริยะ พายุแม่เหล็กโลก วัฏจักรจุดดับ คราส ซูเปอร์มูน และดาวพุธถอยหลัง เคยไปพร้อมกับราคา Bitcoin ทองคำ หุ้นไทย และหุ้นอเมริกาอย่างไร แล้วใช้สถิตินั้นทำนายช่วงข้างหน้า ทุกข้อบอกว่าเชื่อถือได้แค่ไหน</p>
+  <p class="note">ใช้ข้อมูลจริงจาก NASA (OMNI, DONKI) และ NOAA (พยากรณ์อวกาศ) ดูว่าพายุสุริยะ พายุแม่เหล็กโลก วัฏจักรจุดดับ คราส ซูเปอร์มูน และดาวพุธถอยหลัง เคยไปพร้อมกับราคา Bitcoin ทองคำ หุ้นไทย หุ้นอเมริกา และ Zcash อย่างไร แล้วใช้สถิตินั้นทำนายช่วงข้างหน้า ทุกข้อบอกว่าเชื่อถือได้แค่ไหน</p>
   <div class="ctrl" style="margin-top:10px;align-items:flex-end">
     <label class="field">ทำนายล่วงหน้า<select id="nsH"><option value="5">5 วันทำการ (1 สัปดาห์)</option><option value="10">10 วันทำการ (2 สัปดาห์)</option><option value="20" selected>20 วันทำการ (1 เดือน)</option><option value="60">60 วันทำการ (3 เดือน)</option></select></label>
-    <select id="nsAsset" hidden aria-hidden="true"><option value="btc">btc</option><option value="gold">gold</option><option value="set">set</option><option value="spx">spx</option></select>
+    <span class="nsdaybox"><label class="field">ดูจากวันที่<input type="date" id="nsDay"></label><button id="nsDayPW" title="ย้อน 7 วัน">«</button><button id="nsDayP" title="ย้อน 1 วัน">‹</button><button id="nsDayN" title="ถัดไป 1 วัน">›</button><button id="nsDayNW" title="ถัดไป 7 วัน">»</button><button id="nsDayNow" hidden>กลับวันนี้</button></span>
+    <select id="nsAsset" hidden aria-hidden="true"><option value="btc">btc</option><option value="gold">gold</option><option value="set">set</option><option value="spx">spx</option><option value="zec">zec</option></select>
   </div>
   <div id="nsOut"></div>
   <ul class="rksrc">
@@ -4334,7 +4364,25 @@ const CS_PAL={
   dark:{"--sky":"#101836","--bg":"#0b1020","--surface":"#151d3a","--ink":"#ecf0f8","--muted":"#a5b0cc","--line":"#2e3a64","--brass":"#e8b75c","--up":"#4fd39b","--down":"#ff7f88","--card":"#131b37","--gold2":"#f6dc9c"},
   light:{"--sky":"#fbf7ee","--bg":"#f3eddf","--surface":"#ffffff","--ink":"#1d2333","--muted":"#5b6475","--line":"#ddd5c3","--brass":"#9a6a12","--up":"#14845a","--down":"#c23a43","--card":"#ffffff","--gold2":"#8a5a0c"}};
 const CS_RATIO={p45:[540,675,"4:5 โพสต์"],sq:[540,540,"1:1 จัตุรัส"],st:[540,960,"9:16 สตอรี่"]};
-function csPrefs(){ try{ return Object.assign({theme:"dark",ratio:"p45"},JSON.parse(localStorage.getItem(CS_KEY)||"{}")); }catch(e){ return {theme:"dark",ratio:"p45"}; } }
+/* v64 narrative: none / short / detailed, editable per chart+year+month (mo-citynarr-v1) */
+const CS_NKEY="mo-citynarr-v1";
+const CS_TP={econ:["การค้า การลงทุน และรายได้ของประเทศมีแรงหนุน ตลาดคึกคัก คนทำมาค้าขายมีกำลังใจ","เศรษฐกิจทรงตัว ไปได้เรื่อย ๆ ไม่หวือหวา ใช้จ่ายตามกำลังจะไม่เดือดร้อน","ค่าครองชีพ หนี้สิน และการคลังตึงตัว ควรระวังการใช้จ่ายเกินตัวและการลงทุนที่เสี่ยงสูง"],
+  gov:["รัฐบาลและผู้นำทำงานได้ราบรื่น นโยบายสำคัญเดินหน้าได้ ได้รับความร่วมมือ","การเมืองทรงตัว มีเสียงเห็นต่างแต่ยังประคองกันไปได้","การเมืองร้อน มีแรงกดดันต่อผู้นำ อาจมีการปรับเปลี่ยนตัวบุคคลหรือนโยบายแบบกะทันหัน"],
+  people:["ประชาชนมีขวัญกำลังใจดี สังคมเอื้ออาทร มีเรื่องน่ายินดีร่วมกัน","สังคมทรงตัว ผู้คนประคองตัวได้ตามปกติ","ประชาชนเครียดและเหนื่อยล้า ขวัญกำลังใจตก ระวังความขัดแย้งในสังคม"],
+  sec:["บ้านเมืองสงบ ภัยธรรมชาติและอุบัติเหตุใหญ่เบาบางลง","ความมั่นคงอยู่ในเกณฑ์ปกติ ระวังภัยตามฤดูกาล","ระวังภัยธรรมชาติ อุบัติเหตุใหญ่ และเรื่องความมั่นคงตามแนวชายแดน"]};
+const CS_ADV=["เป็นจังหวะดีที่จะเริ่มโครงการใหม่และวางรากฐานระยะยาว","เดินหน้าตามแผนได้ แต่ไม่ควรประมาท","ควรประคองตัว รักษาสิ่งที่มีไว้ให้มั่นคง","ควรตั้งรับ ลดความเสี่ยง และเก็บกำลังไว้ก่อน","ควรตั้งรับเต็มที่ ชะลอเรื่องใหญ่ และช่วยเหลือดูแลกัน"];
+function csNarrAuto(R,x,MM,lv){ if(!lv||lv==="off") return ""; const per=MM?`เดือน${CS_MFULL[x.m]} ${ERA()} ${YR(x.y)}`:`ปี ${ERA()} ${YR(x.y)}`, unit=MM?"เดือนนี้":"ปีนี้";
+  const T=CITY_TOP.map(([k,n])=>({k,n,L:x["L_"+k]})), srt=[...T].sort((a,b)=>a.L-b.L), best=srt[0], worst=srt[srt.length-1];
+  const bk=L=>L<=1?0:L>=3?2:1; const lead=`${per} ดวง${R.C.short.replace(/^ดวง/,"")} อยู่ในเกณฑ์${LVL_WORD[x.L]} ${(MM?CITY_SUM[x.L].replace(/^ปี/,"เดือน"):CITY_SUM[x.L])}`;
+  const g=cityWhy(x,1,1).map(cityTx)[0], b=cityWhy(x,-1,1).map(cityTx)[0];
+  if(lv==="short"){ const hi=best.L<=1?`ด้านที่เด่นที่สุดคือ${best.n}`:best.L===2?`ด้านที่ยังทรงตัวได้คือ${best.n}`:`ทุกด้านมีแรงกดดัน`; return `${lead} ${hi}${worst.L>=3?` ${best.L>=3?"หนักที่สุดคือ":"ส่วนที่ต้องระวังคือ"}${worst.n}`:""}${g?` เรื่องที่ได้แรงหนุนคือ ${g}`:""} ${unit}${CS_ADV[x.L]}`; }
+  const lines=[lead]; T.forEach(t=>lines.push(`• ${t.n} (${LVL_WORD[t.L]}): ${CS_TP[t.k][bk(t.L)]}`));
+  if(g||b) lines.push(`${g?`จุดที่ส่งเสริมคือ ${g}`:""}${g&&b?" ส่วน":""}${b?`จุดที่ต้องระวังคือ ${b}`:""}`);
+  lines.push(`คำแนะนำ: ${unit}${CS_ADV[x.L]}`); return lines.join("\n"); }
+function csNarrStore(){ try{ return JSON.parse(localStorage.getItem(CS_NKEY)||"{}"); }catch(e){ return {}; } }
+function csNarrKey(R,y,m,lv){ return `${R.key}|${y}|${m}|${lv}`; }
+function csNarr(R,x,MM,lv){ if(!lv||lv==="off") return ""; const own=csNarrStore()[csNarrKey(R,x.y,MM?x.m:-1,lv)]; return own!=null?own:csNarrAuto(R,x,MM,lv); }
+function csPrefs(){ try{ return Object.assign({theme:"dark",ratio:"p45",narr:"off"},JSON.parse(localStorage.getItem(CS_KEY)||"{}")); }catch(e){ return {theme:"dark",ratio:"p45"}; } }
 function csSavePrefs(p){ try{ localStorage.setItem(CS_KEY,JSON.stringify(p)); }catch(e){} }
 const CS_TR=["Jupiter","Saturn","Rahu","Uranus","Neptune","Pluto"];
 let CS_MON=-1; // -1 = whole year, 0..11 = month of CITY_SEL (v63)
@@ -4401,7 +4449,9 @@ function csHtml(R){ const N0=R.N0, C=R.C, p=csPrefs();
     <div class="ctrl csctrl"><span class="csyr"><button type="button" class="btn" data-csy="-1" aria-label="ก่อนหน้า">‹</button><label class="field">ปี<select id="csYrSel">${R.Y.map(x=>`<option value="${x.y}"${x.y===CITY_SEL?" selected":""}>${ERA()} ${YR(x.y)}</option>`).reverse().join("")}</select></label><label class="field">เดือน<select id="csMonSel"><option value="-1">ทั้งปี</option>${CS_MFULL.map((n,i)=>`<option value="${i}"${i===CS_MON?" selected":""}>${n}</option>`).join("")}</select></label><button type="button" class="btn" data-csy="1" aria-label="ถัดไป">›</button></span>
       <label class="field">ขนาด<select id="csRatio">${opt(Object.fromEntries(Object.entries(CS_RATIO).map(([k,v])=>[k,v[2]])),p.ratio)}</select></label>
       <label class="field">โทนสี<select id="csTheme">${opt({dark:"มืด ขลัง",light:"สว่าง"},p.theme)}</select></label>
+      <label class="field">คำบรรยาย<select id="csNarr">${opt({off:"ไม่ใส่",short:"สั้น",long:"ละเอียด"},p.narr)}</select></label>
       <button type="button" class="btn primary" id="csSave">💾 บันทึกรูป (PNG)</button></div>
+    <div class="csnedit" id="csNEdit"${p.narr==="off"?" hidden":""}><label for="csNText">แก้คำบรรยายบนการ์ดได้ (บันทึกไว้แยกตามปีและเดือน)</label><textarea id="csNText" rows="5"></textarea><div class="csnbar"><button type="button" class="btn" id="csNReset">↺ ใช้คำบรรยายอัตโนมัติ</button><span class="note" id="csNState"></span></div></div>
     <div class="csbox" id="csBox"></div></div>
   </div>`; }
 function csDots(L,pal){ let s=""; for(let i=0;i<5;i++) s+=`<i style="background:${i<5-L?(L<=1?pal["--up"]:L>=3?pal["--down"]:pal["--brass"]):pal["--line"]}"></i>`; return s; }
@@ -4416,15 +4466,16 @@ function csCard(R, y, theme, ratio){
   const MS=MM?Array.from({length:12},(_,i)=>csMonth(R,x.y,i)):null;
   const nY=ratio==="sq"?8:10, strip=MM? MS.map(q=>`<div class="csst csm${q.m===mo?" on":""}" data-csgo="${q.y}|${q.m}" style="background:${col(q.L)}"><b>${TH_MS[q.m]}</b><span>${CS_LW[q.L]}</span></div>`).join("")
     : Y.filter(q=>q.y>=x.y&&q.y<x.y+nY).map(q=>`<div class="csst${q.y===x.y?" on":""}" data-csgo="${q.y}|-1" style="background:${col(q.L)}"><b>${YR(q.y)}</b><span>${CS_LW[q.L]}</span></div>`).join("");
-  const isDark=theme!=="light", wsz=ratio==="st"?380:ratio==="sq"?224:250;
+  const nlv=csPrefs().narr, ntx=csNarr(R,x,MM,nlv), NL=!!ntx&&nlv==="long";
+  const isDark=theme!=="light", wsz=ratio==="st"?(NL?320:380):ratio==="sq"?(NL?170:224):(NL?220:250);
   const when=MM?(x.y===nowY&&mo===nowM?"เดือนนี้":(x.y>nowY||(x.y===nowY&&mo>nowM))?"เดือนข้างหน้า":"ย้อนดูเดือน"):(x.y===nowY?"ปีนี้":x.y>nowY?"ปีข้างหน้า":"ย้อนดูปี");
   const head=`<div class="cs-hd"><div class="cs-eye">✦ ดวงเมือง · คำทำนาย${when} ✦</div><div class="cs-t">${esc(C.short)}</div><div class="cs-y">${csLabel(x.y,mo)}</div></div>`;
   const verdict=`<div class="cs-vd"><span class="cs-lv" style="color:${col(x.L)};border-color:${col(x.L)}">${LVL_WORD[x.L]}</span><div class="cs-sum">${SUM(x.L)}</div>
-    <div class="cs-tops">${tops.map(t=>`<div class="cs-tp"><span>${t.n}</span><span class="cs-dots">${csDots(t.L,pal)}</span><em style="color:${col(t.L)}">${CS_LW[t.L]}</em></div>`).join("")}</div></div>`;
+    ${NL?"":`<div class="cs-tops">${tops.map(t=>`<div class="cs-tp"><span>${t.n}</span><span class="cs-dots">${csDots(t.L,pal)}</span><em style="color:${col(t.L)}">${CS_LW[t.L]}</em></div>`).join("")}</div>`}</div>`;
   const wheel=`<div class="cs-wh" style="width:${wsz}px;height:${wsz}px">${csWheel(R.N0,x.y,pal,{clear:true,k:ratio==="st"?1.35:1.6,m:mo})}</div>`;
-  const why=`<div class="cs-why">${g.length?`<p><b style="color:${pal["--up"]}">✚ จุดเด่น</b> ${g.join(" · ")}</p>`:""}${b.length?`<p><b style="color:${pal["--down"]}">⚠ ระวัง</b> ${b.join(" · ")}</p>`:""}${!g.length&&!b.length?`<p>${MM?"เดือนนี้":"ปีนี้"}ดาวจรดวงใหญ่ไม่ทำมุมแรงกับดวงเมือง บ้านเมืองเดินไปตามแรงเดิม</p>`:""}</div>`;
+  const why=ntx?`<div class="cs-nar${nlv==="long"?" long":""}">${esc(ntx).split("\n").filter(Boolean).map(l=>`<p>${l}</p>`).join("")}</div>`:`<div class="cs-why">${g.length?`<p><b style="color:${pal["--up"]}">✚ จุดเด่น</b> ${g.join(" · ")}</p>`:""}${b.length?`<p><b style="color:${pal["--down"]}">⚠ ระวัง</b> ${b.join(" · ")}</p>`:""}${!g.length&&!b.length?`<p>${MM?"เดือนนี้":"ปีนี้"}ดาวจรดวงใหญ่ไม่ทำมุมแรงกับดวงเมือง บ้านเมืองเดินไปตามแรงเดิม</p>`:""}</div>`;
   const gm=MM?MS.filter(q=>q.L<=1).map(q=>TH_MS[q.m]):[], bm=MM?MS.filter(q=>q.L>=3).map(q=>TH_MS[q.m]):[];
-  const spans=ratio==="sq"?"":MM?`<div class="cs-sp"><div><b style="color:${pal["--up"]}">เดือนดีในปี ${YR(x.y)}</b><span>${gm.join(" · ")||"ไม่มีเดือนเด่นชัด"}</span></div><div><b style="color:${pal["--down"]}">เดือนที่ต้องระวัง</b><span>${bm.join(" · ")||"ไม่มีเดือนหนักชัด"}</span></div></div>`:`<div class="cs-sp"><div><b style="color:${pal["--up"]}">ช่วงดีที่จะมาถึง</b><span>${gs.map(s=>`${ERA()} ${sp(s)}`).join(" · ")||"ไม่มีช่วงเด่นชัด"}</span></div><div><b style="color:${pal["--down"]}">ช่วงที่ต้องระวัง</b><span>${bs.map(s=>`${ERA()} ${sp(s)}`).join(" · ")||"ไม่มีช่วงหนักชัด"}</span></div></div>`;
+  const spans=ratio==="sq"||(ntx&&nlv==="long"&&ratio!=="st")?"":MM?`<div class="cs-sp"><div><b style="color:${pal["--up"]}">เดือนดีในปี ${YR(x.y)}</b><span>${gm.join(" · ")||"ไม่มีเดือนเด่นชัด"}</span></div><div><b style="color:${pal["--down"]}">เดือนที่ต้องระวัง</b><span>${bm.join(" · ")||"ไม่มีเดือนหนักชัด"}</span></div></div>`:`<div class="cs-sp"><div><b style="color:${pal["--up"]}">ช่วงดีที่จะมาถึง</b><span>${gs.map(s=>`${ERA()} ${sp(s)}`).join(" · ")||"ไม่มีช่วงเด่นชัด"}</span></div><div><b style="color:${pal["--down"]}">ช่วงที่ต้องระวัง</b><span>${bs.map(s=>`${ERA()} ${sp(s)}`).join(" · ")||"ไม่มีช่วงหนักชัด"}</span></div></div>`;
   const foot=`<div class="cs-ft"><div class="cs-bl">❖ ขอให้บ้านเมืองร่มเย็นเป็นสุข ประชาชนอยู่ดีมีสุขถ้วนหน้า ❖</div><div class="cs-br"><b>หอดูดาวตลาด</b> · อ่านตามตำราโหราศาสตร์บ้านเมือง เพื่อความบันเทิง · ตำแหน่งดาวระดับ NASA</div></div>`;
   const body=ratio==="st"? `${head}<div class="cs-whc">${wheel}</div>${verdict}${why}${spans}<div class="cs-strip">${strip}</div>${foot}`
     : `${head}<div class="cs-mid">${wheel}${verdict}</div>${why}${spans}<div class="cs-strip">${strip}</div>${foot}`;
@@ -4432,19 +4483,24 @@ function csCard(R, y, theme, ratio){
   const bg=isDark?`radial-gradient(ellipse at 50% -10%,rgba(232,183,92,.28),rgba(232,183,92,0) 55%),radial-gradient(circle at 10% 95%,rgba(143,148,255,.22),rgba(143,148,255,0) 45%),radial-gradient(circle at 92% 70%,rgba(79,211,155,.10),rgba(79,211,155,0) 40%),linear-gradient(180deg,#0e1533,#0a0f24)`
     :`radial-gradient(ellipse at 50% -10%,rgba(192,138,30,.20),rgba(192,138,30,0) 55%),radial-gradient(circle at 10% 95%,rgba(79,85,217,.10),rgba(79,85,217,0) 45%),linear-gradient(180deg,#fdfaf2,#f3ecdb)`;
   return `<div class="cscard cs-${ratio} ${isDark?"csdark":"cslight"}" style="width:${W}px;height:${H}px;${vars};background:${bg}"><i class="cs-c tl"></i><i class="cs-c tr"></i><i class="cs-c bl"></i><i class="cs-c br"></i>${isDark?`<div class="cs-stars"></div>`:""}<div class="cs-in">${body}</div></div>`; }
-function csFit(){ const box=$("csBox"); if(!box) return; const c=box.querySelector(".cscard"); if(!c) return; const W=c.offsetWidth, H=c.offsetHeight, s=Math.min(1,(box.clientWidth||W)/W);
+function csShrink(c){ const inn=c.querySelector(".cs-in"), n=c.querySelector(".cs-nar"); if(!inn||!n) return; let f=parseFloat(getComputedStyle(n).fontSize)||14; const H=c.clientHeight; let g=0; while(inn.scrollHeight>H+1&&f>9&&g++<30){ f-=.5; n.style.fontSize=f+"px"; } }
+function csFit(){ const box=$("csBox"); if(!box) return; const c=box.querySelector(".cscard"); if(!c) return; c.style.transform=""; csShrink(c); const W=c.offsetWidth, H=c.offsetHeight, s=Math.min(1,(box.clientWidth||W)/W);
   c.style.transform=s<1?`scale(${s})`:""; box.style.height=Math.ceil(H*s)+"px"; }
 function csRender(){ const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R||!$("csBox")) return; const p=csPrefs();
   $("csBox").innerHTML=csCard(R,CITY_SEL,p.theme,p.ratio); csFit();
   const w=$("csWheel"); if(w) w.innerHTML=csWheel(R.N0,CITY_SEL,null,{m:CS_MON});
+  csNSync();
   if($("csYrSel")) $("csYrSel").value=String(CITY_SEL); if($("csMonSel")) $("csMonSel").value=String(CS_MON);
   if($("csYrTxt")) $("csYrTxt").textContent=`${CS_MON>=0?"กลางเดือน":"กลางปี"} ${csLabel(CITY_SEL,CS_MON)}`; }
+function csNSync(){ const R=CITY_CACHE[$("cityPick").value||"th2475"], ta=$("csNText"); if(!R||!ta) return; const lv=csPrefs().narr; $("csNEdit").hidden=lv==="off"; if(lv==="off") return;
+  const MM=CS_MON>=0, xY=R.Y.find(q=>q.y===CITY_SEL); if(!xY) return; const x=MM?csMonth(R,CITY_SEL,CS_MON):xY; const own=csNarrStore()[csNarrKey(R,CITY_SEL,CS_MON,lv)];
+  if(document.activeElement!==ta) ta.value=own!=null?own:csNarrAuto(R,x,MM,lv); $("csNState").textContent=own!=null?"ใช้ข้อความที่แก้เอง":"ข้อความอัตโนมัติ"; }
 function csGo(y,m){ const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; y=Math.max(R.y0,Math.min(R.y1,y)); const yc=y!==CITY_SEL; CITY_SEL=y; CS_MON=m;
   if(yc){ const d=$("cityDet"); if(d) d.innerHTML=cityYearHtml(R,R.Y.find(x=>x.y===CITY_SEL)); } csRender(); }
 async function csSave(){ const btn=$("csSave"), R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!btn||btn.disabled||!R) return; btn.disabled=true; const old=btn.textContent; btn.textContent="⏳ กำลังสร้างรูป…";
   const host=document.createElement("div"); host.style.cssText="position:fixed;left:-12000px;top:0;z-index:-1;pointer-events:none";
   try{ await pdfLoad(PDF_LIBS.h2c,()=>!!window.html2canvas); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
-    const p=csPrefs(); host.innerHTML=csCard(R,CITY_SEL,p.theme,p.ratio); document.body.appendChild(host); const card=host.firstElementChild;
+    const p=csPrefs(); host.innerHTML=csCard(R,CITY_SEL,p.theme,p.ratio); document.body.appendChild(host); const card=host.firstElementChild; csShrink(card);
     const cv=await window.html2canvas(card,{scale:2,backgroundColor:p.theme==="light"?"#fbf7ee":"#0b1020",logging:false,useCORS:true});
     const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
     const fname=`ดวงเมือง-${R.C.short}-${ERA()}${YR(CITY_SEL)}${CS_MON>=0?"-"+TH_MS[CS_MON]:""}-${p.ratio}`.replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"-")+".png";
@@ -4459,9 +4515,12 @@ async function csSave(){ const btn=$("csSave"), R=CITY_CACHE[$("cityPick").value
 function csInit(){
   document.addEventListener("click",ev=>{ const t=ev.target; if(!t.closest) return;
     const sv=t.closest("#csSave"); if(sv){ ev.preventDefault(); csSave(); return; }
+    if(t.closest("#csNReset")){ const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const st=csNarrStore(); delete st[csNarrKey(R,CITY_SEL,CS_MON,csPrefs().narr)]; try{ localStorage.setItem(CS_NKEY,JSON.stringify(st)); }catch(e){} $("csNText").blur(); csRender(); return; }
     const st=t.closest("[data-csy]"); if(st){ const k=+st.dataset.csy; if(CS_MON<0) csGo(CITY_SEL+k,-1); else { let m=CS_MON+k, y=CITY_SEL; if(m<0){ m=11; y--; } if(m>11){ m=0; y++; } csGo(y,m); } return; }
     const g=t.closest("#csBox [data-csgo]"); if(g){ const [y,m]=g.dataset.csgo.split("|").map(Number); csGo(y,m); } });
-  document.addEventListener("change",ev=>{ const id=ev.target&&ev.target.id; if(id==="csYrSel"){ csGo(+ev.target.value,CS_MON); return; } if(id==="csMonSel"){ csGo(CITY_SEL,+ev.target.value); return; } if(id!=="csRatio"&&id!=="csTheme") return; const p=csPrefs(); if(id==="csRatio") p.ratio=ev.target.value; else p.theme=ev.target.value; csSavePrefs(p); csRender(); });
+  document.addEventListener("change",ev=>{ const id=ev.target&&ev.target.id; if(id==="csYrSel"){ csGo(+ev.target.value,CS_MON); return; } if(id==="csMonSel"){ csGo(CITY_SEL,+ev.target.value); return; } if(id!=="csRatio"&&id!=="csTheme"&&id!=="csNarr") return; const p=csPrefs(); if(id==="csRatio") p.ratio=ev.target.value; else if(id==="csNarr") p.narr=ev.target.value; else p.theme=ev.target.value; csSavePrefs(p); csRender(); });
+  document.addEventListener("input",ev=>{ if(!ev.target||ev.target.id!=="csNText") return; const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const st=csNarrStore(); st[csNarrKey(R,CITY_SEL,CS_MON,csPrefs().narr)]=ev.target.value; try{ localStorage.setItem(CS_NKEY,JSON.stringify(st)); }catch(e){}
+    clearTimeout(csInit._n); csInit._n=setTimeout(csRender,250); });
   window.addEventListener("resize",()=>{ clearTimeout(csInit._t); csInit._t=setTimeout(csFit,120); });
 }
 function cityInit(){
@@ -4488,12 +4547,12 @@ const NS_SOL0=20768, NS_SOL=[[132,142,9,1,0],[116,115,17,0,0],[119,118,5,0,0],[1
 // NASA DONKI CME analyses 2026-10-13..12-11, speed >= 700 km/s: [date at 21.5 Rs, km/s]; DONKI geomagnetic storm 2026-10-31 Kp 6
 const NS_CME=[["2026-10-17",1048],["2026-10-22",973],["2026-10-22",841],["2026-11-06",902],["2026-11-15",804],["2026-11-15",715],["2026-11-18",745],["2026-11-27",1623]];
 
-const NS_ASSETS=["btc","gold","set","spx"];
+const NS_ASSETS=["btc","gold","set","spx","zec"];
 const NS_KEY="mo-nasa-v1";
 const nsKpAt=d=>{ const i=d-NS_D0; if(i<0||i>=NS_KP.length) return null; const v=A87.indexOf(NS_KP[i]); if(v<0||v>=86) return null; return {kp:(v%28)/3, sep:v>=28}; };
 const nsKpTxt=k=>k==null?"—":(Math.round(k*3)/3).toFixed(1).replace(/\.0$/,"");
 const nsMonF=ym=>{ const i=ym-NS_M0; return i>=0&&i<NS_F.length&&NS_F[i]>0?NS_F[i]:null; };
-const nsMonR=ym=>{ const i=ym-NS_M0; return i>=0&&i<NS_R.length&&NS_R[i]>=0?NS_R[i]:null; };
+const nsMonR=ym=>{ const i=ym-NS_M0; if(i>=0&&i<NS_R.length&&NS_R[i]>=0) return NS_R[i]; const j=ym-NS_PRED0; return j>=0&&j<NS_PRED.length?NS_PRED[j]:null; };   // future months: NOAA prediction
 const nsYm=d=>{ const t=new Date(d*DAY); return t.getUTCFullYear()*12+t.getUTCMonth(); };
 const nsToday=()=>Math.floor(Date.now()/DAY);
 const nsLast=NS_D0+NS_KP.length-1;
@@ -4585,10 +4644,15 @@ const nsPct=x=>x==null||isNaN(x)?"—":pc1(x);
 
 /* what is active now / coming, with dates */
 function nsUpcoming(from,to){
-  const ev=[]; const S=nsSky();
-  for(let d=from; d<=to; d++){
+  const ev=[]; const S=nsSky(); const ES={}; ["g3","g1","sep","quiet"].forEach(k=>ES[k]=new Set(nsEventDays(k)));
+  for(let d=from; d<=Math.min(to,NS_ASOF); d++){ const x=nsKpAt(d); if(!x) continue;
+    if(ES.g3.has(d)) ev.push({d,k:"g3",kp:x.kp,txt:`วัดจริง Kp สูงสุด ${nsKpTxt(x.kp)}`,src:"NASA OMNI / NOAA"});
+    else if(ES.g1.has(d)) ev.push({d,k:"g1",kp:x.kp,txt:`วัดจริง Kp สูงสุด ${nsKpTxt(x.kp)}`,src:"NASA OMNI / NOAA"});
+    if(ES.sep.has(d)) ev.push({d,k:"sep",txt:"วัดจริง อนุภาคโปรตอนเกิน 10 pfu",src:"NASA OMNI"});
+    if(ES.quiet.has(d)) ev.push({d,k:"quiet",txt:"วัดจริง Kp ไม่เกิน 2 มา 5 วัน",src:"NASA OMNI / NOAA"}); }
+  for(let d=Math.max(from,NS_ASOF+1); d<=to; d++){
     let kp=null, src="";
-    if(d>=NS_3D0&&d<NS_3D0+NS_3D.length){ kp=NS_3D[d-NS_3D0]; src="NOAA พยากรณ์ 3 วัน"; }
+    if(d>=NS_3D0&&d<NS_3D0+NS_3D.length&&d>NS_ASOF){ kp=NS_3D[d-NS_3D0]; src="NOAA พยากรณ์ 3 วัน"; }
     else if(d>=NS_OUT0&&d<NS_OUT0+NS_OUT.length&&d>NS_ASOF){ kp=NS_OUT[d-NS_OUT0][2]; src="NOAA พยากรณ์ 27 วัน"; }
     if(kp!=null&&kp>=5) ev.push({d,k:kp>=7?"g3":"g1",kp,txt:`NOAA คาด Kp สูงสุด ${nsKpTxt(kp)}`,src});
     else if(kp!=null&&kp>=4) ev.push({d,k:null,ic:"🌬️",name:"สนามแม่เหล็กโลกแกว่ง",txt:`NOAA คาด Kp ${nsKpTxt(kp)} ยังไม่ถึงขั้นพายุ`,src});
@@ -4606,8 +4670,8 @@ function nsState(day){
 }
 
 /* charts */
-function nsKpSvg(today){
-  const a=today-40, b=Math.max(NS_OUT0+NS_OUT.length-1, today+5), W=1000, H=210, pl=34, pr=10, pt=14, pb=34;
+function nsKpSvg(today,picked){
+  const a=today-40, b=today>=NS_ASOF-30? Math.max(NS_OUT0+NS_OUT.length-1, today+5) : today+30, W=1000, H=210, pl=34, pr=10, pt=14, pb=34;
   const n=b-a+1, bw=(W-pl-pr)/n, y=k=>pt+(H-pt-pb)*(1-k/9);
   let s=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--surface)"/>`;
   [[5,"G1 พายุ"],[7,"G3 รุนแรง"]].forEach(([k,t])=>{ s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(k)}" y2="${y(k)}" stroke="var(--down)" stroke-dasharray="4 4" opacity=".55"/><text x="${W-pr-4}" y="${y(k)-4}" text-anchor="end" font-size="11" fill="var(--down)">${t}</text>`; });
@@ -4615,14 +4679,14 @@ function nsKpSvg(today){
   for(let d=a; d<=b; d++){
     let kp=null, fc=false; const x0=pl+(d-a)*bw;
     if(d<=NS_ASOF&&d<=nsLast){ const v=nsKpAt(d); kp=v?v.kp:null; }
-    if(d>NS_ASOF||d===NS_ASOF){ if(d>=NS_3D0&&d<NS_3D0+NS_3D.length&&d>NS_ASOF){ kp=NS_3D[d-NS_3D0]; fc=true; } else if(d>NS_ASOF&&d>=NS_OUT0&&d<NS_OUT0+NS_OUT.length){ kp=NS_OUT[d-NS_OUT0][2]; fc=true; } }
+    else if(d>=NS_3D0&&d<NS_3D0+NS_3D.length){ kp=NS_3D[d-NS_3D0]; fc=true; } else if(d>=NS_OUT0&&d<NS_OUT0+NS_OUT.length){ kp=NS_OUT[d-NS_OUT0][2]; fc=true; }
     if(kp==null) continue;
     const col=kp>=5?"var(--down)":kp>=4?"var(--brass)":"var(--up)";
     s+=`<rect x="${(x0+1).toFixed(1)}" y="${y(kp).toFixed(1)}" width="${Math.max(1,bw-2).toFixed(1)}" height="${(y(0)-y(kp)).toFixed(1)}" fill="${col}" opacity="${fc?.45:.9}"${fc?` stroke="${col}" stroke-dasharray="3 2"`:""}><title>${thDate(d)} Kp ${nsKpTxt(kp)}${fc?" (พยากรณ์ NOAA)":""}</title></rect>`;
     const dt=new Date(d*DAY); if(dt.getUTCDate()===1||d===a) s+=`<text x="${x0}" y="${H-pb+14}" font-size="11" fill="var(--muted)">${dt.getUTCDate()} ${TH_MS[dt.getUTCMonth()]}</text>`;
   }
   const tx=pl+(Math.min(Math.max(today,a),b)-a+.5)*bw;
-  s+=`<line x1="${tx}" x2="${tx}" y1="${pt}" y2="${y(0)}" stroke="var(--brass)" stroke-width="2"/><text x="${tx+4}" y="${pt+10}" font-size="11" fill="var(--brass)">วันนี้</text>`;
+  s+=`<line x1="${tx}" x2="${tx}" y1="${pt}" y2="${y(0)}" stroke="var(--brass)" stroke-width="2"/><text x="${tx+4}" y="${pt+10}" font-size="11" fill="var(--brass)">${picked?thDate(today):"วันนี้"}</text>`;
   s+=`<text x="${pl}" y="${H-4}" font-size="11" fill="var(--muted)">แท่งทึบ = วัดจริง (NASA OMNI / NOAA) · แท่งจาง = NOAA พยากรณ์ · เขียว สงบ · ทอง แกว่ง · แดง พายุ</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="nssvg" role="img" aria-label="ดัชนี Kp รายวัน">${s}</svg>`;
 }
@@ -4661,57 +4725,117 @@ function nsPredict(a,h,today,active){
   if(!use.length) head=`ปัจจัยจากอวกาศช่วงนี้ไม่เคยดัน ${nm} ไปทางไหนชัด ๆ ราคาน่าจะเดินตามข่าวและปัจจัยปกติของตลาดมากกว่า`;
   else head=`${dir==="เอียงขึ้น"?"มีแรงหนุน":dir==="เอียงลง"?"มีแรงกด":"แรงหนุนกับแรงกดหักล้างกัน"}จากอวกาศเล็กน้อย ภายใน ${h} วันทำการ ${nm} ${dir==="เป็นกลาง"?"น่าจะแกว่งตัวตามปกติ":`มีแนวโน้ม${dir==="เอียงขึ้น"?"ดีกว่า":"แย่กว่า"}ปกติราว ${nsPct(Math.abs(score)).replace("+","")}`}`;
   const lines=items.map(x=>{ const s=nsSig(x.k), r=x.r, t=nsTrust(r);
-    const when=x.d!=null? (x.d<=today?"ตอนนี้":thDate(x.d)) : "ตอนนี้";
+    const when=x.d!=null? (x.d===today?"วันนั้น":thDate(x.d)) : (today>=NS_ASOF?"ตอนนี้":"ช่วงนั้น");
     const cnt=s.kind==="ev"?`${r.n} ครั้ง`:`${r.months} เดือน`;
     const word=r.ex>0?"ดีกว่า":"แย่กว่า";
     return `<li><b>${s.ic} ${s.name}</b> <span class="nswhen">${when}</span><br>ในอดีต ${cnt} ${nm} ช่วง ${h} วันทำการหลังจากนั้น${word}ปกติเฉลี่ย ${nsPct(Math.abs(r.ex)).replace("+","")} (ขึ้น ${Math.round(r.up/r.n*100)}% ของครั้ง) ${nsTrChip(t)}</li>`; }).join("");
-  return {dir,cls,conf,head,lines,n:items.length};
+  let real="";
+  const i0=nsIdx(today);
+  if(i0>=0&&i0+h<N&&!isNaN(a.L[i0])&&!isNaN(a.L[i0+h])){ const chg=a.L[i0+h]-a.L[i0]; let t=0,c=0; for(let i=0;i+h<N;i+=3){ if(!isNaN(a.L[i])&&!isNaN(a.L[i+h])){ t+=a.L[i+h]-a.L[i]; c++; } } const drift=c?t/c:0; const ex=chg-drift;
+    const hit= dir==="เป็นกลาง"? null : (dir==="เอียงขึ้น"? ex>0 : ex<0);
+    real=`<p class="nsreal">ผลจริง ${h} วันทำการหลัง ${thDate(DAYS[i0])}: ${nm} ${nsPct(chg)} เทียบปกติ ${nsPct(drift)} ${hit==null?`<b>(ทายว่าเป็นกลาง ${ex>0?"ออกมาดีกว่าปกติ":"ออกมาแย่กว่าปกติ"})</b>`:`<b class="${hit?"ok":"bad"}">${hit?"✓ ตรงกับที่ทาย":"✗ ไม่ตรง"}</b>`}</p>`; }
+  else if(today<D1) real=`<p class="nsreal note">ผลจริงยังมาไม่ครบ ${h} วันทำการ (ราคามีถึง ${thDate(D1)})</p>`;
+  return {dir,cls,conf,head,lines,real,n:items.length};
+}
+
+/* honest out-of-sample check of the whole predictor: learn on the first 60% of each asset's history, predict the last 40% */
+const NS_OOS={};
+function nsOOS(a,h){
+  const key=a.key+"|"+h; if(NS_OOS[key]) return NS_OOS[key];
+  const L=a.L; let f=0; while(f<N&&isNaN(L[f])) f++; const split=f+Math.floor((N-f)*0.6);
+  const sigs=NS_SIG.map(s=>({s,sig:nsSignal(s.k)}));
+  // training stats per factor
+  const tr=sigs.map(({s,sig})=>{ const F=[],X=[]; for(let i=f;i<split-h;i++){ if(isNaN(L[i])||isNaN(L[i+h])) continue; F.push(L[i+h]-L[i]); X.push(sig[i]?1:0); }
+    const Fa=Float64Array.from(F), Xa=Uint8Array.from(X), M=Fa.length; let on=0,son=0,all=0; for(let j=0;j<M;j++){ all+=Fa[j]; if(Xa[j]){on++;son+=Fa[j];} }
+    if(on<(s.kind==="ev"?5:60)||M-on<60) return null;
+    const d=diffMeans(Fa,Xa,0), p=permP(Fa,Xa,d,200,3+h+s.k.length);
+    const half=(lo,hi)=>{ let s1=0,n1=0,s0=0,n0=0; for(let j=lo;j<hi;j++){ if(Xa[j]){s1+=Fa[j];n1++;} else {s0+=Fa[j];n0++;} } return n1>=3&&n0? s1/n1-s0/n0:null; };
+    const h1=half(0,M>>1), h2=half(M>>1,M); const cons=h1!=null&&h2!=null&&Math.sign(h1)===Math.sign(h2)&&Math.sign(h1)===Math.sign(d);
+    return {ex:son/on-all/M,p,cons}; });
+  let t=0,c=0; for(let i=f;i<split-h;i++){ if(!isNaN(L[i])&&!isNaN(L[i+h])){ t+=L[i+h]-L[i]; c++; } } const drift=c?t/c:0;
+  let calls=0,hits=0,neutral=0,upEx=0,nUp=0,dnEx=0,nDn=0; const step=Math.max(3,Math.round(h/4));
+  for(let i=split;i<N-h;i+=step){ if(isNaN(L[i])||isNaN(L[i+h])) continue;
+    let score=0, any=false;
+    sigs.forEach(({s,sig},j)=>{ const T=tr[j]; if(!T||!(T.p<0.2&&T.cons)) return; let on=false;
+      if(s.kind==="st") on=!!sig[i]; else for(let k=i;k<Math.min(N,i+h);k++) if(sig[k]){ on=true; break; }
+      if(on){ score+=T.ex*Math.max(0.15,1-2*T.p); any=true; } });
+    const ex=L[i+h]-L[i]-drift;
+    if(!any||Math.abs(score)<=0.002){ neutral++; continue; }
+    calls++; if(Math.sign(ex)===Math.sign(score)) hits++;
+    if(score>0){ upEx+=ex; nUp++; } else { dnEx+=ex; nDn++; } }
+  const used=tr.filter(T=>T&&T.p<0.2&&T.cons).length;
+  return NS_OOS[key]={calls,hits,neutral,rate:calls?hits/calls:null,upEx:nUp?upEx/nUp:null,nUp,dnEx:nDn?dnEx/nDn:null,nDn,used,from:DAYS[split],y0:DAYS[f]};
+}
+function nsSummaryHtml(h,R){
+  const as=NS_ASSETS.map(k=>ASSETS.find(a=>a.key===k)).filter(Boolean);
+  const ok=R.filter(x=>!x.r.few), nPass=ok.filter(x=>nsTrust(x.r)===3).length, n10=ok.filter(x=>x.r.p<0.1).length, exp10=Math.round(ok.length*0.1*10)/10;
+  const O=as.map(a=>({a,o:nsOOS(a,h)}));
+  let tc=0,th=0; O.forEach(({o})=>{ tc+=o.calls; th+=o.hits; }); const tr=tc?th/tc:null;
+  const grade= nPass>0&&tr!=null&&tr>=0.56 ? ["ปานกลาง","up"] : tr!=null&&tr>=0.53 ? ["ต่ำ","mid"] : ["ต่ำมาก","down"];
+  const rows=O.map(({a,o})=>`<tr><td>${esc(fcName(a))}</td><td class="num">${o.calls}</td><td class="num"><b style="color:${o.rate==null?"var(--muted)":o.rate>=0.55?"var(--up)":o.rate<0.5?"var(--down)":"var(--ink)"}">${o.rate==null?"—":Math.round(o.rate*100)+"%"}</b></td><td class="num">${o.neutral}</td><td class="num">${o.used}</td><td class="note">${thDate(o.from)} ถึง ${thDate(D1)}</td></tr>`).join("");
+  return `<div class="rd ntcard ntwide nssum"><h3>📋 สรุป: เชื่อได้แค่ไหน ตรงไหม ใช้ยังไง <span class="nsbadge ${grade[1]}">ความน่าเชื่อถือ ${grade[0]}</span></h3>
+  <p class="nsmain"><b>น่าเชื่อถือไหม:</b> ${nPass===0?`ยังไม่น่าเชื่อถือ จากปัจจัยอวกาศ × สินทรัพย์ ${ok.length} คู่ ไม่มีคู่ไหนผ่านการทดสอบเต็มรูปแบบ`:`มีเพียง ${nPass} คู่จาก ${ok.length} คู่ที่ผ่านการทดสอบเต็มรูปแบบ`} มี ${n10} คู่ที่ค่า p ต่ำกว่า 0.1 ซึ่งถ้าทุกอย่างเป็นแค่ความบังเอิญ ก็จะเจอแบบนี้ราว ${exp10} คู่อยู่แล้ว ${n10<=exp10*1.5?"แปลว่าสิ่งที่เห็นยังแยกจากการสุ่มไม่ออก":"มากกว่าที่การสุ่มให้เล็กน้อย จึงพอมีเค้าบางส่วน"}</p>
+  <p class="nsmain"><b>ทายตรงไหม:</b> ลองให้ระบบเรียนจากข้อมูล 60% แรกของแต่ละสินทรัพย์ แล้วทายช่วง 40% หลังที่ไม่เคยเห็น (ทายทุก ${Math.max(3,Math.round(h/4))} วันทำการ ล่วงหน้า ${h} วันทำการ ว่าจะดีกว่าหรือแย่กว่าปกติ) ${tc?`ทายรวม ${tc} ครั้ง ถูก ${Math.round(tr*100)}% เทียบกับโยนเหรียญ 50% ${tr>=0.56?"ดีกว่าการเดาพอสมควร":tr>=0.52?"ดีกว่าการเดาเพียงนิดเดียว ยังไม่พอจะใช้ตัดสินใจ":"ไม่ดีไปกว่าการเดา"}`:"ระบบแทบไม่ได้ทายเลย เพราะช่วงเรียนรู้ไม่มีปัจจัยไหนเด่นพอ"}</p>
+  <div class="tblwrap"><table class="nftbl"><thead><tr><th>สินทรัพย์</th><th class="num">ครั้งที่ทาย</th><th class="num">ทายถูก</th><th class="num">ครั้งที่บอกเป็นกลาง</th><th class="num">ปัจจัยที่ใช้</th><th>ช่วงที่ทดสอบ</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p><b>ใช้ค่าอะไรคำนวณ:</b> (1) ข้อมูลอวกาศจริงจาก NASA OMNI รายชั่วโมงตั้งแต่ ${YR(2010)} คือดัชนี Kp สูงสุดแต่ละวัน อนุภาคโปรตอน จุดดับ และคลื่นวิทยุ F10.7 พยากรณ์ล่วงหน้าจาก NOAA (Kp 3 วันและ 27 วัน วัฏจักรจุดดับถึง ${YR(2029)}) และคราส ซูเปอร์มูน ดาวพุธ จาก astronomy-engine (2) ราคาปิดรายวันของแต่ละสินทรัพย์ (3) แต่ละปัจจัย ดูว่าใน ${h} วันทำการหลังเกิดเหตุ ราคาดีกว่าหรือแย่กว่าค่าเฉลี่ยของทุกช่วง ${h} วันเท่าไร (ส่วนต่างจากปกติ) (4) คะแนนทำนาย = รวมส่วนต่างของปัจจัยที่กำลังเกิดหรือจะเกิดในช่วงนั้น โดยนับเฉพาะปัจจัยที่ค่า p ต่ำกว่า 0.2 และให้ผลทิศเดียวกันทั้งครึ่งแรกครึ่งหลังของข้อมูล ถ่วงน้ำหนักด้วย (1 − 2p) ถ้าคะแนนเกิน ±0.2% จึงบอกเอียงขึ้นหรือลง ไม่งั้นบอกเป็นกลาง</p>
+  <p><b>ควรใช้ยังไง:</b> ใช้เป็นข้อมูลประกอบหรือเพื่อความสนุกเท่านั้น อย่าใช้ตัดสินใจซื้อขาย ตัวที่มีประโยชน์จริงที่สุดคือพยากรณ์พายุของ NOAA (ล่วงหน้าได้ราว 27 วัน) ซึ่งบอกได้ว่าดาวเทียม GPS และสัญญาณวิทยุอาจรวน ถ้าวันไหนมีป้าย 👁 ค่อยให้น้ำหนักมากขึ้น และดูคอลัมน์ "ทายถูก" ด้านบนประกอบ ถ้าต่ำกว่า 55% ให้ถือว่ายังเดาไม่ได้</p></div>`;
 }
 
 function nsLoad(){ try{ return JSON.parse(localStorage.getItem(NS_KEY)||"{}")||{}; }catch(e){ return {}; } }
 let NS_T=null;
+const NS_MIND=NS_D0+31, NS_MAXD=Math.floor(Date.UTC(2028,5,1)/DAY);
+function nsSetDay(d){ const o=nsLoad(); if(d==null) delete o.day; else o.day=Math.max(NS_MIND,Math.min(NS_MAXD,d)); try{ localStorage.setItem(NS_KEY,JSON.stringify(o)); }catch(e){} drawNasa(); }
 function drawNasa(){
   const box=$("nsOut"); if(!box) return;
   if(!AE){ box.innerHTML=`<p class="note">โหลดไลบรารีดาราศาสตร์ไม่สำเร็จ</p>`; return; }
   box.innerHTML=box.innerHTML||`<p class="note">กำลังคำนวณ…</p>`;
   clearTimeout(NS_T); NS_T=setTimeout(()=>{ try{
-  const h=+($("nsH").value||20), ak=$("nsAsset").value||"btc", today=Math.max(nsToday(),NS_ASOF);
+  const h=+($("nsH").value||20), ak=$("nsAsset").value||"btc", now=Math.max(nsToday(),NS_ASOF), pv=nsLoad().day, picked=Number.isFinite(pv)&&pv!==now&&pv>=NS_MIND&&pv<=NS_MAXD, today=picked?pv:now;
+  $("nsDay").value=iso(today); $("nsDayNow").hidden=!picked;
   const span=Math.round(h*1.45)+2;   // trading days -> calendar days
   const st=nsState(today); const up=nsUpcoming(today,today+span); const up90=nsUpcoming(today,today+120);
   const active=st.st.map(k=>({k,d:null})).concat(up.filter(e=>e.k).map(e=>({k:e.k,d:e.d})));
   const seen=new Set(); const act=active.filter(x=>{ if(seen.has(x.k)) return false; seen.add(x.k); return true; });
   // space weather now
-  const kpNow=nsKpAt(NS_ASOF), sol=NS_SOL[NS_SOL.length-1], solD=NS_SOL0+NS_SOL.length-1;
+  const kpNow=nsKpAt(Math.min(today,NS_ASOF)), sol=NS_SOL[NS_SOL.length-1], solD=NS_SOL0+NS_SOL.length-1;
   let mN=0,xN=0; NS_SOL.forEach(r=>{ mN+=r[3]; xN+=r[4]; });
   const lastCme=NS_CME[NS_CME.length-1]; const fastest=NS_CME.reduce((b,c)=>c[1]>b[1]?c:b,NS_CME[0]);
   const rNow=nsMonR(nsYm(today)-1), pk=Math.max(...NS_R);
   const stormSoon=up.filter(e=>e.k==="g1"||e.k==="g3");
-  const nowTxt=`ตอนนี้อวกาศรอบโลก<b>${kpNow&&kpNow.kp>=5?"มีพายุแม่เหล็ก":kpNow&&kpNow.kp>=4?"แกว่งเล็กน้อย":"ค่อนข้างสงบ"}</b> (Kp ${nsKpTxt(kpNow&&kpNow.kp)}) ดวงอาทิตย์ปล่อยเปลวสุริยะขนาดกลาง (M) ${mN} ครั้ง${xN?` และขนาดใหญ่ (X) ${xN} ครั้ง`:" ไม่มีขนาดใหญ่ (X)"} ใน 30 วันที่ผ่านมา จุดดับเดือนก่อนเฉลี่ย ${rNow??"—"} ดวง ${st.t!=null&&st.t<0?`ลดลงจากปีก่อน วัฏจักรสุริยะรอบที่ 25 ผ่านจุดสูงสุดไปแล้ว (สูงสุด ${pk} ดวง) และ NOAA คาดว่าจะค่อย ๆ ลดลงถึงราว ${NS_PRED[NS_PRED.length-1]} ดวงปลาย ${YR(2029)}`:"ยังอยู่ช่วงคึกคัก"}`;
-  const soonTxt=stormSoon.length? `NOAA คาดว่าจะมีพายุแม่เหล็กโลก ${stormSoon.map(e=>`${thDate(e.d)} (Kp ${nsKpTxt(e.kp)})`).join(", ")}` : `NOAA ไม่คาดว่าจะมีพายุแม่เหล็กโลกในช่วงที่มีพยากรณ์ (ถึง ${thDate(NS_OUT0+NS_OUT.length-1)})`;
+  const past=today<NS_ASOF-1, fut=today>NS_ASOF;
+  const kpD=past?nsKpAt(today):null; const fcKp=fut?(today>=NS_OUT0&&today<NS_OUT0+NS_OUT.length?NS_OUT[today-NS_OUT0][2]:null):null;
+  const lvl=k=>k==null?"ไม่ทราบ":k>=7?"มีพายุแม่เหล็กรุนแรง":k>=5?"มีพายุแม่เหล็ก":k>=4?"แกว่งเล็กน้อย":"ค่อนข้างสงบ";
+  const cyc=st.t!=null? (st.t<0?"วัฏจักรสุริยะช่วงขาลง":"วัฏจักรสุริยะช่วงขาขึ้น") : "";
+  const fTxt=st.f!=null? `F10.7 เดือนก่อน ${st.f} sfu (${st.f>=nsTer[1]?"ดวงอาทิตย์คึกคัก":st.f<nsTer[0]?"ดวงอาทิตย์เงียบ":"ระดับกลาง"})` : "";
+  const pastTxt= past? `วันที่ ${thDate(today)} อวกาศรอบโลก<b>${lvl(kpD&&kpD.kp)}</b> (Kp สูงสุด ${nsKpTxt(kpD&&kpD.kp)}${kpD&&kpD.sep?" และมีพายุอนุภาคโปรตอน":""}) จุดดับเดือนก่อนเฉลี่ย ${rNow??"—"} ดวง ${fTxt} ${cyc}` :
+    fut? `วันที่ ${thDate(today)} อยู่ในอนาคต ${fcKp!=null?`NOAA คาดว่าอวกาศจะ<b>${lvl(fcKp)}</b> (Kp ${nsKpTxt(fcKp)})`:"ยังไกลเกินกว่าที่ NOAA พยากรณ์พายุได้ (ได้ล่วงหน้าราว 27 วัน) จึงดูได้เฉพาะวัฏจักรดวงอาทิตย์ คราส ซูเปอร์มูน และดาวพุธ"} ${cyc}` : "";
+  const nowTxt=past||fut? pastTxt : `ตอนนี้อวกาศรอบโลก<b>${kpNow&&kpNow.kp>=5?"มีพายุแม่เหล็ก":kpNow&&kpNow.kp>=4?"แกว่งเล็กน้อย":"ค่อนข้างสงบ"}</b> (Kp ${nsKpTxt(kpNow&&kpNow.kp)}) ดวงอาทิตย์ปล่อยเปลวสุริยะขนาดกลาง (M) ${mN} ครั้ง${xN?` และขนาดใหญ่ (X) ${xN} ครั้ง`:" ไม่มีขนาดใหญ่ (X)"} ใน 30 วันที่ผ่านมา จุดดับเดือนก่อนเฉลี่ย ${rNow??"—"} ดวง ${st.t!=null&&st.t<0?`ลดลงจากปีก่อน วัฏจักรสุริยะรอบที่ 25 ผ่านจุดสูงสุดไปแล้ว (สูงสุด ${pk} ดวง) และ NOAA คาดว่าจะค่อย ๆ ลดลงถึงราว ${NS_PRED[NS_PRED.length-1]} ดวงปลาย ${YR(2029)}`:"ยังอยู่ช่วงคึกคัก"}`;
+  const soonTxt=fut&&today>NS_OUT0+NS_OUT.length-1? "" : past? (stormSoon.length? `ช่วงถัดจากวันนั้นเกิดพายุแม่เหล็กโลกจริง ${stormSoon.map(e=>`${thDate(e.d)} (Kp ${nsKpTxt(e.kp)})`).join(", ")}` : "ช่วงถัดจากวันนั้นไม่มีพายุแม่เหล็กโลก") : stormSoon.length? `NOAA คาดว่าจะมีพายุแม่เหล็กโลก ${stormSoon.map(e=>`${thDate(e.d)} (Kp ${nsKpTxt(e.kp)})`).join(", ")}` : `NOAA ไม่คาดว่าจะมีพายุแม่เหล็กโลกในช่วงที่มีพยากรณ์ (ถึง ${thDate(NS_OUT0+NS_OUT.length-1)})`;
   // predictions
   const cards=NS_ASSETS.map(k=>ASSETS.find(a=>a.key===k)).filter(Boolean).map(a=>{ const P=nsPredict(a,h,today,act);
-    return `<div class="rd ntcard nscard"><h3><span class="nsdot" style="background:${assetColor(a.key)}"></span>${esc(fcName(a))} <span class="nsbadge ${P.cls}">${P.dir}</span> <span class="nsconf">ความมั่นใจ ${P.conf}</span></h3><p class="nsmain">${P.head}</p><details class="stardet"><summary>ดูเหตุผลจากข้อมูล NASA (${P.n} ปัจจัย)</summary><ul class="nsul">${P.lines||"<li>ช่วงนี้ไม่มีเหตุการณ์อวกาศที่ทดสอบได้</li>"}</ul></details></div>`; }).join("");
+    return `<div class="rd ntcard nscard"><h3><span class="nsdot" style="background:${assetColor(a.key)}"></span>${esc(fcName(a))} <span class="nsbadge ${P.cls}">${P.dir}</span> <span class="nsconf">ความมั่นใจ ${P.conf}</span></h3><p class="nsmain">${P.head}</p>${P.real}<details class="stardet"><summary>ดูเหตุผลจากข้อมูล NASA (${P.n} ปัจจัย)</summary><ul class="nsul">${P.lines||"<li>ช่วงนี้ไม่มีเหตุการณ์อวกาศที่ทดสอบได้</li>"}</ul></details></div>`; }).join("");
   // calendar 120 days
   const cal=up90.map(e=>{ const s=e.k?nsSig(e.k):null; const chips=s? NS_ASSETS.map(k=>ASSETS.find(a=>a.key===k)).filter(Boolean).map(a=>{ const r=nsTest(a,e.k,h); if(!r||r.few) return ""; const t=nsTrust(r); return `<span class="chip ${t>=2?(r.ex>0?"soft":"hard"):""}" title="${esc(NS_TR[t])}">${esc(a.short)} ${nsPct(r.ex)}${t===3?" 👁":""}</span>`; }).join(" ") : "";
-    return `<tr><td class="mono">${thDate(e.d)}</td><td>${s?s.ic+" "+s.name:e.ic+" "+e.name}<div class="note" style="margin:0">${esc(e.txt)}${e.src?" · "+esc(e.src):""}</div></td><td>${chips||'<span class="note">—</span>'}</td></tr>`; }).join("");
+    return `<tr data-nsd="${e.d}" class="nsrow"><td class="mono">${thDate(e.d)}</td><td>${s?s.ic+" "+s.name:e.ic+" "+e.name}<div class="note" style="margin:0">${esc(e.txt)}${e.src?" · "+esc(e.src):""}</div></td><td>${chips||'<span class="note">—</span>'}</td></tr>`; }).join("");
   // full backtest table
   const R=nsAll(h);
   const rows=NS_SIG.map(s=>`<tr><td>${s.ic} ${s.name}<div class="note" style="margin:0">${s.sub}</div></td>`+NS_ASSETS.map(k=>{ const x=R.find(z=>z.s.k===s.k&&z.a.key===k); if(!x) return "<td>—</td>"; const r=x.r; if(r.few) return `<td class="note">ข้อมูลน้อย (${r.n})</td>`; const t=nsTrust(r);
       return `<td class="nsc t${t}"><b style="color:${r.ex>0?"var(--up)":"var(--down)"}">${nsPct(r.ex)}</b> <span class="note">${s.kind==="ev"?r.n+" ครั้ง":r.months+" เดือน"} · ขึ้น ${Math.round(r.up/r.n*100)}%</span><br><span class="note">p ${r.p.toFixed(2)} · q ${r.q.toFixed(2)} · ครึ่งแรก ${nsPct(r.h1)} ครึ่งหลัง ${nsPct(r.h2)}</span> ${t===3?"👁":""}</td>`; }).join("")+"</tr>").join("");
   const nPass=R.filter(x=>nsTrust(x.r)===3).length, nHint=R.filter(x=>nsTrust(x.r)===2).length;
-  const honest=`ทดสอบ ${R.length} คู่ (ปัจจัย × สินทรัพย์) ผ่านการทดสอบจริง ${nPass} คู่ พอมีเค้า ${nHint} คู่ ${nPass===0?"สรุปคือยังไม่พบว่าสภาพอวกาศทำนายราคาได้อย่างเชื่อถือได้ คำทำนายด้านบนจึงเป็นแค่การเอียงเล็กน้อยตามสถิติอดีต":"คู่ที่ผ่านยังควรใช้ประกอบเท่านั้น"}`;
+  const honest=`ทดสอบ ${R.filter(x=>!x.r.few).length} คู่ (ปัจจัย × สินทรัพย์) ผ่านการทดสอบจริง ${nPass} คู่ พอมีเค้า ${nHint} คู่ ${nPass===0?"สรุปคือยังไม่พบว่าสภาพอวกาศทำนายราคาได้อย่างเชื่อถือได้ คำทำนายด้านบนจึงเป็นแค่การเอียงเล็กน้อยตามสถิติอดีต":"คู่ที่ผ่านยังควรใช้ประกอบเท่านั้น"}`;
   const solRows=NS_SOL.map((r,i)=>`<tr><td class="mono">${thDate(NS_SOL0+i)}</td><td class="num">${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[3]||""}</td><td class="num">${r[4]||""}</td><td class="num">${nsKpTxt((nsKpAt(NS_SOL0+i)||{}).kp)}</td></tr>`).reverse().join("");
   const cmeTxt=NS_CME.map(c=>`${thDate(Date.parse(c[0]+"T00:00:00Z")/DAY)} ${c[1].toLocaleString()} กม./วิ`).join(" · ");
   const open=nsLoad().det;
   stableScroll(()=>{ box.innerHTML=`
-    <div class="rd ntcard ntwide nsnow"><h3>🛰️ สภาพอวกาศตอนนี้ <span class="note" style="font-weight:400">ข้อมูล ณ ${thDate(NS_ASOF)}</span></h3><p class="nsmain">${nowTxt}</p><p>${soonTxt}</p></div>
-    <h3 style="margin:16px 0 4px">คำทำนาย ${h} วันทำการข้างหน้า (ถึงราว ${thDate(today+span)})</h3>
+    <div class="rd ntcard ntwide nsnow"><h3>🛰️ ${picked?"สภาพอวกาศวันที่ "+thDate(today):"สภาพอวกาศตอนนี้"} <span class="note" style="font-weight:400">ข้อมูล ณ ${thDate(NS_ASOF)}</span></h3><p class="nsmain">${nowTxt}</p><p>${soonTxt}</p></div>
+    <h3 style="margin:16px 0 4px">คำทำนาย ${h} วันทำการ นับจาก ${thDate(today)} (ถึงราว ${thDate(today+span)})</h3>${past?`<p class="note" style="margin-top:0">วันในอดีต: ทายด้วยสถิติทั้งชุดซึ่งรวมช่วงนั้นอยู่แล้ว ผลถูก/ไม่ถูกจึงดีกว่าความจริงได้เล็กน้อย</p>`:""}
     <div class="nsgrid">${cards}</div>
     <p class="note">${honest}</p>
-    <h3 style="margin:16px 0 4px">ดัชนีพายุแม่เหล็กโลก (Kp) 40 วันที่ผ่านมา และพยากรณ์ NOAA</h3>
-    <div class="nsbox">${nsKpSvg(today)}</div>
-    <h3 style="margin:16px 0 4px">ปฏิทินอวกาศ 120 วันข้างหน้า</h3>
-    <p class="note" style="margin-top:0">ป้ายแต่ละสินทรัพย์ = ในอดีตหลังเหตุการณ์แบบนี้ ${h} วันทำการ ราคาดีกว่า (+) หรือแย่กว่า (−) ปกติเท่าไร · สีเขียว/แดงเฉพาะที่พอมีเค้าขึ้นไป · 👁 = ผ่านการทดสอบ</p>
+    ${nsSummaryHtml(h,R)}
+    <h3 style="margin:16px 0 4px">ดัชนีพายุแม่เหล็กโลก (Kp) รอบ ${thDate(today)}</h3>
+    <div class="nsbox">${nsKpSvg(today,picked)}</div>
+    <h3 style="margin:16px 0 4px">ปฏิทินอวกาศ 120 วัน นับจาก ${thDate(today)}</h3>
+    <p class="note" style="margin-top:0">คลิกแถวไหนก็ได้เพื่อดูวันนั้น · ป้ายแต่ละสินทรัพย์ = ในอดีตหลังเหตุการณ์แบบนี้ ${h} วันทำการ ราคาดีกว่า (+) หรือแย่กว่า (−) ปกติเท่าไร · สีเขียว/แดงเฉพาะที่พอมีเค้าขึ้นไป · 👁 = ผ่านการทดสอบ</p>
     <div class="tblwrap"><table class="nftbl"><thead><tr><th>วันที่</th><th>เหตุการณ์</th><th>ในอดีต</th></tr></thead><tbody>${cal||'<tr><td colspan="3" class="note">ไม่มีเหตุการณ์</td></tr>'}</tbody></table></div>
     <h3 style="margin:16px 0 4px">วัฏจักรจุดดับดวงอาทิตย์ เทียบราคา <select id="nsAssetIn" aria-label="สินทรัพย์">${NS_ASSETS.map(k=>ASSETS.find(a=>a.key===k)).filter(Boolean).map(a=>`<option value="${a.key}"${a.key===ak?" selected":""}>${esc(fcName(a))}</option>`).join("")}</select></h3>
     <div class="nsbox">${nsCycleSvg(ak)}</div>
@@ -4731,8 +4855,12 @@ function drawNasa(){
 }
 function nasaInit(){
   $("nsH").addEventListener("change",()=>{ savePrefs(); drawNasa(); });
+  $("nsDay").min=iso(NS_MIND); $("nsDay").max=iso(NS_MAXD);
+  $("nsDay").addEventListener("change",()=>{ const v=$("nsDay").value; if(!v) return; nsSetDay(Math.floor(Date.parse(v+"T00:00:00Z")/DAY)); });
+  $("nsDayNow").onclick=()=>nsSetDay(null);
+  [["nsDayP",-1],["nsDayN",1],["nsDayPW",-7],["nsDayNW",7]].forEach(([id,k])=>{ $(id).onclick=()=>{ const v=$("nsDay").value; const d=v?Math.floor(Date.parse(v+"T00:00:00Z")/DAY):Math.max(nsToday(),NS_ASOF); nsSetDay(d+k); }; });
+  $("nsOut").addEventListener("click",ev=>{ const r=ev.target.closest("tr[data-nsd]"); if(!r) return; nsSetDay(+r.dataset.nsd); setTimeout(()=>$("nasaSec").scrollIntoView({behavior:"smooth",block:"start"}),60); });
 }
-
 function setMode(m){
   const natal = m==="natal", city = m==="city", roek = m==="roek", nasa = m==="nasa";
   document.querySelectorAll(".mkt").forEach(e=>e.hidden=natal||city||roek||nasa); $("nasaSec").hidden=!nasa; $("natalSec").hidden=!natal; $("citySec").hidden=!city; $("roekSec").hidden=!roek;
