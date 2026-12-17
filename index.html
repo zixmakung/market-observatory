@@ -689,7 +689,7 @@ tr.nsgh td{background:var(--line);font-weight:600}
       <div class="ctrl" style="justify-content:space-between;align-items:flex-end">
         <div><div class="eyebrow">Whole-sky outlook</div><h2>ดาวบอกอะไรกับราคา</h2></div>
         <label class="field">ให้น้ำหนักดาว<select id="fcW"><option value="trad" selected>ตามตำรา + สถิติ</option><option value="stat">สถิติอย่างเดียว</option></select></label>
-        <label class="field">ช่วงพยากรณ์<select id="fcH"><option value="5">5 วันทำการ</option><option value="20" selected>20 วันทำการ</option><option value="60">60 วันทำการ</option></select></label>
+        <div class="field">ช่วงพยากรณ์<span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><select id="fcH" aria-label="ช่วงพยากรณ์"><option value="5">5 วันทำการ</option><option value="20" selected>20 วันทำการ</option><option value="60">60 วันทำการ</option></select><input type="number" id="fcHn" min="1" max="250" step="1" inputmode="numeric" placeholder="ใส่เอง" title="ใส่จำนวนวันทำการเอง 1–250 วัน แล้วกด Enter" aria-label="ใส่จำนวนวันทำการเอง 1 ถึง 250" style="width:76px"><span class="muted" style="font-size:12px">วัน</span></span></div>
       </div>
       <div id="fcOut"></div>
     </section>
@@ -5717,6 +5717,8 @@ function savePrefs(){
   }catch(e){} },200);
 }
 function loadPrefs(){ try{ return JSON.parse(localStorage.getItem(PREF_KEY)||"null"); }catch(e){ return null; } }
+// custom forecast horizon: any whole number of trading days 1-250 becomes an option of #fcH, so everything that reads $("fcH").value keeps working
+function fcEnsureOpt(v){ v=Math.round(+v); if(!(v>=1&&v<=250)) return false; const sel=$("fcH"); if(![...sel.options].some(o=>o.value===String(v))){ const o=document.createElement("option"); o.value=String(v); o.textContent=v+" วันทำการ"; const after=[...sel.options].find(o=>+o.value>v); sel.insertBefore(o,after||null); } return true; }
 function setSel(id,v){ const e=$(id); if(!e||v==null) return false; if(e.options && ![...e.options].some(o=>o.value===String(v))) return false; if(e.value===String(v)) return false; e.value=String(v); return true; }
 function init(){
   const PR=loadPrefs();
@@ -5740,7 +5742,7 @@ function init(){
   const plClick=(svgId,which)=>{ const el=$(svgId); const go=ev=>{ const g=ev.target.closest(".plk"); if(!g) return; pickPlanet(which,g.dataset.pl); }; el.addEventListener("click",go); el.addEventListener("keydown",ev=>{ if(ev.key==="Enter") go(ev); }); };
   plClick("map","map"); plClick("natalMap","natal");
   $("era").onchange=()=>{ dateToParts(); setDay(curDay); if(!$("citySec").hidden) drawCity(); if(ephReady){ runBacktest(); drawForecast(); drawSkyCalendar(); } };
-  $("fcH").onchange=()=>drawForecast(); $("fcW").onchange=()=>drawForecast(); $("mEvM").onchange=()=>drawSkyCalendar();
+  $("fcH").onchange=()=>{ $("fcHn").value=$("fcH").value; drawForecast(); }; $("fcHn").onchange=()=>{ const e=$("fcHn"); let v=Math.round(+e.value); if(!e.value||!isFinite(v)){ e.value=$("fcH").value; return; } v=Math.max(1,Math.min(250,v)); e.value=v; fcEnsureOpt(v); if($("fcH").value!==String(v)){ $("fcH").value=String(v); savePrefs(); drawForecast(); } }; $("fcW").onchange=()=>drawForecast(); $("mEvM").onchange=()=>drawSkyCalendar();
   $("zodiac").onchange=()=>{ scheduleForecast(); if(!$("natalSec").hidden) drawNatal(); drawMap(); drawReadings(); [1,2].forEach(n=>{ if(["sign","ingress"].includes($("t"+n).value)) renderParams(n,signalSpec(n)); }); };
   document.querySelectorAll("#rangeBtns button").forEach(b=>b.onclick=()=>{ rangeYears=+b.dataset.y; document.querySelectorAll("#rangeBtns button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false")); drawPrices(); });
   const cv=$("px"), tip=$("pxTip");
@@ -5762,8 +5764,9 @@ function init(){
   cv.addEventListener("mouseleave",()=>tip.hidden=true);
   window.addEventListener("resize",()=>{ drawPrices(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{ drawPrices(); });
+  if(PR&&PR.sel&&PR.sel.fcH) fcEnsureOpt(PR.sel.fcH);
   if(PR&&PR.sel){ PREF_SELECTS.forEach(id=>{ if(setSel(id,PR.sel[id])){ if(id==="t1") renderParams(1); if(id==="t2") renderParams(2); if(id==="j2") $("j2").onchange(); } }); }
-  udSync();
+  udSync(); $("fcHn").value=$("fcH").value;
   if(PR&&(PR.mapView==="geo"||PR.mapView==="3d")) setView(PR.mapView,true);
   if(PR&&PR.rangeYears){ const b=[...document.querySelectorAll("#rangeBtns button")].find(x=>+x.dataset.y===+PR.rangeYears); if(b) b.onclick(); }
   initNatal();
