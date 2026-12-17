@@ -697,7 +697,7 @@ tr.nsgh td{background:var(--line);font-weight:600}
 <section class="panel mkt">
   <div class="ctrl" style="justify-content:space-between">
     <h2>กราฟตลาด</h2>
-    <div class="ctrl"><label class="field" style="flex-direction:row;align-items:center;gap:6px">ความสูงทุกกราฟ<input type="range" id="hAll" min="50" max="320" step="2" value="92" style="width:110px"></label><button id="udBtn" type="button" aria-pressed="false" title="ระบายสีกราฟตามคำทำนายของดาวในแต่ละแท่ง (แบบเดียวกับการ์ด ดาวบอกอะไรกับราคา): เขียว = ทำนายขึ้น, แดง = ทำนายลง, เทา = ทรงตัว">🟩🟥 สีตามคำทำนาย</button><label class="field" id="udBarWrap" style="flex-direction:row;align-items:center;gap:6px" hidden>แท่งละ<select id="udBar"><option value="d">วัน</option><option value="w">สัปดาห์</option><option value="m">เดือน</option></select></label><select id="udOn" hidden><option value="off">off</option><option value="on">on</option></select></div>
+    <div class="ctrl"><label class="field" style="flex-direction:row;align-items:center;gap:6px">ความสูงทุกกราฟ<input type="range" id="hAll" min="50" max="1500" step="2" value="92" style="width:160px"><input type="number" id="hAllN" min="50" max="1500" step="10" inputmode="numeric" value="92" title="ความสูงของแต่ละกราฟเป็นพิกเซล 50–1500 แล้วกด Enter" aria-label="ความสูงของแต่ละกราฟเป็นพิกเซล" style="width:76px"><span class="muted" style="font-size:12px">px</span><button type="button" id="hFit" title="ให้แต่ละกราฟสูงเท่าความสูงหน้าจอ">สูงเต็มจอ</button></label><button id="udBtn" type="button" aria-pressed="false" title="ระบายสีกราฟตามคำทำนายของดาวในแต่ละแท่ง (แบบเดียวกับการ์ด ดาวบอกอะไรกับราคา): เขียว = ทำนายขึ้น, แดง = ทำนายลง, เทา = ทรงตัว">🟩🟥 สีตามคำทำนาย</button><label class="field" id="udBarWrap" style="flex-direction:row;align-items:center;gap:6px" hidden>แท่งละ<select id="udBar"><option value="d">วัน</option><option value="w">สัปดาห์</option><option value="m">เดือน</option></select></label><select id="udOn" hidden><option value="off">off</option><option value="on">on</option></select></div>
     <div class="ctrl" id="rangeBtns">
       <button data-y="1">1 ปี</button><button data-y="3" aria-pressed="true">3 ปี</button><button data-y="5">5 ปี</button><button data-y="99">ทั้งหมด</button>
     </div>
@@ -1053,7 +1053,7 @@ let mapView = "helio";
 let curSignal = null;     // Uint8Array for chart shading
 let rangeYears = 3;
 const visible = new Set(["gold","btc","spx","set"]);
-const panelH = {}; const DEF_H = 92;
+const panelH = {}; const DEF_H = 92; const H_MAX = 1500;
 try{ Object.assign(panelH, JSON.parse(localStorage.getItem("mo-panelh-v1")||"{}")); }catch(e){}
 const saveH = ()=>{ try{ localStorage.setItem("mo-panelh-v1", JSON.stringify(panelH)); }catch(e){} };
 
@@ -5749,7 +5749,7 @@ function init(){
   let drag=null, dragMoved=false;
   const edgeAt=ev=>{ if(!pxGeom) return null; const r=cv.getBoundingClientRect(); const y=ev.clientY-r.top; return pxGeom.panels.find(p=>Math.abs(y-p.bot)<=6)||null; };
   cv.addEventListener("pointerdown",ev=>{ const e=edgeAt(ev); if(!e) return; drag={key:e.key,y0:ev.clientY,h0:panelH[e.key]||DEF_H}; dragMoved=false; cv.setPointerCapture(ev.pointerId); ev.preventDefault(); });
-  cv.addEventListener("pointermove",ev=>{ if(drag){ const dh=ev.clientY-drag.y0; if(Math.abs(dh)>2) dragMoved=true; panelH[drag.key]=Math.max(50,Math.min(420,Math.round(drag.h0+dh))); tip.hidden=true; drawPrices(); return; } cv.style.cursor=edgeAt(ev)?"row-resize":"crosshair"; });
+  cv.addEventListener("pointermove",ev=>{ if(drag){ const dh=ev.clientY-drag.y0; if(Math.abs(dh)>2) dragMoved=true; panelH[drag.key]=Math.max(50,Math.min(H_MAX,Math.round(drag.h0+dh))); tip.hidden=true; drawPrices(); return; } cv.style.cursor=edgeAt(ev)?"row-resize":"crosshair"; });
   cv.addEventListener("pointerup",ev=>{ if(drag){ drag=null; saveH(); } });
   cv.addEventListener("click",ev=>{ if(dragMoved){ dragMoved=false; return; } if(!pxGeom||edgeAt(ev)) return; setDay(DAYS[pxIdxFromEvent(ev)]); });
   ["wvOn","wvTh","wvAsset"].forEach(id=>$(id).addEventListener("change",()=>{ savePrefs(); drawPrices(); }));
@@ -5757,7 +5757,11 @@ function init(){
   $("udBtn").onclick=()=>{ $("udOn").value=udOn()?"off":"on"; udSync(); savePrefs(); drawPrices(); };
   $("udBar").addEventListener("change",()=>{ savePrefs(); drawPrices(); });
   $("udOn").addEventListener("change",udSync);
-  $("hAll").oninput=e=>{ const v=+e.target.value; ASSETS.forEach(a=>panelH[a.key]=v); drawPrices(); }; $("hAll").onchange=saveH;
+  const setAllH=(v,save)=>{ v=Math.max(50,Math.min(H_MAX,Math.round(+v)||DEF_H)); ASSETS.forEach(a=>panelH[a.key]=v); $("hAll").value=v; $("hAllN").value=v; drawPrices(); if(save) saveH(); };
+  $("hAll").oninput=e=>setAllH(e.target.value,false); $("hAll").onchange=e=>setAllH(e.target.value,true);
+  $("hAllN").onchange=e=>setAllH(e.target.value,true);
+  $("hFit").onclick=()=>setAllH(Math.max(200,window.innerHeight-150),true);
+  { const v0=(ASSETS.find(a=>visible.has(a.key))&&panelH[ASSETS.find(a=>visible.has(a.key)).key])||DEF_H; $("hAll").value=v0; $("hAllN").value=v0; }
   cv.addEventListener("mousemove",ev=>{ if(!pxGeom||drag) return; const i=pxIdxFromEvent(ev); const r=cv.getBoundingClientRect();
     tip.hidden=false; tip.innerHTML=`<b>${thDate(DAYS[i])}</b><br>`+ASSETS.filter(a=>visible.has(a.key)).map(a=>`<span style="color:${assetColor(a.key)}">${esc(a.short)}</span> ${isNaN(a.L[i])?"—":fmtPrice(Math.exp(a.L[i]))+(udOn()?udTip(a,i):"")}`).join("<br>")+(curSignal&&curSignal[i]?`<br><span style="color:${css("--sig")}">● สัญญาณทำงาน</span>`:"")+(()=>{ const mx=ev.clientX-r.left, my=ev.clientY-r.top; const m=(pxGeom.wv||[]).filter(m=>Math.abs(m.x-mx)<8&&Math.abs(m.y-my)<26).sort((p,q)=>Math.abs(p.x-mx)-Math.abs(q.x-mx))[0]; if(!m) return ""; const p=m.p; const top=p.inf.pl.slice(0,2).map(([k])=>BODIES[BI[k]].th).join(", "); return `<hr style="border:0;border-top:1px solid var(--line);margin:4px 0"><b class="${p.hi?"down":"up"}">${p.hi?"▼ จุดสูงสุด":"▲ จุดต่ำสุด"}</b> ${esc(m.a.short)} ${fmtPrice(p.price)}${p.chg!=null?` (${p.chg>0?"+":""}${(p.chg*100).toFixed(1)}%)`:""}<br>ดาวเด่น: ${top||"—"}<br>`+p.inf.list.slice(0,2).map(x=>esc(wvEvText(x.e,x.dt))).join("<br>"); })();
     const x=ev.clientX-r.left; tip.style.left=Math.min(x+14, r.width-tip.offsetWidth-4)+"px"; tip.style.top=(ev.clientY-r.top+14)+"px"; });
