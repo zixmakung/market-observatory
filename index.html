@@ -704,9 +704,9 @@ tr.nsgh td{background:var(--line);font-weight:600}
   </div>
   <div class="ctrl" id="assetToggles" style="margin-top:8px" aria-label="เลือกสินทรัพย์ที่แสดง"></div>
   <div class="chartbox" id="pxBox"><canvas id="px" height="440"></canvas><div class="tip" id="pxTip" hidden></div></div>
-  <div class="ctrl" style="margin-top:8px;align-items:flex-end"><label class="field">จุดกลับตัว (เวฟ)<select id="wvOn"><option value="on">แสดง</option><option value="off">ซ่อน</option></select></label><label class="field">ขนาดเวฟขั้นต่ำ<select id="wvTh"><option value="auto">อัตโนมัติ (ตามช่วงกราฟ)</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select></label><label class="field">รายการของ<select id="wvAsset"></select></label></div>
+  <div class="ctrl" style="margin-top:8px;align-items:flex-end"><label class="field" title="แถบสีม่วงแนวตั้ง = ช่วงวันที่สัญญาณดาวที่ตั้งไว้ในส่วนทดสอบย้อนหลังด้านล่างกำลังทำงาน">แถบช่วงสัญญาณ (ทดสอบย้อนหลัง)<select id="sigBand"><option value="off">ซ่อน</option><option value="on">แสดง</option></select></label><label class="field">จุดกลับตัว (เวฟ)<select id="wvOn"><option value="on">แสดง</option><option value="off">ซ่อน</option></select></label><label class="field">ขนาดเวฟขั้นต่ำ<select id="wvTh"><option value="auto">อัตโนมัติ (ตามช่วงกราฟ)</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30">30%</option><option value="50">50%</option></select></label><label class="field">รายการของ<select id="wvAsset"></select></label></div>
   <details class="imp" id="wvBox" open><summary>จุดสูงสุด ต่ำสุดของแต่ละเวฟ และดาวที่เด่นในช่วงนั้น</summary><div id="wvList"></div></details>
-  <p class="note">คลิกที่กราฟเพื่อเปลี่ยนวันที่ของแผนที่ แถบสีม่วงคือช่วงที่สัญญาณใน backtest ด้านล่างทำงาน แกนราคาเป็นสเกล log กดชื่อสินทรัพย์ด้านบนเพื่อซ่อนหรือแสดง ลากเส้นใต้กราฟแต่ละตัวขึ้นลงเพื่อปรับความสูงเฉพาะตัว หรือใช้แถบ "ความสูงทุกกราฟ" กดปุ่ม "สีตามคำทำนาย" เพื่อระบายกราฟแต่ละแท่งตามคำทำนายของดาวแบบเดียวกับการ์ด "ดาวบอกอะไรกับราคา" (เขียว = ขึ้น, แดง = ลง, เทา = ทรงตัว) ใช้ช่วงพยากรณ์และวิธีให้น้ำหนักดาวตามที่เลือกในการ์ดนั้น เลือกได้ว่าแท่งละวัน สัปดาห์ หรือเดือน (สัปดาห์และเดือนใช้คะแนนเฉลี่ยของวันในแท่ง) กดซ้ำเพื่อปิด สถิติของดาวคิดจากข้อมูลทั้งหมดเหมือนการ์ด สีในอดีตจึงดูแม่นกว่าการใช้จริง</p>
+  <p class="note">คลิกที่กราฟเพื่อเปลี่ยนวันที่ของแผนที่ ถ้าเลือก "แถบช่วงสัญญาณ" เป็นแสดง จะมีแถบสีม่วงตรงช่วงที่สัญญาณในส่วนทดสอบย้อนหลังด้านล่างทำงาน (ค่าเริ่มต้นซ่อน) แกนราคาเป็นสเกล log กดชื่อสินทรัพย์ด้านบนเพื่อซ่อนหรือแสดง ลากเส้นใต้กราฟแต่ละตัวขึ้นลงเพื่อปรับความสูงเฉพาะตัว หรือใช้แถบ "ความสูงทุกกราฟ" กดปุ่ม "สีตามคำทำนาย" เพื่อระบายกราฟแต่ละแท่งตามคำทำนายของดาวแบบเดียวกับการ์ด "ดาวบอกอะไรกับราคา" (เขียว = ขึ้น, แดง = ลง, เทา = ทรงตัว) ใช้ช่วงพยากรณ์และวิธีให้น้ำหนักดาวตามที่เลือกในการ์ดนั้น เลือกได้ว่าแท่งละวัน สัปดาห์ หรือเดือน (สัปดาห์และเดือนใช้คะแนนเฉลี่ยของวันในแท่ง) กดซ้ำเพื่อปิด สถิติของดาวคิดจากข้อมูลทั้งหมดเหมือนการ์ด สีในอดีตจึงดูแม่นกว่าการใช้จริง</p>
   <details class="imp" id="impBox">
     <summary>นำเข้าราคาเอง (CSV) เช่น ดัชนี SET หรือหุ้นรายตัว</summary>
     <p class="note">วางข้อมูลหรือเลือกไฟล์ CSV ที่มีคอลัมน์วันที่และราคาปิด รองรับไฟล์จาก Yahoo Finance, Investing.com, SETSMART และปี พ.ศ. ระบบจะใช้ช่วง 4 ม.ค. 2010 ถึง 8 ธ.ค. 2026 และเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
@@ -1526,7 +1526,7 @@ function drawPrices(){
   g.font="11px "+css("--f-mono"); g.textBaseline="middle";
   const line=css("--line"), muted=css("--muted"), sigc=css("--sig-soft"), ink=css("--ink"), brass=css("--brass");
   // signal shading
-  if(curSignal){ g.fillStyle=sigc; let s=-1; for(let i=i0;i<=i1+1;i++){ const on=i<=i1&&curSignal[i]; if(on&&s<0) s=i; if(!on&&s>=0){ g.fillRect(X(s),0,Math.max(1,X(i-1)-X(s)+1),h-18); s=-1; } } }
+  if(curSignal&&$("sigBand")&&$("sigBand").value==="on"){ g.fillStyle=sigc; let s=-1; for(let i=i0;i<=i1+1;i++){ const on=i<=i1&&curSignal[i]; if(on&&s<0) s=i; if(!on&&s>=0){ g.fillRect(X(s),0,Math.max(1,X(i-1)-X(s)+1),h-18); s=-1; } } }
   VIS.forEach((a,k)=>{
     const top=TOPS[k], ph=HS[k], bot=top+ph;
     let mn=Infinity,mx=-Infinity; for(let i=i0;i<=i1;i++){ const v=a.L[i]; if(!isNaN(v)){ if(v<mn)mn=v; if(v>mx)mx=v; } }
@@ -5707,7 +5707,7 @@ function roekInit(){
 
 /* ---------- remember settings between visits ---------- */
 const PREF_KEY="mo-prefs-v1";
-const PREF_SELECTS=["nsH","nsAsset","rkAct","rkSpan","rkNight","rkTop","nSchool","nZod","cityPick","nPdfTheme","lifeView","nPdfOpt","era","tilt3d","fx3d","wvOn","wvTh","wvAsset","udOn","udBar","zodiac","speed","evM","mEvM","fcW","fcH","btAsset","btH","btMode","j2","t1","t2","scAsset","scH","scOrb"];
+const PREF_SELECTS=["nsH","nsAsset","rkAct","rkSpan","rkNight","rkTop","nSchool","nZod","cityPick","nPdfTheme","lifeView","nPdfOpt","era","tilt3d","fx3d","wvOn","wvTh","wvAsset","udOn","udBar","sigBand","zodiac","speed","evM","mEvM","fcW","fcH","btAsset","btH","btMode","j2","t1","t2","scAsset","scH","scOrb"];
 let prefsReady=false, prefT=null;
 function savePrefs(){
   if(!prefsReady) return; clearTimeout(prefT);
@@ -5752,7 +5752,7 @@ function init(){
   cv.addEventListener("pointermove",ev=>{ if(drag){ const dh=ev.clientY-drag.y0; if(Math.abs(dh)>2) dragMoved=true; panelH[drag.key]=Math.max(50,Math.min(H_MAX,Math.round(drag.h0+dh))); tip.hidden=true; drawPrices(); return; } cv.style.cursor=edgeAt(ev)?"row-resize":"crosshair"; });
   cv.addEventListener("pointerup",ev=>{ if(drag){ drag=null; saveH(); } });
   cv.addEventListener("click",ev=>{ if(dragMoved){ dragMoved=false; return; } if(!pxGeom||edgeAt(ev)) return; setDay(DAYS[pxIdxFromEvent(ev)]); });
-  ["wvOn","wvTh","wvAsset"].forEach(id=>$(id).addEventListener("change",()=>{ savePrefs(); drawPrices(); }));
+  ["wvOn","wvTh","wvAsset","sigBand"].forEach(id=>$(id).addEventListener("change",()=>{ savePrefs(); drawPrices(); }));
   const udSync=()=>{ const on=udOn(); $("udBtn").setAttribute("aria-pressed",String(on)); $("udBarWrap").hidden=!on; };
   $("udBtn").onclick=()=>{ $("udOn").value=udOn()?"off":"on"; udSync(); savePrefs(); drawPrices(); };
   $("udBar").addEventListener("change",()=>{ savePrefs(); drawPrices(); });
@@ -5763,7 +5763,7 @@ function init(){
   $("hFit").onclick=()=>setAllH(Math.max(200,window.innerHeight-150),true);
   { const v0=(ASSETS.find(a=>visible.has(a.key))&&panelH[ASSETS.find(a=>visible.has(a.key)).key])||DEF_H; $("hAll").value=v0; $("hAllN").value=v0; }
   cv.addEventListener("mousemove",ev=>{ if(!pxGeom||drag) return; const i=pxIdxFromEvent(ev); const r=cv.getBoundingClientRect();
-    tip.hidden=false; tip.innerHTML=`<b>${thDate(DAYS[i])}</b><br>`+ASSETS.filter(a=>visible.has(a.key)).map(a=>`<span style="color:${assetColor(a.key)}">${esc(a.short)}</span> ${isNaN(a.L[i])?"—":fmtPrice(Math.exp(a.L[i]))+(udOn()?udTip(a,i):"")}`).join("<br>")+(curSignal&&curSignal[i]?`<br><span style="color:${css("--sig")}">● สัญญาณทำงาน</span>`:"")+(()=>{ const mx=ev.clientX-r.left, my=ev.clientY-r.top; const m=(pxGeom.wv||[]).filter(m=>Math.abs(m.x-mx)<8&&Math.abs(m.y-my)<26).sort((p,q)=>Math.abs(p.x-mx)-Math.abs(q.x-mx))[0]; if(!m) return ""; const p=m.p; const top=p.inf.pl.slice(0,2).map(([k])=>BODIES[BI[k]].th).join(", "); return `<hr style="border:0;border-top:1px solid var(--line);margin:4px 0"><b class="${p.hi?"down":"up"}">${p.hi?"▼ จุดสูงสุด":"▲ จุดต่ำสุด"}</b> ${esc(m.a.short)} ${fmtPrice(p.price)}${p.chg!=null?` (${p.chg>0?"+":""}${(p.chg*100).toFixed(1)}%)`:""}<br>ดาวเด่น: ${top||"—"}<br>`+p.inf.list.slice(0,2).map(x=>esc(wvEvText(x.e,x.dt))).join("<br>"); })();
+    tip.hidden=false; tip.innerHTML=`<b>${thDate(DAYS[i])}</b><br>`+ASSETS.filter(a=>visible.has(a.key)).map(a=>`<span style="color:${assetColor(a.key)}">${esc(a.short)}</span> ${isNaN(a.L[i])?"—":fmtPrice(Math.exp(a.L[i]))+(udOn()?udTip(a,i):"")}`).join("<br>")+(curSignal&&curSignal[i]&&$("sigBand").value==="on"?`<br><span style="color:${css("--sig")}">● สัญญาณทำงาน</span>`:"")+(()=>{ const mx=ev.clientX-r.left, my=ev.clientY-r.top; const m=(pxGeom.wv||[]).filter(m=>Math.abs(m.x-mx)<8&&Math.abs(m.y-my)<26).sort((p,q)=>Math.abs(p.x-mx)-Math.abs(q.x-mx))[0]; if(!m) return ""; const p=m.p; const top=p.inf.pl.slice(0,2).map(([k])=>BODIES[BI[k]].th).join(", "); return `<hr style="border:0;border-top:1px solid var(--line);margin:4px 0"><b class="${p.hi?"down":"up"}">${p.hi?"▼ จุดสูงสุด":"▲ จุดต่ำสุด"}</b> ${esc(m.a.short)} ${fmtPrice(p.price)}${p.chg!=null?` (${p.chg>0?"+":""}${(p.chg*100).toFixed(1)}%)`:""}<br>ดาวเด่น: ${top||"—"}<br>`+p.inf.list.slice(0,2).map(x=>esc(wvEvText(x.e,x.dt))).join("<br>"); })();
     const x=ev.clientX-r.left; tip.style.left=Math.min(x+14, r.width-tip.offsetWidth-4)+"px"; tip.style.top=(ev.clientY-r.top+14)+"px"; });
   cv.addEventListener("mouseleave",()=>tip.hidden=true);
   window.addEventListener("resize",()=>{ drawPrices(); });
