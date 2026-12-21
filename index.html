@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>หอดูดาวตลาด</title>
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>หอดูดาวตลาด</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -174,6 +169,25 @@ html{overflow-anchor:none}
 .thtkc{border:1px solid var(--line);border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;gap:1px;line-height:1.4}
 .thtkc.good{border-color:var(--up)}.thtkc.bad{border-color:var(--down)}
 .thmseg.g{background:rgba(47,170,110,.18)}.thmseg.b{background:rgba(224,83,59,.16)}
+.thmseg.now{outline:2px solid #e0ad4c;outline-offset:1px;box-shadow:0 0 10px rgba(224,173,76,.55)}
+.thmseg em{font-style:normal;font-size:.6rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sevnow{margin:4px 16px 10px;padding:10px 12px;border:1px solid #e0ad4c;border-radius:12px;background:rgba(224,173,76,.10);line-height:1.6}
+.sevnow .sevbig{font-size:1.05rem}
+.sevlist{display:flex;flex-direction:column;gap:8px;margin:6px 16px 6px}
+.sevrow{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px 10px;line-height:1.55}
+.sevrow.past{opacity:.72}
+.sevrow.now{border-color:#e0ad4c;border-left-color:#e0ad4c;background:rgba(224,173,76,.10);box-shadow:0 0 0 1px #e0ad4c}
+.sevdig{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:700;border:2px solid var(--c);color:var(--c)}
+.sevbody{flex:1;min-width:0}.sevbody p{margin:3px 0}
+.sevage{font-size:.82rem;color:var(--muted)}
+.sevst{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.sevst.now{border-color:#e0ad4c;color:#e0ad4c;font-weight:700}
+.sevpers{font-size:.88rem;color:var(--muted)}
+.sevsubs{width:100%;border-collapse:collapse;font-size:.84rem;margin:6px 0 2px}
+.sevsubs td{padding:4px 6px;border-top:1px solid var(--line);vertical-align:top}
+.sevsubs tr.now td{background:rgba(224,173,76,.16);font-weight:600}
+.sevsubs td:first-child{white-space:nowrap}
+details.sevmore summary{cursor:pointer;font-size:.8rem;color:var(--muted)}
 .thtkc small{color:var(--muted);font-size:.72rem}.thtkc em{font-style:normal;font-size:.76rem;color:var(--muted)}
 .chartcard{position:relative;margin-top:22px;padding:18px 16px 16px;border-radius:18px;border:1px solid rgba(224,173,76,.55);
   background:radial-gradient(ellipse at 50% 0%,rgba(224,173,76,.16),transparent 60%),radial-gradient(circle at 15% 85%,rgba(143,148,255,.12),transparent 45%),
@@ -2697,6 +2711,7 @@ const NT_IC={
   health:['#17a398','<path d="M2.5 12.5h4l2-4.5 3.5 9 2.5-6 1.5 1.5h5.5"/>'],
   luck:['#8a4fd0','<path d="M12 12c-3.5-1-5.5-3-5.5-5a2.75 2.75 0 0 1 5.5 0 2.75 2.75 0 0 1 5.5 0c0 2-2 4-5.5 5z"/><path d="M12 12c-3.5 1-5.5 3-5.5 5a2.75 2.75 0 0 0 5.5 0 2.75 2.75 0 0 0 5.5 0c0-2-2-4-5.5-5z"/><path d="M12 12c1 3.5 1.5 6.5 3.5 9"/>'],
   body:['#b0568f','<circle cx="12" cy="4.5" r="2.2"/><path d="M6 8.5h12M12 8.5v6M12 14.5l-3.2 6.5M12 14.5l3.2 6.5"/><circle cx="15.5" cy="11.5" r="1" fill="#ffffff"/>'],
+  sevayu:['#c77d1a','<path d="M6.5 3h11M6.5 21h11"/><path d="M7.5 3c0 5 4.5 6 4.5 9s-4.5 4-4.5 9M16.5 3c0 5-4.5 6-4.5 9s4.5 4 4.5 9"/><path d="M9.5 18.5c1-1.2 4-1.2 5 0"/>'],
   lucky:['#c4931a','<path d="M6 3.5h12l3.5 5L12 20.5 2.5 8.5z"/><path d="M2.5 8.5h19M9 3.5l3 5 3-5M8 8.5l4 12 4-12"/>'],
   asp:['#7a86a8','<circle cx="5" cy="6" r="1.8"/><circle cx="18" cy="5" r="1.8"/><circle cx="12" cy="18" r="1.8"/><path d="M6.7 6.3 16.2 5.2M17 6.6l-4.2 9.8M6 7.6l5.1 8.9"/>'],
   tr:['#7b6fd6','<circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.5"/><circle cx="20" cy="9.6" r="1.4"/>']
@@ -3095,14 +3110,8 @@ function thaiCards(N0){
   // all 12 house lords
   out.push(card("thlords","asp","เจ้าเรือน 12 ภพ ไปอยู่ที่ไหน",`<p class="muted" style="font-size:.86rem">หลักสำคัญของโหราศาสตร์ไทย: ดาวเจ้าของราศีในแต่ละภพ ไปสถิตที่ภพไหน เรื่องของภพนั้นก็ไปผูกกับเรื่องของภพที่ดาวไปอยู่</p>
     <ul class="pglist">${T.lords.map(L=>{ const g=L.p?L.p.pow:0; return `<li style="--c:${g>.5?"var(--up)":g<-.5?"var(--down)":"var(--brass)"}"><div><b>${TH_PHOP[L.i]}</b> <span class="muted">(${TH_PT[L.i]})</span><br>${lordTxt(L)}</div></li>`; }).join("")}</ul>`,"",true));
-  // มหาทักษา
-  const mBar=maha.map(m=>{ const t=thTone(T,m.k); return `<div class="thmseg ${t>.3?"g":t<-.3?"b":""}" style="flex:${TH_MT_AGE[m.k]};--c:${t>.3?"var(--up)":t<-.3?"var(--down)":"var(--brass)"}" title="${TH_PN[m.k]} อายุ ${m.a0}–${m.a1}"><b>${TH_DIG[m.k]}</b><small>${m.a0}</small></div>`; }).join("");
-  const nxt=[]; maha.forEach(m=>m.subs.forEach(s=>{ if(s.a1>nowAge&&nxt.length<6) nxt.push({m:m.k,...s}); }));
-  out.push(card("thmaha","tr","มหาทักษา ดาวเสวยอายุ (ช่วงอายุ 108 ปี)",
-    `<p>${who}เกิด${DAY_TH[T.bd.k]} ดาว${TH_PN[T.bd.k]}จึงเสวยอายุเป็นดวงแรก แล้วเวียนตามวงทักษา แต่ละดาวคุมชีวิตตามจำนวนปีของดาวนั้น</p>
-     <div class="thmbar">${mBar}<i class="thmnow" style="left:${Math.min(100,nowAge/108*100).toFixed(2)}%"></i></div>
-     <ul class="pglist">${nxt.map(s=>{ const t=thTone(T,s.m)+thTone(T,s.k)*.6; return `<li style="--c:${t>.3?"var(--up)":t<-.3?"var(--down)":"var(--brass)"}"><div><b>อายุ ${s.a0.toFixed(1)}–${s.a1.toFixed(1)} ปี</b> <span class="muted">(${ERA()} ${yr(s.a0)}–${yr(s.a1)})</span> · ${TH_PN[s.m]}เสวย ${TH_PN[s.k]}แทรก${s.a0<=nowAge&&nowAge<s.a1?' <span class="evl up">ตอนนี้</span>':""}<br>${thMahaTxt(T,s.m,s.k)}</div></li>`; }).join("")}</ul>`,
-    `<p>อายุดาว: อาทิตย์ 6 จันทร์ 15 อังคาร 8 พุธ 17 เสาร์ 10 พฤหัสบดี 19 ราหู 12 ศุกร์ 21 รวม 108 ปี · ดาวแทรก = อายุดาวเสวย × อายุดาวแทรก ÷ 108 · ใช้แบบดาววันเกิดเสวยอายุ (ค่าเริ่มต้นของ myhora)</p>`,true));
+  // พระเคราะห์เสวยอายุ (มหาทักษา)
+  { const SV=sevayuHtml(N0,T); out.push(card("sevayu","sevayu","พระเคราะห์เสวยอายุ (มหาทักษา 108 ปี)",SV.html,SV.det,true)); }
   // ทักษา
   out.push(card("thtaksa","lucky","ทักษาประจำวันเกิด กับตำแหน่งดาวในดวง",`<p>เกิด${DAY_TH[T.bd.k]}${T.bd.note?` <span class="muted">(${T.bd.note})</span>`:""} วางทักษาได้ดังนี้ ดาวที่เป็นศรี เดช มนตรี ถ้ามีกำลังในดวง เรื่องนั้นจะเด่น ส่วนดาวกาลกิณีให้ระวัง</p><div class="thtk">${ta}</div>`,"",true));
   // ดวงจร
@@ -3117,7 +3126,7 @@ function thaiCards(N0){
     out.push(card("thtr","tr",`ดวงจร ณ ${thDate(curDay)} (ดาวใหญ่เทียบลัคนา)`,`<ul class="pglist">${TR.map(o=>`<li style="--c:${TH_SUBH.includes(o.k)?"var(--up)":[0,6,5,7,11].includes(o.i)?"var(--down)":"var(--brass)"}"><div>${trTxt(o)}${o.nd?`<br><span class="muted">อยู่ถึงราว ${thDate(o.nd)}</span>`:""}</div></li>`).join("")}</ul>`,
       `<p>${TR.map(o=>`${TH_PN[o.k]} ${fmtDeg(o.z)}`).join(" · ")} · เปลี่ยนวันที่ด้านบนของหน้าเพื่อดูดวงจรวันอื่น</p>`)); }catch(e){ console.error(e); }
   out.push(card("thnote","notime","เกี่ยวกับโหมดโหราศาสตร์ไทยนี้",`<ul class="nlist">
-    <li><b>ทำตาม myhora:</b> จักรราศีนิรายนะ ลัคนาอันโตนาทีสามัญจากสมผุสอาทิตย์อุทัย (ค่าเริ่มต้นของเว็บ) ภพนับทั้งราศีจากลัคนา ดาวเลขไทย เกษตร อุจจ์ ประ นิจ นวางค์ เจ้าเรือน 12 ภพ ทักษา มหาทักษาแบบดาววันเกิดเสวยอายุ และดวงจร</li>
+    <li><b>ทำตาม myhora:</b> จักรราศีนิรายนะ ลัคนาอันโตนาทีสามัญจากสมผุสอาทิตย์อุทัย (ค่าเริ่มต้นของเว็บ) ภพนับทั้งราศีจากลัคนา ดาวเลขไทย เกษตร อุจจ์ ประ นิจ นวางค์ เจ้าเรือน 12 ภพ ทักษา พระเคราะห์เสวยอายุ (มหาทักษาแบบดาววันเกิดเสวยอายุ พร้อมดาวแทรก) และดวงจร</li>
     <li><b>ต่างจาก myhora:</b> ตำแหน่งดาวใช้ดาราศาสตร์จริงตัดอายนางศะลาหิรี (ตัวเลือกแบบ อ.เทพย์ ของเว็บ) ไม่ใช่ปฏิทินสุริยยาตร์ที่เว็บตั้งเป็นค่าเริ่มต้น สมผุสอาจต่างกันราว 1° · เกตุใช้จุดตรงข้ามราหู ไม่ใช่เกตุไทย · อันโตนาทีเป็นตารางสามัญ (กรุงเทพฯ) ไม่ใช่ลัคนาสำเร็จรายจังหวัด</li>
     <li><b>ยังไม่ได้ทำ:</b> ตรีวัย ตรียางค์ นวางค์จักรเต็มรูป วิมโสตรีทศา อัษโตตรีทศา อินทภาส ฆาตมฤตยู ดวงจรแบบพาราณสี และถ้อยคำทำนายของ myhora เอง (ต้องกรอกวันเกิดในเว็บเขาก่อนจึงจะเห็น)</li>
     <li>เป็นการอ่านตามตำรา ใช้เป็นแนวทางและเพื่อความบันเทิง ไม่มีหลักฐานทางวิทยาศาสตร์ยืนยัน</li></ul>`,"",true));
@@ -3130,6 +3139,47 @@ function thMahaTxt(T,m,s){ const p=T.at(m), q=T.at(s); if(!p||!q) return "";
   const head=t>.8?"ช่วงรุ่ง":t>.2?"ช่วงดี":t>-.3?"ช่วงกลาง ๆ":t>-.9?"ช่วงต้องระวัง":"ช่วงมรสุม";
   const how=t>.2?"ไปได้ดี มีคนช่วย":t>-.3?"มีทั้งได้และเสีย":"มีอุปสรรค ต้องอดทนและรอบคอบ";
   return `<b>${head}</b>: ${TH_PN[m]}${p.st?` (${p.st})`:""}คุมช่วงนี้ เรื่อง${top(m)}จะเป็นเรื่องหลักของชีวิต ${how} โดยไปผูกกับเรื่อง${TH_PT[p.ph].split(" ")[0]}${s!==m?` · ${TH_PN[s]}แทรก นำเรื่อง${top(s)}เข้ามาเกี่ยวข้อง`:""}${r?` · ${TH_PN[s]}เป็น${r}ของวันเกิด (${TH_ROLE_T[TH_TAKSA_ROLE.indexOf(r)]})`:""}`; }
+/* v69 พระเคราะห์เสวยอายุ (มหาทักษา, ดาววันเกิดเสวยอายุ 108 ปี) — shown in both standard and Thai schools */
+const SEV_TXT={
+  Sun:"ช่วงเกียรติยศและอำนาจ ผู้ใหญ่เห็นฝีมือ มีโอกาสได้เป็นหัวหน้าหรือมีชื่อเสียง แต่ใจร้อน ทะนงตัว ระวังขัดแย้งกับผู้ใหญ่หรือพ่อ และเรื่องความร้อนในร่างกาย หัวใจ สายตา",
+  Moon:"ช่วงคนรักใคร่เมตตา มีเสน่ห์ ได้ความช่วยเหลือจากผู้หญิงและแม่ มีการเดินทางและโยกย้าย อารมณ์อ่อนไหว เปลี่ยนใจง่าย ใช้ความนุ่มนวลจะได้ผลดีกว่าการบังคับ",
+  Mars:"ช่วงขยัน กล้าได้กล้าเสีย ต้องต่อสู้แข่งขัน งานเดินเร็วถ้าลงมือเอง แต่ใจร้อน ระวังอุบัติเหตุ ของมีคม การผ่าตัด และการทะเลาะวิวาท",
+  Mercury:"ช่วงเรียนรู้ การเจรจา การค้าขาย การติดต่อสื่อสาร เพื่อนฝูงมาก เดินทางบ่อย หัวไวหาทางออกเก่ง ระวังคำพูด เอกสาร สัญญา และความลังเลเปลี่ยนใจ",
+  Saturn:"ช่วงหนักและเหนื่อย ต้องรับภาระและความรับผิดชอบ งานล่าช้ามีอุปสรรค ระวังโรคเรื้อรังและความเหงา แต่ถ้าอดทนทำอย่างมีวินัย จะสร้างฐานชีวิตที่มั่นคงยาวนาน",
+  Jupiter:"ช่วงปัญญาและคุณธรรม มีผู้ใหญ่อุปถัมภ์ ได้เรียนต่อหรือได้ความรู้ใหม่ มีลาภจากความรู้และความน่าเชื่อถือ ชีวิตสงบมั่นคง เหมาะสร้างครอบครัวและหลักฐาน",
+  Rahu:"ช่วงผันผวน มีเรื่องไม่คาดคิด ใจกล้าเสี่ยง หลงใหลง่าย ทำเรื่องแหวกแนวหรือเรื่องใหม่ได้ดี ระวังการพนัน อบายมุข คนหลอกลวง และการตัดสินใจตามอารมณ์",
+  Venus:"ช่วงความสุข ความรัก ศิลปะ และทรัพย์สิน ชีวิตสะดวกสบายขึ้น มีโอกาสมีคู่หรือมีความสุขในครอบครัว ได้เงินจากความงามและความบันเทิง ระวังฟุ่มเฟือยและหลงในความสบาย"};
+function sevT(N0){ if(zMode()==="sid") return thCompute(N0); const ay=ayanamsa(N0.date);
+  return thCompute({...N0, asc:N0.asc!=null?wrap360(N0.asc-ay):null, P:N0.P.map(p=>({...p,z:wrap360(p.z-ay)}))}); }
+function sevTone(T,m,s){ return !s||s===m?thTone(T,m):thTone(T,s)+thTone(T,m)*.35; }   // sub-period: the แทรก planet leads, the major colours it
+const sevHead=t=>t>.8?"ช่วงรุ่ง":t>.2?"ช่วงดี":t>-.3?"กลาง ๆ":t>-.9?"ต้องระวัง":"ช่วงมรสุม";
+const sevCol=t=>t>.3?"var(--up)":t<-.3?"var(--down)":"var(--brass)";
+function sevTop(T,k){ const R=T.lords.filter(L=>L.k===k||(k==="Rahu"&&(T.lag+L.i)%12===10)).map(L=>L.i); return R.length?R.map(i=>TH_PT[i].split(" ")[0]).join(" และ"):TH_KW[k].split(" ").slice(0,2).join(" "); }
+function sevSubTxt(T,m,s){ const t=sevTone(T,m,s), r=T.role(s); const good=t>.2, bad=t<-.3;
+  return `<b>${sevHead(t)}</b> · ${s===m?`${TH_PN[s]}แทรกตัวเอง เรื่อง${sevTop(T,s)}เด่นชัดที่สุดของช่วงใหญ่`:`เรื่อง${sevTop(T,s)}เข้ามามีบทบาท`}${good?" ได้ผลดี มีคนช่วย":bad?" มีอุปสรรค ใจเย็นและรอบคอบ":""}${r?` <span class="muted">(${TH_PN[s]}เป็น${r}ของวันเกิด)</span>`:""}`; }
+function sevayuHtml(N0,T){ T=T||sevT(N0); const who=N0.inp.name?esc(N0.inp.name):"เจ้าชะตา";
+  const maha=thMaha(N0,T.bd); const nowAge=(Date.now()/DAY-N0.date.getTime()/DAY)/365.2422; const inLife=nowAge>=0&&nowAge<108;
+  const yr=a=>YR(new Date(N0.date.getTime()+a*365.2422*DAY).getUTCFullYear()); const fa=a=>(+a.toFixed(1)).toString();
+  const cur=inLife?maha.find(m=>nowAge>=m.a0&&nowAge<m.a1):null, curS=cur?cur.subs.find(s=>nowAge>=s.a0&&nowAge<s.a1):null;
+  const nm=k=>`<b style="color:${TH_PCOL[k]}">${TH_PN[k]}</b>`;
+  const bar=maha.map(m=>{ const t=thTone(T,m.k); return `<div class="thmseg ${t>.3?"g":t<-.3?"b":""}${m===cur?" now":""}" style="flex:${TH_MT_AGE[m.k]};--c:${sevCol(t)}" title="${TH_PN[m.k]} อายุ ${m.a0}–${m.a1}"><b style="color:${TH_PCOL[m.k]}">${TH_DIG[m.k]}</b><em>${TH_PN[m.k]}</em><small>${m.a0}–${m.a1}</small></div>`; }).join("");
+  const subRows=m=>`<table class="sevsubs"><tbody>${m.subs.map(s=>{ const t=sevTone(T,m.k,s.k), on=curS&&m===cur&&s===curS;
+      return `<tr class="${on?"now":""}"><td><span style="color:${TH_PCOL[s.k]};font-weight:700">${TH_DIG[s.k]}</span> ${TH_PN[s.k]}แทรก<br><span class="sevage">อายุ ${fa(s.a0)}–${fa(s.a1)} · ${ERA()} ${yr(s.a0)}–${yr(s.a1)}</span>${on?' <span class="sevst now">ตอนนี้</span>':""}</td><td style="border-left:3px solid ${sevCol(t)}">${sevSubTxt(T,m.k,s.k)}</td></tr>`; }).join("")}</tbody></table>`;
+  const rows=maha.map(m=>{ const t=thTone(T,m.k), now=m===cur, past=inLife&&m.a1<=nowAge, st=now?'<span class="sevst now">ตอนนี้</span>':past?'<span class="sevst">ผ่านมาแล้ว</span>':inLife?`<span class="sevst">อีก ${Math.max(1,Math.round(m.a0-nowAge))} ปี</span>`:"";
+    const p=T.at(m.k);
+    return `<div class="sevrow${now?" now":past?" past":""}" style="--c:${TH_PCOL[m.k]}"><div class="sevdig">${TH_DIG[m.k]}</div><div class="sevbody">
+      <div>${nm(m.k)}เสวยอายุ <span class="evl ${t>.3?"up":t<-.3?"down":""}" style="${t>.3||t<-.3?"":"color:var(--brass)"}">${sevHead(t)}</span>${st}<br><span class="sevage">อายุ ${m.a0}–${m.a1} ปี · ${ERA()} ${yr(m.a0)}–${yr(m.a1)} · ${TH_MT_AGE[m.k]} ปี</span></div>
+      <p>${SEV_TXT[m.k]}</p>
+      ${p?`<p class="sevpers">ในดวงนี้: ${TH_PN[m.k]}อยู่ภพ${TH_PHOP[p.ph]}${p.st?` เป็น${p.st}`:""}${p.retro?" พักร์":""} เรื่อง${sevTop(T,m.k)}จะเป็นเรื่องหลักของช่วงนี้ และผูกกับเรื่อง${TH_PT[p.ph].split(" ").slice(0,2).join(" ")}${T.role(m.k)?` · เป็น${T.role(m.k)}ของวันเกิด (${TH_ROLE_T[TH_TAKSA_ROLE.indexOf(T.role(m.k))]})`:""}</p>`:""}
+      ${now?`<div class="sevage" style="margin-top:4px"><b>ดาวแทรก 8 ช่วงในช่วงนี้</b></div>${subRows(m)}`:`<details class="sevmore"><summary>ดูดาวแทรก 8 ช่วง</summary>${subRows(m)}</details>`}
+    </div></div>`; }).join("");
+  const nowBox=cur?`<div class="sevnow"><span class="sevbig">ตอนนี้อายุ <b>${fa(nowAge)}</b> ปี อยู่ในช่วง${nm(cur.k)}เสวยอายุ</span> (อายุ ${cur.a0}–${cur.a1} · ${ERA()} ${yr(cur.a0)}–${yr(cur.a1)}) แทรกด้วย${nm(curS.k)} ถึงอายุ ${fa(curS.a1)} (${ERA()} ${yr(curS.a1)})<br>${thMahaTxt(T,cur.k,curS.k)}</div>`
+    :nowAge<0?`<p class="muted">ยังไม่ถึงวันเกิด</p>`:`<p class="muted">อายุเกิน 108 ปี (ครบรอบมหาทักษาแล้ว) ตามตำราให้เริ่มวนรอบใหม่จากดาววันเกิด สำหรับดวงเมืองหรือดวงเหตุการณ์ใช้เป็นแนวเทียบเท่านั้น</p>`;
+  const html=`<p>${who}เกิด${DAY_TH[T.bd.k]}${T.bd.note?` <span class="muted">(${T.bd.note})</span>`:""} ดาว${TH_PN[T.bd.k]}จึงเสวยอายุเป็นดวงแรก แล้วเวียนตามวงทักษา แต่ละดาวคุมชีวิตตามจำนวนปีของดาวนั้น รวม 108 ปี ช่วงไหนดาวเสวยมีกำลังและให้คุณในดวง ช่วงนั้นชีวิตมักราบรื่น</p>
+    <div class="thmbar" style="height:52px">${bar}${inLife?`<i class="thmnow" style="left:${(nowAge/108*100).toFixed(2)}%"></i>`:""}</div>
+    ${nowBox}<div class="sevlist">${rows}</div>`;
+  const det=`<p>อายุดาว: อาทิตย์ 6 จันทร์ 15 อังคาร 8 พุธ 17 เสาร์ 10 พฤหัสบดี 19 ราหู 12 ศุกร์ 21 รวม 108 ปี · ดาวแทรก = อายุดาวเสวย × อายุดาวแทรก ÷ 108 เรียงตามวงทักษาเริ่มจากดาวเสวยเอง · ใช้แบบดาววันเกิดเสวยอายุ (ค่าเริ่มต้นของ myhora) วันไทยเริ่มตอน 6 โมงเช้า พุธหลัง 6 โมงเย็นนับเป็นราหู · ดี/ระวัง ของแต่ละช่วงดูจากดาวเสวยในดวงนี้: ศุภเคราะห์หรือบาปเคราะห์ มาตรฐาน (อุจจ์ เกษตร ประ นิจ) วรโคตม ภพที่สถิต และตำแหน่งในทักษา (ตำแหน่งดาวแบบนิรายนะ ลัคนา${T.lag!=null?SIGNS[T.lag]:""})</p>`;
+  return {html, det}; }
 function natalTaksaRow(T){ const i0=TAKSA.indexOf(T.bd.k);
   return TH_TAKSA_ROLE.map((r,n)=>{ const k=TAKSA[(i0+n)%8], p=T.at(k); const good=["ศรี","เดช","มนตรี","อายุ"].includes(r), bad=r==="กาลกิณี";
     return `<div class="thtkc${bad?" bad":good?" good":""}"><small>${r}</small><b style="color:${TH_PCOL[k]}">${TH_DIG[k]} ${TH_PN[k]}</b><span class="muted">${p?`ภพ${TH_PHOP[p.ph]}${p.st?` · ${p.st}`:""}`:""}</span><em>${TH_ROLE_T[n]}</em></div>`; }).join(""); }
@@ -3767,7 +3817,7 @@ function drawNatal(){
   drawNatalEvents(N0);
   const openDet=starDetOpen();
   let OV=null; try{ OV=natalOverview(N0); }catch(e){ console.error(e); }
-  $("natalOut").innerHTML = (OV?`<div class="rd ntcard ntwide" data-sec="sum" style="${ntStyle("sum")}">${ntHead("ภาพรวมชีวิต (อะไรเด่น อะไรต้องระวัง)","sum")}${OV.html}<details class="stardet" data-k="sum"${openDet.includes("sum")?" open":""}><summary>ดูข้อมูลดาว</summary><p>${OV.det}</p></details></div>`:"") + (()=>{ try{ const ph=pastHtml(N0,false,true); return ph?`<div class="rd ntcard ntwide" data-sec="past" style="${ntStyle("past")}">${ntHead("เหตุการณ์สำคัญที่ผ่านมา (แบ่งตามช่วงอายุ)","past")}${ph}</div>`:""; }catch(e){ console.error(e); return ""; } })() + secs.map(([h,p,d,k,ik,x,at])=>`<div class="rd conj ntcard" data-sec="${k||""}" ${at||""} style="${ntStyle(ik||k)}">${ntHead(h,k,ik)}${p?`<p>${p}</p>`:""}${x||""}${d?`<details class="stardet" data-k="${k}"${openDet.includes(k)?" open":""}><summary>ดูข้อมูลดาว</summary><p>${d}</p></details>`:""}</div>`).join("")
+  $("natalOut").innerHTML = (OV?`<div class="rd ntcard ntwide" data-sec="sum" style="${ntStyle("sum")}">${ntHead("ภาพรวมชีวิต (อะไรเด่น อะไรต้องระวัง)","sum")}${OV.html}<details class="stardet" data-k="sum"${openDet.includes("sum")?" open":""}><summary>ดูข้อมูลดาว</summary><p>${OV.det}</p></details></div>`:"") + (()=>{ try{ const ph=pastHtml(N0,false,true); return ph?`<div class="rd ntcard ntwide" data-sec="past" style="${ntStyle("past")}">${ntHead("เหตุการณ์สำคัญที่ผ่านมา (แบ่งตามช่วงอายุ)","past")}${ph}</div>`:""; }catch(e){ console.error(e); return ""; } })() + (()=>{ try{ const SV=sevayuHtml(N0); return `<div class="rd ntcard ntwide" data-sec="sevayu" style="${ntStyle("sevayu")}">${ntHead("พระเคราะห์เสวยอายุ (มหาทักษา 108 ปี)","sevayu")}${SV.html}<details class="stardet" data-k="sevayu"${openDet.includes("sevayu")?" open":""}><summary>ดูข้อมูลดาว</summary>${SV.det}</details></div>`; }catch(e){ console.error(e); return ""; } })() + secs.map(([h,p,d,k,ik,x,at])=>`<div class="rd conj ntcard" data-sec="${k||""}" ${at||""} style="${ntStyle(ik||k)}">${ntHead(h,k,ik)}${p?`<p>${p}</p>`:""}${x||""}${d?`<details class="stardet" data-k="${k}"${openDet.includes(k)?" open":""}><summary>ดูข้อมูลดาว</summary><p>${d}</p></details>`:""}</div>`).join("")
     + `<div class="rd ntcard" data-sec="asp" style="${ntStyle("asp")}">${ntHead("มุมดาวสำคัญในดวงกำเนิด","asp")}<details class="stardet" data-k="asp"${openDet.includes("asp")?" open":""}><summary>ดูข้อมูลดาว</summary><ul class="nlist">${aspTxt||'<li class="muted">ไม่มีมุมแคบ</li>'}</ul></details></div>`
     + `<div class="rd ntcard" data-sec="tr" style="${ntStyle("tr")}">${ntHead(`ดาวจร ณ ${thDate(curDay)} (${ageTxt(N0,curDay+0.5)})`,"tr")}<details class="stardet" data-k="tr"${openDet.includes("tr")?" open":""}><summary>ดูข้อมูลดาว${tr.length?` (${tr.length} รายการ)`:""}</summary><ul class="nlist">${trTxt}</ul></details><p class="note">เปลี่ยนวันที่จากแถบด้านบนเพื่อดูดาวจรวันอื่น</p></div>`;
   try{ const box=$("nAscBoth"); const A0=N0.ascAuto;
@@ -3945,6 +3995,10 @@ const PDF_SEC={ pers:["#9a6a12","asc","ตัวตนและนิสัย",
   apx:["#7a86a8","asp","ภาคผนวก: ข้อมูลดาว","สำหรับผู้ที่อยากรู้ที่มาของคำทำนาย"] };
 function pdfBanner(id){ const [c,ic,t,sub]=PDF_SEC[id]; const path=(NT_IC[ic]||NT_IC.asp)[1];
   return `<div class="pdfban" style="background:linear-gradient(90deg,${c},${hexRgba(c,.75)})"><span class="pdfbic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></div>`; }
+function pdfSevSplit(html){ // พระเคราะห์เสวยอายุ card is taller than an A4 page: header + one block per period
+  const d=document.createElement("div"); d.innerHTML=html; const L=d.querySelector(".sevlist"); if(!L) return [html];
+  const rows=[...L.querySelectorAll(":scope>.sevrow")].map(r=>`<div class="rd ntcard pdfcard" style="${ntStyle("sevayu")};padding-top:6px;padding-bottom:6px"><div class="sevlist">${r.outerHTML}</div></div>`);
+  L.remove(); return [d.innerHTML,...rows]; }
 function pdfBlocks(N0, full, extra){
   const B=[]; const out=$("natalOut"); const inp=N0.inp; const nowDay=Date.now()/DAY;
   const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot,.noexp").forEach(d=>d.remove()); const bs=el.querySelector("svg.bodymap"), bc=c.querySelector("svg.bodymap"); if(bs&&bc){ const t=document.createElement("div"); t.innerHTML=pdfImg(bs,260); bc.replaceWith(t.firstChild); } c.classList.add("pdfcard"); return c.outerHTML; };
@@ -3959,9 +4013,9 @@ function pdfBlocks(N0, full, extra){
   B.push(`<div class="pdfcover2"><div class="cv-top"><div class="eyebrow" style="color:#e9c27a">Natal reading · คำทำนายดวงชะตา</div><h1>${inp.name?esc(inp.name):"ดวงชะตาของคุณ"}</h1>
     <p>เกิด ${thBirth(inp.date)}${inp.hasTime&&inp.time?` เวลา ${inp.time} น.`:" (ไม่ทราบเวลาเกิด)"} · ${place}</p><p>อายุตอนนี้ ${ageTxt(N0,nowDay)} · ทำเอกสารเมื่อ ${thDate(Math.floor(nowDay))}</p></div>
     <div class="cv-body">${wheel?`<div class="cv-wheel">${pdfImg(wheel,300)}<p class="pdfsub" style="text-align:center;margin-top:4px">ผังดวงกำเนิด ตัวเลขในวงคือเรือน 1–12</p></div>`:""}<div class="cv-leg"><div class="cv-h">ตำแหน่งดาวตอนเกิด</div>${leg}</div></div></div>`);
-  if(isUran()||isThai()){ out.querySelectorAll(".ntcard").forEach(el=>{ const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot").forEach(d=>d.remove()); const sv=el.querySelector("svg.urdial"); const cs=c.querySelector("svg.urdial"); if(sv&&cs){ const t=document.createElement("div"); t.innerHTML=pdfImg(sv,330); cs.replaceWith(t.firstChild); } c.classList.add("pdfcard"); B.push({html:c.outerHTML}); }); } else {
+  if(isUran()||isThai()){ out.querySelectorAll(".ntcard").forEach(el=>{ const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot").forEach(d=>d.remove()); const sv=el.querySelector("svg.urdial"); const cs=c.querySelector("svg.urdial"); if(sv&&cs){ const t=document.createElement("div"); t.innerHTML=pdfImg(sv,330); cs.replaceWith(t.firstChild); } c.classList.add("pdfcard"); pdfSevSplit(c.outerHTML).forEach(h=>B.push({html:h})); }); } else {
   B.push(`<div class="pdfov"><div class="cv-h">ภาพรวมดวงชะตา 5 ด้าน</div><div class="ovg">${over}</div><p class="pdfsub" style="margin:6px 0 0">ตำแหน่งดาวคำนวณจากข้อมูลดาราศาสตร์จริง แล้วอ่านความหมายตามตำราโหราศาสตร์ ใช้เป็นแนวทางและเพื่อความบันเทิง</p></div>`);
-  { const ov=card("sum"); if(ov) B.push({html:ov}); try{ const ph=pastHtml(N0,true); if(ph) B.push({html:`<div class="rd ntcard pdfcard" style="${ntStyle("sum")}">${ph}</div>`}); }catch(e){ console.error(e); } }
+  { const ov=card("sum"); if(ov) B.push({html:ov}); try{ const ph=pastHtml(N0,true); if(ph) B.push({html:`<div class="rd ntcard pdfcard" style="${ntStyle("sum")}">${ph}</div>`}); }catch(e){ console.error(e); } const sv=card("sevayu"); if(sv) pdfSevSplit(sv).forEach((h,i)=>B.push({br:i===0,html:h})); }
   // ---- personality: 2-column rows
   const pers=["asc","notime","sun","moon","elem"].map(card).filter(Boolean);
   for(let i=0;i<pers.length;i+=2) B.push({br:i===0, html:(i===0?pdfBanner("pers"):"")+`<div class="pdf2c">${pers[i]}${pers[i+1]||"<div></div>"}</div>`});
@@ -3986,7 +4040,7 @@ function pdfBlocks(N0, full, extra){
   (extra?window.PDF_EXTRA||[]:[]).forEach(f=>{ try{ (f(N0)||[]).forEach(b=>B.push(b)); }catch(e){ console.error(e); } });
   if(full){
     const tbl=$("natalTbl"); B.push({br:true, html:pdfBanner("apx")+`<p class="pdfsub">${esc($("natalMeta").textContent)}</p>${tbl?`<table class="pdftbl">${tbl.innerHTML}</table>`:""}`});
-    ["asc","sun","moon","elem",...NT_DEF.map(T=>T.k),"spec","body","asp"].forEach(k=>{ const h=det(k); if(h) B.push(h); });
+    ["asc","sun","moon","elem",...NT_DEF.map(T=>T.k),"spec","body","sevayu","asp"].forEach(k=>{ const h=det(k); if(h) B.push(h); });
   }
   return B.map(b=>typeof b==="string"?{html:b}:b);
 }
