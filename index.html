@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>หอดูดาวตลาด</title>
+<meta name="claude:search" content="Thai-language solar system map beside gold, crypto and stock charts, with astrology signal backtests. Also reads birth charts, showing special planet line-ups as illustrated night-sky pictures, plus auspicious times, city charts and space weather. Also called market observatory, planetary market tracker or natal chart reader. Dark or light theme.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -252,6 +253,10 @@ details.sevmore summary{cursor:pointer;font-size:.8rem;color:var(--muted)}
 .ntdeep{margin:6px 6px 4px 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);font-size:.92rem;line-height:1.6}
 .ntdeep .dph{display:block;margin:4px 0 2px;color:var(--nc)}.ntdeep .dph.up{color:var(--up)}.ntdeep .dph.down{color:var(--down)}
 .ntdeep p{margin:6px 0 0}.dplist{margin:2px 0 4px;padding-left:22px}.dplist li{margin:3px 0}.dpnote{font-size:.8rem}
+.ygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:8px 0 6px}.ygpic{border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(160,140,220,.35)}.ygpic>svg,.ygpic>img{display:block;width:100%!important;height:auto!important}
+.ygtx{padding:7px 2px 0;line-height:1.5}.ygtx .evl{margin-left:2px}.ntdeep .ygtx p{margin:2px 0 0;font-size:.92em;line-height:1.55}
+.ygi:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 14px;align-items:center}
+@media(max-width:560px){#natalOut .ygrid{grid-template-columns:minmax(0,1fr)}#natalOut .ygi:first-child:nth-last-child(odd){display:block}}
 .ntart{position:relative;height:104px;margin:2px 16px 8px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.ntart>svg{display:block;width:100%;height:100%}.ntartcap{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.38);color:#fff;font-size:.78rem;line-height:1.3;padding:2px 10px;border-radius:999px}
 .ntcard:not(#natalOut .ntcard)>.ntart{margin:2px 6px 8px 14px}.pdfroot .ntart{height:84px;margin:4px 10px 6px 12px}.pdfroot .ntartcap{font-size:10.5px}
 @media(max-width:600px){.ntart{height:84px}}
@@ -3525,48 +3530,130 @@ function natalDeep(N0){
 }
 /* ---------- special configurations (classical yogas, stelliums, patterns) + body marks ---------- */
 const DP_PMP={Mars:["รุจกะโยค (Ruchaka)","กล้าหาญ มีอำนาจ เป็นผู้นำ เหมาะงานที่ต้องสั่งการหรือใช้กำลัง"],Mercury:["ภัทรโยค (Bhadra)","ฉลาด พูดเก่ง ค้าขายเก่ง ความจำดี"],Jupiter:["หังสะโยค (Hamsa)","มีคุณธรรม คนนับถือ มีครูบาอาจารย์หรือผู้ใหญ่คุ้มครอง"],Venus:["มาลวยโยค (Malavya)","มีเสน่ห์ ชีวิตสุขสบาย มีทรัพย์ มีรสนิยม"],Saturn:["ศศะโยค (Sasa)","อดทน ปกครองคนได้ มีอำนาจในวัยกลางคนขึ้นไป"]};
+/* ---------- star-line-up pictures for the special yogas: literal colours only, so screen, snapshot and PDF match ---------- */
+const YV_C={Sun:["#fff3b0","#f6a821","#b8560c"],Moon:["#ffffff","#cfd6e6","#7d88a6"],Mercury:["#c9fff0","#3fb79c","#12594b"],Venus:["#ffe3f0","#ec86b4","#8a2f5b"],Mars:["#ffc3ae","#e0533b","#7a1c12"],Jupiter:["#ffe9c9","#d99a4e","#7c4a18"],Saturn:["#f6e7bd","#c2a767","#6b5626"],Uranus:["#d8fbff","#58bcd8","#1d6076"],Neptune:["#cfdcff","#5b7fe6","#20347f"],Pluto:["#ecd4ff","#a577c4","#4d2a68"],Rahu:["#b7b7e6","#5c5c94","#1c1c3c"],Ketu:["#ecc9ff","#9560b8","#3f1f57"]};
+const YV_F=`font-family="'IBM Plex Sans Thai','Noto Sans Thai',Sarabun,Tahoma,sans-serif"`;
+const yvN=v=>(+v).toFixed(1);
+function yvT(x,y,t,o){ o=o||{}; return `<text x="${yvN(x)}" y="${yvN(y)}" text-anchor="${o.a||"middle"}" font-size="${o.s||12}" font-weight="${o.w||600}" fill="${o.c||"#ffffff"}" ${YV_F} stroke="#0b1030" stroke-opacity=".75" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${t}</text>`; }
+function yvStar(x,y,r,c,op){ return `<path d="M${yvN(x)} ${yvN(y-r)}L${yvN(x+r*.22)} ${yvN(y-r*.22)}L${yvN(x+r)} ${yvN(y)}L${yvN(x+r*.22)} ${yvN(y+r*.22)}L${yvN(x)} ${yvN(y+r)}L${yvN(x-r*.22)} ${yvN(y+r*.22)}L${yvN(x-r)} ${yvN(y)}L${yvN(x-r*.22)} ${yvN(y-r*.22)}Z" fill="${c}" opacity="${op||1}"/>`; }
+function yvSvg(label,draw){ // draw(pl) -> markup; pl(k,x,y,r) draws a lit planet
+  const id="yv"+(yvSvg.n=(yvSvg.n||0)+1), used={};
+  let st=(yvSvg.n*2654435761)>>>0; const rnd=()=>{ st^=st<<13; st>>>=0; st^=st>>>17; st^=st<<5; st>>>=0; return st/4294967296; };
+  const pl=(k,x,y,r,op)=>{ used[k]=1; const c=YV_C[k]; let g=`<circle cx="${yvN(x)}" cy="${yvN(y)}" r="${yvN(r*(k==="Sun"?2.3:1.7))}" fill="url(#${id}h${k})"/>`;
+    const ring=f=>`<path d="M${yvN(x-r*1.85)} ${yvN(y)}A${yvN(r*1.85)} ${yvN(r*.55)} 0 0 ${f} ${yvN(x+r*1.85)} ${yvN(y)}" fill="none" stroke="#efdca6" stroke-width="${yvN(r*.24)}" opacity=".9" transform="rotate(-16 ${yvN(x)} ${yvN(y)})"/>`;
+    if(k==="Saturn") g+=ring(1);
+    g+=`<circle cx="${yvN(x)}" cy="${yvN(y)}" r="${yvN(r)}" fill="url(#${id}p${k})"/>`;
+    const band=(dy,h,cl,o)=>{ const w=Math.sqrt(Math.max(0,1-dy*dy))*r*.97; return `<path d="M${yvN(x-w)} ${yvN(y+dy*r)}Q${yvN(x)} ${yvN(y+dy*r+r*.16)} ${yvN(x+w)} ${yvN(y+dy*r)}" fill="none" stroke="${cl}" stroke-width="${yvN(h*r)}" opacity="${o}"/>`; };
+    if(k==="Jupiter") g+=band(-.42,.14,"#8a5220",.55)+band(-.05,.2,"#a8642a",.5)+band(.35,.13,"#8a5220",.55)+`<ellipse cx="${yvN(x+r*.32)}" cy="${yvN(y+r*.2)}" rx="${yvN(r*.2)}" ry="${yvN(r*.12)}" fill="#c2502e" opacity=".85"/>`;
+    if(k==="Moon") g+=[[-.3,-.2,.2],[.25,.3,.24],[.1,-.45,.12],[-.35,.4,.13],[.5,-.1,.11]].map(([a,b,q])=>`<circle cx="${yvN(x+a*r)}" cy="${yvN(y+b*r)}" r="${yvN(q*r)}" fill="#8f9ab8" opacity=".45"/>`).join("");
+    if(k==="Mars") g+=`<ellipse cx="${yvN(x-r*.15)}" cy="${yvN(y+r*.2)}" rx="${yvN(r*.45)}" ry="${yvN(r*.17)}" fill="#7a1c12" opacity=".4"/><ellipse cx="${yvN(x)}" cy="${yvN(y-r*.86)}" rx="${yvN(r*.3)}" ry="${yvN(r*.09)}" fill="#ffffff" opacity=".8"/>`;
+    if(k==="Venus") g+=band(-.2,.12,"#ffffff",.25)+band(.25,.14,"#ffffff",.2);
+    if(k==="Rahu"||k==="Ketu") g+=`<circle cx="${yvN(x)}" cy="${yvN(y)}" r="${yvN(r*1.18)}" fill="none" stroke="${c[0]}" stroke-width="1.3" stroke-dasharray="3 2.5" opacity=".9"/>`;
+    if(k==="Saturn") g+=ring(0);
+    return op!=null?`<g opacity="${op}">${g}</g>`:g; };
+  const body=draw(pl); let s=`<svg class="ygsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="${esc(label)}"><defs><linearGradient id="${id}s" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#0c1233"/><stop offset=".6" stop-color="#232058"/><stop offset="1" stop-color="#4a2a68"/></linearGradient><radialGradient id="${id}n"><stop offset="0" stop-color="#b36bd8" stop-opacity=".3"/><stop offset="1" stop-color="#b36bd8" stop-opacity="0"/></radialGradient>`;
+  Object.keys(used).forEach(k=>{ const c=YV_C[k]; s+=`<radialGradient id="${id}p${k}" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient><radialGradient id="${id}h${k}"><stop offset=".35" stop-color="${c[1]}" stop-opacity="${k==="Sun"?.85:.55}"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient>`; });
+  s+=`</defs><rect width="320" height="190" fill="url(#${id}s)"/><ellipse cx="210" cy="90" rx="170" ry="80" fill="url(#${id}n)"/>`;
+  for(let i=0;i<60;i++) s+=`<circle cx="${yvN(rnd()*320)}" cy="${yvN(rnd()*190)}" r="${(.4+rnd()*.8).toFixed(2)}" fill="#ffffff" opacity="${(.2+rnd()*.55).toFixed(2)}"/>`;
+  return s+body+`</svg>`; }
+const yvSign=(s,x,y,k,op)=>`<g transform="translate(${x} ${y}) scale(${k}) translate(-12 -12)" fill="none" stroke="#ffffff" stroke-width="${(k>3?1:1.7)}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"><path d="${SIGN_GLYPH[s]}"/></g>`;
+const yvTh=k=>nbody(k).th;
+function yvSpread(v,min){ const a=v.slice(); for(let t=0;t<80;t++) for(let i=0;i+1<a.length;i++){ const d=a[i+1]-a[i]; if(d<min-.01){ const q=(min-d)/2; a[i]-=q; a[i+1]+=q; } } return a; }
+/* planets sharing a sign: true degree marked on the 0-30 scale, discs spread just enough to be seen */
+function yvConj(N0,ks,roles){ const P=k=>N0.P.find(p=>p.k===k), g={}; ks.forEach(k=>{ const s=Math.floor(P(k).z/30); (g[s]=g[s]||[]).push(k); });
+  const G=Object.entries(g).slice(0,2);
+  return yvSvg(G.map(([s,a])=>`ราศี${SIGNS[+s]}: ${a.map(yvTh).join(", ")}`).join(" / "),pl=>G.map(([s,a],gi)=>{ const w=320/G.length, x0=gi*w+24, x1=(gi+1)*w-24, X=z=>x0+(z%30)/30*(x1-x0);
+    a.sort((p,q)=>P(p).z%30-P(q).z%30); const n=a.length, ed=G.length>1?16:24, lo=x0+ed, hi=x1-ed, sp=n>1?Math.min(72,(hi-lo)/(n-1)):0, r=Math.min(20,Math.max(10,sp?sp*.3:22));
+    let xs=yvSpread(a.map(k=>X(P(k).z)),sp); xs=xs.map((x,i)=>Math.min(Math.max(x,lo+i*sp),hi-(n-1-i)*sp));
+    const ys=xs.map((x,i)=>82-Math.sin((i+.5)/n*Math.PI)*8); let o=yvSign(+s,gi*w+w/2,82,5.2,.1);
+    o+=`<line x1="${x0}" y1="152" x2="${x1}" y2="152" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.2"/>`;
+    [0,10,20,30].forEach(d=>{ const x=x0+d/30*(x1-x0); o+=`<line x1="${yvN(x)}" y1="149" x2="${yvN(x)}" y2="155" stroke="#ffffff" stroke-opacity=".6"/>`; if(d%30===0||G.length===1) o+=yvT(x,169,d+"°",{s:10,w:400,c:"#c9cdea"}); });
+    a.forEach((k,i)=>{ o+=`<path d="M${yvN(xs[i])} ${yvN(ys[i])}V126L${yvN(X(P(k).z))} 150" fill="none" stroke="${YV_C[k][1]}" stroke-width="1.2" opacity=".7"/><circle cx="${yvN(X(P(k).z))}" cy="152" r="3.2" fill="${YV_C[k][1]}" stroke="#ffffff" stroke-width=".8"/>`; });
+    if(n>1) o+=`<polyline points="${xs.map((x,i)=>yvN(x)+","+yvN(ys[i])).join(" ")}" fill="none" stroke="#ffe7a8" stroke-width="5" opacity=".22" stroke-linecap="round"/><polyline points="${xs.map((x,i)=>yvN(x)+","+yvN(ys[i])).join(" ")}" fill="none" stroke="#ffe7a8" stroke-width="1.4" opacity=".9"/>`;
+    a.forEach((k,i)=>{ o+=pl(k,xs[i],ys[i],r)+yvT(xs[i],ys[i]+r+15,yvTh(k),{s:n>5?10:12.5}); if(roles&&roles[k]) o+=yvT(xs[i],ys[i]-r-8,"เจ้าเรือน "+roles[k].join(","),{s:n>3||G.length>1?10:11,c:"#ffe08a"}); });
+    return o+yvT(gi*w+12,21,`ราศี${SIGNS[+s]}`,{a:"start",s:12.5,c:"#d8d4ff"}); }).join("")+(G.length>1?`<line x1="160" y1="14" x2="160" y2="176" stroke="#ffffff" stroke-opacity=".25" stroke-dasharray="3 4"/>`:"")); }
+/* true-angle wheel, house 1 on the left, counter-clockwise (same as the natal chart) */
+function yvWheelG(N0,pl,cx,cy,R,o){ const P=k=>N0.P.find(p=>p.k===k), hasT=N0.asc!=null, h0=N0.inp.hsys==="equal"?N0.ref:Math.floor(N0.ref/30)*30;
+  const at=(r,z)=>{ const a=(180+(z-h0))*Math.PI/180; return [cx+r*Math.cos(a),cy-r*Math.sin(a)]; }, c2=([x,y])=>yvN(x)+" "+yvN(y); let s="";
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0a0f2c" fill-opacity=".45" stroke="#c9b6ff" stroke-opacity=".65" stroke-width="1.3"/>`;
+  Object.entries(o.hl||{}).forEach(([h,c])=>{ const a=h0+(h-1)*30; s+=`<path d="M${cx} ${cy}L${c2(at(R,a))}A${R} ${R} 0 0 0 ${c2(at(R,a+30))}Z" fill="${c}" opacity=".42"/>`; });
+  for(let i=0;i<12;i++) s+=`<path d="M${c2(at(R*.2,h0+i*30))}L${c2(at(R,h0+i*30))}" stroke="#c9b6ff" stroke-opacity=".28"/>`;
+  if(o.half!=null) s+=`<path d="M${c2(at(R,o.half))}A${R} ${R} 0 0 0 ${c2(at(R,o.half+180))}Z" fill="#ffd76a" opacity=".2"/>`;
+  if(hasT) for(let h=1;h<=12;h++){ const [x,y]=at(R*.6,h0+(h-1)*30+15), on=o.hl&&o.hl[h]; if(on||o.num!==false) s+=yvT(x,y+3.5,h,{s:on?12:9,w:on?700:400,c:on?"#ffffff":"#a9a6d6"}); }
+  if(o.poly) s+=`<polygon points="${o.poly.map(k=>at(R,P(k).z).map(yvN).join(",")).join(" ")}" fill="${o.pc}" fill-opacity=".2" stroke="${o.pc}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  (o.lines||[]).forEach(([a,b,c])=>{ const z=v=>typeof v==="string"?at(R,P(v).z):at(R*.72,h0+(v-1)*30+15); s+=`<path d="M${c2(z(a))}L${c2(z(b))}" stroke="${c}" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>`; });
+  if(o.heart){ const [x,y]=at(R*.84,h0+195); s+=`<path transform="translate(${yvN(x)} ${yvN(y)}) scale(.9)" d="M0 7C-11 -1 -7 -9 0 -4C7 -9 11 -1 0 7Z" fill="#ff7aa8" stroke="#ffffff" stroke-width="1"/>`; }
+  const ks=[...new Set(o.pts)].sort((a,b)=>wrap360(P(a).z-h0)-wrap360(P(b).z-h0)); if(!ks.length) return s;
+  // cut the circle at its widest gap so spreading never wraps
+  let cut=0,mx=-1; ks.forEach((k,i)=>{ const d=wrap360(P(k).z-P(ks[(i+ks.length-1)%ks.length]).z)||360; if(d>mx){ mx=d; cut=i; } }); const ord=[...ks.slice(cut),...ks.slice(0,cut)], z0=P(ord[0]).z, rel=ord.map(k=>wrap360(P(k).z-z0));
+  const pr=o.pr||9, zp=yvSpread(rel,pr*2.1/R*57.3), zl=yvSpread(rel,Math.min(20,330/ord.length));
+  ord.forEach((k,i)=>{ const [x,y]=at(R,z0+zp[i]); s+=pl(k,x,y,pr); if(o.names!==false){ const [lx,ly]=at(R+pr+7,z0+zl[i]), dx=(lx-cx)/R; s+=yvT(lx,ly+4,yvTh(k),{a:dx>.3?"start":dx<-.3?"end":"middle",s:11.5}); } });
+  return s; }
+function yvWheel(N0,o){ return yvSvg((o.cap||"")+" "+o.pts.map(yvTh).join(", "),pl=>yvWheelG(N0,pl,198,95,62,o)+(o.cap?yvT(10,19,o.cap,{a:"start",s:12,c:"#ffe08a"}):"")+(o.cap2?yvT(10,181,o.cap2,{a:"start",s:11,w:500,c:"#d8d4ff"}):"")); }
+/* planets standing in their own / exalted / fallen sign */
+function yvHome(N0,ks,kind,cap){ const P=k=>N0.P.find(p=>p.k===k), one=ks.length===1, kd=k=>kind||(EXALT[k]===Math.floor(P(k).z/30)?"ex":"own");
+  return yvSvg(ks.map(k=>`${yvTh(k)} ราศี${SIGNS[Math.floor(P(k).z/30)]}`).join(", "),pl=>{ const n=ks.length, w=one?190:320/n, r=Math.min(24,w*.24); let s="";
+    ks.forEach((k,i)=>{ const x=w*(i+.5), sg=Math.floor(P(k).z/30), t=kd(k), y=t==="deb"?100:88, q=r/24;
+      if(t==="own") s+=`<path d="M${yvN(x-46*q)} ${yvN(y-14*q)}L${yvN(x)} ${yvN(y-52*q)}L${yvN(x+46*q)} ${yvN(y-14*q)}M${yvN(x-36*q)} ${yvN(y-20*q)}V${yvN(y+34*q)}H${yvN(x+36*q)}V${yvN(y-20*q)}" fill="#ffd76a" fill-opacity=".1" stroke="#ffd76a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+      else if(t==="ex"){ for(let a=-60;a<=60;a+=20){ const c=(a-90)*Math.PI/180; s+=`<line x1="${yvN(x+Math.cos(c)*r*1.35)}" y1="${yvN(y+Math.sin(c)*r*1.35)}" x2="${yvN(x+Math.cos(c)*r*1.8)}" y2="${yvN(y+Math.sin(c)*r*1.8)}" stroke="#ffe08a" stroke-width="2" stroke-linecap="round"/>`; } s+=`<path transform="translate(${yvN(x)} ${yvN(y-r*2.15)}) scale(${yvN(q*1.1)})" d="M-14 8L-16 -6L-7 1L0 -10L7 1L16 -6L14 8Z" fill="#ffd76a" stroke="#fff6d0" stroke-width="1"/>`; }
+      s+=pl(k,x,y,r); if(t==="deb") s+=`<path d="M${yvN(x-r*1.7)} ${yvN(y+r*.45)}Q${yvN(x-r*.8)} ${yvN(y+r*.1)} ${yvN(x)} ${yvN(y+r*.45)}T${yvN(x+r*1.7)} ${yvN(y+r*.45)}V${yvN(y+r*1.15)}H${yvN(x-r*1.7)}Z" fill="#2a2360" opacity=".88"/><path d="M${yvN(x)} ${yvN(y-r*2.4)}V${yvN(y-r*1.4)}M${yvN(x-6)} ${yvN(y-r*1.4-7)}L${yvN(x)} ${yvN(y-r*1.4)}L${yvN(x+6)} ${yvN(y-r*1.4-7)}" fill="none" stroke="#ff9d9d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      s+=yvT(x,144,yvTh(k),{s:n>4?11:13.5})+yvSign(sg,yvN(x),164,n>4?.6:.7,.9)+yvT(x,184,n>4?SIGNS[sg]:"ราศี"+SIGNS[sg],{s:n>4?9.5:11,w:500,c:"#d8d4ff"}); });
+    if(one){ const p=P(ks[0]); s+=yvWheelG(N0,pl,246,92,50,{hl:N0.asc!=null?{[p.h]:"#ffd76a"}:{},pts:[ks[0]],names:false,pr:8}); if(N0.asc!=null) s+=yvT(246,166,`อยู่เรือน ${p.h}`,{s:12,c:"#ffe08a"}); }
+    return s+(cap?yvT(10,19,cap,{a:"start",s:12,c:"#ffe08a"}):""); }); }
+function yvPhase(N0){ const P=k=>N0.P.find(p=>p.k===k), d=Math.abs(wrap180(P("Moon").lon-P("Sun").lon)), full=d>90;
+  return yvSvg(`${full?"วันเพ็ญ":"วันเดือนดับ"} ห่าง ${d.toFixed(0)} องศา`,pl=>{ const earth=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#3d8fe0" stroke="#bfe2ff" stroke-width="1"/><path d="M${x-r*.6} ${y-r*.3}Q${x-r*.1} ${y-r*.9} ${x+r*.3} ${y-r*.3}T${x-r*.1} ${y+r*.5}Z" fill="#62c07a"/>`;
+    if(full) return `<line x1="58" y1="92" x2="262" y2="92" stroke="#ffe7a8" stroke-width="1.5" stroke-dasharray="5 4" opacity=".8"/>`+pl("Sun",58,92,27)+earth(160,92,12)+pl("Moon",262,92,21)+yvT(58,144,"อาทิตย์")+yvT(160,124,"โลก",{s:11})+yvT(262,144,"จันทร์เต็มดวง")+yvT(160,28,`อยู่ตรงข้ามกัน ${d.toFixed(0)}°`,{c:"#ffe08a"});
+    const mx=138+Math.max(44,Math.min(74,44+d*2.5)); return `<path d="M160 166L138 74M160 166L${mx} 74" stroke="#ffe7a8" stroke-width="1.3" stroke-dasharray="4 4" opacity=".75"/>`+pl("Sun",138,74,27)+`<circle cx="${mx}" cy="74" r="19" fill="#171b3a" stroke="#8f9ab8" stroke-width="1"/><path d="M${mx} 55A19 19 0 0 0 ${mx} 93A23 23 0 0 1 ${mx} 55Z" fill="#f4f1df"/>`+earth(160,166,10)+yvT(98,78,"อาทิตย์",{a:"end"})+yvT(mx+27,78,"จันทร์",{a:"start"})+yvT(178,171,"โลก",{a:"start",s:11})+yvT(160,24,`ห่างกันแค่ ${d.toFixed(0)}° จันทร์เกือบมืดสนิท`,{c:"#ffe08a"}); }); }
+function yvRetro(ks){ return yvSvg("ดาวเดินถอยหลัง: "+ks.map(yvTh).join(", "),pl=>{ const n=ks.length, w=320/n, q=Math.min(1,w/110); return ks.map((k,i)=>{ const x=w*(i+.5), X=v=>yvN(x+v*q), y=88; return `<path d="M${X(-50)} ${y+26}C${X(10)} ${y+30} ${X(52)} ${y+6} ${X(30)} ${y-14}S${X(-40)} ${y-22} ${X(-28)} ${y+2}S${X(20)} ${y+10} ${X(50)} ${y-26}" fill="none" stroke="#ffe7a8" stroke-width="1.8" stroke-dasharray="5 4" opacity=".85"/><path d="M${X(9)} ${y-31}L${X(-3)} ${y-23}L${X(9)} ${y-16}" fill="none" stroke="#ffb36a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`+pl(k,x-24*q,y-2,Math.max(9,15*q))+yvT(x,146,yvTh(k),{s:n>4?11:13}); }).join("")+yvT(10,19,"มองจากโลกเหมือนเดินถอยหลัง",{a:"start",c:"#ffe08a"}); }); }
+function yvLone(N0){ const s=Math.floor(N0.P.find(p=>p.k==="Moon").z/30); return yvSvg("ดวงจันทร์อยู่ลำพัง ราศีข้างเคียงว่าง",pl=>[-1,0,1].map(d=>{ const x=160+d*100, sg=(s+d+12)%12; return `<rect x="${x-44}" y="34" width="88" height="118" rx="12" fill="#ffffff" fill-opacity="${d?.03:.09}" stroke="#c9b6ff" stroke-opacity="${d?.35:.8}"${d?' stroke-dasharray="4 4"':""}/>`+(d?`<circle cx="${x}" cy="86" r="18" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-dasharray="3 4"/>`+yvT(x,90,"ว่าง",{s:12,w:500,c:"#a9a6d6"}):pl("Moon",x,84,23)+yvT(x,128,"จันทร์",{s:13}))+yvT(x,170,"ราศี"+SIGNS[sg],{s:11,w:500,c:"#d8d4ff"}); }).join("")); }
+/* the chart ruler shining over its owner */
+function yvLord(N0,k){ const p=N0.P.find(q=>q.k===k); return yvSvg(`ดาว${yvTh(k)} ดาวเจ้าชะตา`,pl=>{ let s=""; for(let i=0;i<12;i++){ const a=i*Math.PI/6, c=Math.cos(a), d=Math.sin(a); s+=`<line x1="${yvN(95+c*31)}" y1="${yvN(62+d*31)}" x2="${yvN(95+c*39)}" y2="${yvN(62+d*39)}" stroke="#ffe08a" stroke-width="2" stroke-linecap="round" opacity=".85"/>`; }
+    s+=`<path d="M80 84L52 176H138L110 84Z" fill="#ffe08a" opacity=".14"/>`+pl(k,95,62,20)+`<circle cx="95" cy="122" r="10" fill="#ffe9b8"/><path d="M95 135C82 135 76 143 74 158L70 176H120L116 158C114 143 108 135 95 135Z" fill="#ffe9b8"/>`+yvT(142,66,yvTh(k),{a:"start",s:13.5});
+    s+=yvWheelG(N0,pl,250,100,48,{hl:{[p.h]:"#ffd76a"},pts:[k],names:false,pr:8})+yvT(250,172,`อยู่เรือน ${p.h}`,{s:12,c:"#ffe08a"}); return s+yvT(10,19,"ดาวเจ้าชะตา",{a:"start",c:"#ffe08a"}); }); }
 function natalSpecial(N0){
-  const C=dpCtx(N0); const {P,sg,th,hs,lord}=C; const it=[]; const add=(w,t,d,why,tag)=>it.push({w,t,d,why,tag});
+  const C=dpCtx(N0); const {P,sg,th,hs,lord}=C; const it=[]; const add=(w,t,d,why,tag,viz)=>it.push({w,t,d,why,tag,viz});
+  const W=o=>()=>yvWheel(N0,o), GOLD="#ffd76a", RED="#ff6b6b", GRN="#7fe3a8";
   const hasT=N0.asc!=null; const sd=(a,b)=>((sg(P(b).z)-sg(P(a).z))+12)%12;
   // Pancha Mahapurusha
-  if(hasT) Object.keys(DP_PMP).forEach(k=>{ const p=P(k); if(dignity(k,p.z)[0]>0&&[1,4,7,10].includes(p.h)) add(3,DP_PMP[k][0],DP_PMP[k][1],`ดาว${th(k)}${dignity(k,p.z)[1]} และอยู่เรือน ${p.h} (เกณฑ์)`,"ยอดโยค 1 ใน 5 ของตำรา"); });
+  if(hasT) Object.keys(DP_PMP).forEach(k=>{ const p=P(k); if(dignity(k,p.z)[0]>0&&[1,4,7,10].includes(p.h)) add(3,DP_PMP[k][0],DP_PMP[k][1],`ดาว${th(k)}${dignity(k,p.z)[1]} และอยู่เรือน ${p.h} (เกณฑ์)`,"ยอดโยค 1 ใน 5 ของตำรา",()=>yvHome(N0,[k],"",EXALT[k]===sg(p.z)?"ขึ้นถึงจุดสูงสุด":"อยู่บ้านของตัวเอง")); });
   // Gajakesari
-  { const d=sd("Moon","Jupiter"); if(d%3===0) add(2.2,"คชเกสรีโยค (Gajakesari)","ฉลาด มีชื่อเสียง ผู้ใหญ่ยกย่อง ยามคับขันมีคนช่วยเสมอ",`ดาวพฤหัสอยู่${d===0?"ราศีเดียวกับ":`ห่างจาก`}ดวงจันทร์${d?` ${d+1} ราศี (เกณฑ์จากจันทร์)`:""}`); }
-  if(sg(P("Sun").z)===sg(P("Mercury").z)) add(1,"พุธาทิตยโยค (Budhaditya)","หัวดี เรียนเก่ง พูดมีน้ำหนัก คนเชื่อถือความคิด","ดาวอาทิตย์และดาวพุธอยู่ราศีเดียวกัน");
-  if(sg(P("Moon").z)===sg(P("Mars").z)) add(1.8,"จันทรมังคลโยค (Chandra-Mangala)","หาเงินเก่ง กล้าได้กล้าเสีย ทำธุรกิจได้","ดวงจันทร์และดาวอังคารอยู่ราศีเดียวกัน");
+  { const d=sd("Moon","Jupiter"); if(d%3===0) add(2.2,"คชเกสรีโยค (Gajakesari)","ฉลาด มีชื่อเสียง ผู้ใหญ่ยกย่อง ยามคับขันมีคนช่วยเสมอ",`ดาวพฤหัสอยู่${d===0?"ราศีเดียวกับ":`ห่างจาก`}ดวงจันทร์${d?` ${d+1} ราศี (เกณฑ์จากจันทร์)`:""}`,undefined,()=>d===0?yvConj(N0,["Moon","Jupiter"]):yvWheel(N0,{pts:["Moon","Jupiter"],lines:[["Moon","Jupiter",GOLD]],pr:12,num:false,cap:d===6?"พฤหัสอยู่ฝั่งตรงข้ามจันทร์":"พฤหัสอยู่ในเกณฑ์จากจันทร์"})); }
+  if(sg(P("Sun").z)===sg(P("Mercury").z)) add(1,"พุธาทิตยโยค (Budhaditya)","หัวดี เรียนเก่ง พูดมีน้ำหนัก คนเชื่อถือความคิด","ดาวอาทิตย์และดาวพุธอยู่ราศีเดียวกัน",undefined,()=>yvConj(N0,["Sun","Mercury"]));
+  if(sg(P("Moon").z)===sg(P("Mars").z)) add(1.8,"จันทรมังคลโยค (Chandra-Mangala)","หาเงินเก่ง กล้าได้กล้าเสีย ทำธุรกิจได้","ดวงจันทร์และดาวอังคารอยู่ราศีเดียวกัน",undefined,()=>yvConj(N0,["Moon","Mars"]));
   // Kemadruma
   { const ms=sg(P("Moon").z); const near=["Mercury","Venus","Mars","Jupiter","Saturn"].filter(k=>{ const s=sg(P(k).z); return s===ms||s===(ms+1)%12||s===(ms+11)%12; });
-    if(!near.length){ const canc=["Mercury","Venus","Mars","Jupiter","Saturn"].some(k=>sd("Moon",k)%3===0)||(hasT&&[1,4,7,10].includes(P("Moon").h)); add(canc?.8:1.6,"เกมทรุมโยค (Kemadruma)",canc?"มีช่วงที่รู้สึกโดดเดี่ยวต้องพึ่งตัวเอง แต่ในดวงมีตัวแก้ จึงไม่หนัก":"มีช่วงชีวิตที่โดดเดี่ยว ต้องสู้ด้วยตัวเอง ฝึกพึ่งตัวเองได้จะแข็งแกร่งมาก","ไม่มีดาวอยู่ข้างดวงจันทร์ทั้งสองฝั่ง"+(canc?" (มีดาวในเกณฑ์จากจันทร์ ช่วยแก้)":""),"โยคเตือน"); } }
+    if(!near.length){ const canc=["Mercury","Venus","Mars","Jupiter","Saturn"].some(k=>sd("Moon",k)%3===0)||(hasT&&[1,4,7,10].includes(P("Moon").h)); add(canc?.8:1.6,"เกมทรุมโยค (Kemadruma)",canc?"มีช่วงที่รู้สึกโดดเดี่ยวต้องพึ่งตัวเอง แต่ในดวงมีตัวแก้ จึงไม่หนัก":"มีช่วงชีวิตที่โดดเดี่ยว ต้องสู้ด้วยตัวเอง ฝึกพึ่งตัวเองได้จะแข็งแกร่งมาก","ไม่มีดาวอยู่ข้างดวงจันทร์ทั้งสองฝั่ง"+(canc?" (มีดาวในเกณฑ์จากจันทร์ ช่วยแก้)":""),"โยคเตือน",()=>yvLone(N0)); } }
   // Kala Sarpa
-  { const r=P("Rahu").z; const d=DP_C7.map(k=>wrap360(P(k).z-r)); if(d.every(x=>x<180)||d.every(x=>x>180)) add(2,"กาลสรรปโยค (Kala Sarpa)","ชีวิตขึ้นลงแรง ช่วงแรกเหนื่อยและติดขัด แต่พอถึงจุดหนึ่งพุ่งขึ้นเร็วกว่าคนทั่วไป","ดาวทั้ง 7 ดวงอยู่ฝั่งเดียวกันระหว่างราหูกับเกตุ","โยคพิเศษ"); }
+  { const r=P("Rahu").z; const d=DP_C7.map(k=>wrap360(P(k).z-r)); if(d.every(x=>x<180)||d.every(x=>x>180)) add(2,"กาลสรรปโยค (Kala Sarpa)","ชีวิตขึ้นลงแรง ช่วงแรกเหนื่อยและติดขัด แต่พอถึงจุดหนึ่งพุ่งขึ้นเร็วกว่าคนทั่วไป","ดาวทั้ง 7 ดวงอยู่ฝั่งเดียวกันระหว่างราหูกับเกตุ","โยคพิเศษ",()=>yvWheel(N0,{pts:["Rahu","Ketu",...DP_C7],half:d.every(x=>x<180)?r:wrap360(r+180),lines:[["Rahu","Ketu","#c9a0ff"]],num:false,pr:8,cap:"ดาวอยู่ฝั่งเดียวทั้งหมด"})); }
   // Mangal dosha
-  if(hasT&&[1,2,4,7,8,12].includes(P("Mars").h)) add(1.3,"มังคลิกโทษ (ดาวอังคารแรงต่อคู่ครอง)","เรื่องคู่ครองมีแรงปะทะสูง ตำราอินเดียแนะให้คู่กับคนที่ดาวอังคารแรงเหมือนกัน หรือแต่งงานหลังอายุ 28",`ดาวอังคารอยู่เรือน ${P("Mars").h}`,"โยคเตือน");
+  if(hasT&&[1,2,4,7,8,12].includes(P("Mars").h)) add(1.3,"มังคลิกโทษ (ดาวอังคารแรงต่อคู่ครอง)","เรื่องคู่ครองมีแรงปะทะสูง ตำราอินเดียแนะให้คู่กับคนที่ดาวอังคารแรงเหมือนกัน หรือแต่งงานหลังอายุ 28",`ดาวอังคารอยู่เรือน ${P("Mars").h}`,"โยคเตือน",W({pts:["Mars"],hl:{7:"#ff7aa8",[P("Mars").h]:RED},heart:true,pr:12,cap:`อังคารเรือน ${P("Mars").h}`,cap2:"หัวใจ = เรือนคู่ครอง"}));
   // Raja / Dhana / Vipreet
   if(hasT){ const K=[1,4,7,10].map(lord), T=[1,5,9].map(lord);
-    const yk=[...new Set(K.filter(k=>T.includes(k)&&k!==lord(1)))]; yk.forEach(k=>add(2.2,`ดาว${th(k)}เป็นโยคการกะ (Yogakaraka)`,`ดาว${th(k)}คุมทั้งเรือนเด่นและเรือนบุญ เป็นดาวตัวช่วยใหญ่ที่สุดในดวง ช่วงที่ดาว${th(k)}มีกำลังชีวิตจะก้าวกระโดด`,"เจ้าเรือนเกณฑ์และเจ้าเรือนตรีโกณเป็นดาวดวงเดียวกัน"));
-    const pairs=[]; [4,7,10].forEach(a=>[5,9].forEach(b=>{ const A=lord(a), B=lord(b); if(A!==B&&sg(P(A).z)===sg(P(B).z)) pairs.push(`เจ้าเรือน ${a} (${th(A)}) กุมเจ้าเรือน ${b} (${th(B)})`); }));
-    if(pairs.length) add(2.5,"ราชโยค (Raja Yoga)","มีวาสนาขึ้นสู่ตำแหน่งสูง มีอำนาจหรือชื่อเสียงในวงการของตัวเอง",pairs.slice(0,2).join(", "));
-    const dh=[]; [2,11].forEach(a=>[1,5,9].forEach(b=>{ const A=lord(a), B=lord(b); if(A!==B&&sg(P(A).z)===sg(P(B).z)) dh.push(`เจ้าเรือน ${a} (${th(A)}) กุมเจ้าเรือน ${b} (${th(B)})`); }));
-    if(dh.length) add(2.3,"ธนโยค (Dhana Yoga)","มีบุญเรื่องทรัพย์ สะสมเงินได้มากกว่าคนทั่วไป ยิ่งอายุมากยิ่งมั่งคั่ง",dh.slice(0,2).join(", "));
-    const vp=[6,8,12].filter(h=>[6,8,12].includes(P(lord(h)).h)); if(vp.length) add(1.7,"วิปรีตราชโยค (Viparita Raja)","ร้ายกลายเป็นดี พลิกวิกฤตเป็นโอกาส ยิ่งเจอปัญหายิ่งได้ดี",vp.map(h=>`เจ้าเรือน ${h} (${th(lord(h))}) ไปอยู่เรือน ${P(lord(h)).h}`).join(", "));
-    const ll=P(lord(1)); if(dignity(lord(1),ll.z)[0]>0) add(1.6,"ดาวเจ้าชะตามีกำลัง",`ร่างกายและจิตใจแข็งแรง มีพลังผลักดันชีวิตตัวเองสูง`,`ดาว${th(lord(1))} (เจ้าเรือนลัคนา) ${dignity(lord(1),ll.z)[1]}`); }
+    const yk=[...new Set(K.filter(k=>T.includes(k)&&k!==lord(1)))]; yk.forEach(k=>add(2.2,`ดาว${th(k)}เป็นโยคการกะ (Yogakaraka)`,`ดาว${th(k)}คุมทั้งเรือนเด่นและเรือนบุญ เป็นดาวตัวช่วยใหญ่ที่สุดในดวง ช่วงที่ดาว${th(k)}มีกำลังชีวิตจะก้าวกระโดด`,"เจ้าเรือนเกณฑ์และเจ้าเรือนตรีโกณเป็นดาวดวงเดียวกัน",undefined,()=>{ const hh=[4,5,7,9,10].filter(h=>lord(h)===k); return yvWheel(N0,{pts:[k],hl:Object.fromEntries(hh.map(h=>[h,GOLD])),lines:hh.map(h=>[k,h,GOLD]),pr:13,cap:`คุมเรือน ${hh.join(" และ ")}`}); }));
+    const rolesOf=a=>{ const o={}; a.slice(0,2).forEach(p=>p.forEach(([h,k])=>{ o[k]=o[k]||[]; if(!o[k].includes(h)) o[k].push(h); })); return o; }, vzp=a=>()=>{ const o=rolesOf(a); return yvConj(N0,Object.keys(o),o); };
+    const pairs=[], pv=[], dv=[]; [4,7,10].forEach(a=>[5,9].forEach(b=>{ const A=lord(a), B=lord(b); if(A!==B&&sg(P(A).z)===sg(P(B).z)) pv.push([[a,A],[b,B]]), pairs.push(`เจ้าเรือน ${a} (${th(A)}) กุมเจ้าเรือน ${b} (${th(B)})`); }));
+    if(pairs.length) add(2.5,"ราชโยค (Raja Yoga)","มีวาสนาขึ้นสู่ตำแหน่งสูง มีอำนาจหรือชื่อเสียงในวงการของตัวเอง",pairs.slice(0,2).join(", "),undefined,vzp(pv));
+    const dh=[]; [2,11].forEach(a=>[1,5,9].forEach(b=>{ const A=lord(a), B=lord(b); if(A!==B&&sg(P(A).z)===sg(P(B).z)) dv.push([[a,A],[b,B]]), dh.push(`เจ้าเรือน ${a} (${th(A)}) กุมเจ้าเรือน ${b} (${th(B)})`); }));
+    if(dh.length) add(2.3,"ธนโยค (Dhana Yoga)","มีบุญเรื่องทรัพย์ สะสมเงินได้มากกว่าคนทั่วไป ยิ่งอายุมากยิ่งมั่งคั่ง",dh.slice(0,2).join(", "),undefined,vzp(dv));
+    const vp=[6,8,12].filter(h=>[6,8,12].includes(P(lord(h)).h)); if(vp.length) add(1.7,"วิปรีตราชโยค (Viparita Raja)","ร้ายกลายเป็นดี พลิกวิกฤตเป็นโอกาส ยิ่งเจอปัญหายิ่งได้ดี",vp.map(h=>`เจ้าเรือน ${h} (${th(lord(h))}) ไปอยู่เรือน ${P(lord(h)).h}`).join(", "),undefined,W({pts:vp.map(lord),hl:{6:"#9d7bff",8:"#9d7bff",12:"#9d7bff"},pr:12,cap:"เจ้าเรือนร้ายอยู่ในเรือนร้าย"}));
+    const ll=P(lord(1)); if(dignity(lord(1),ll.z)[0]>0) add(1.6,"ดาวเจ้าชะตามีกำลัง",`ร่างกายและจิตใจแข็งแรง มีพลังผลักดันชีวิตตัวเองสูง`,`ดาว${th(lord(1))} (เจ้าเรือนลัคนา) ${dignity(lord(1),ll.z)[1]}`,undefined,()=>yvLord(N0,lord(1))); }
   // Stellium
   { const g={}; N0.P.filter(p=>!DP_OUTER.includes(p.k)).forEach(p=>{ const s=sg(p.z); (g[s]=g[s]||[]).push(p); });
-    Object.entries(g).forEach(([s,a])=>{ if(a.length>=3) add(1.5+.4*(a.length-3),`ดาวกุมกัน ${a.length} ดวงที่ราศี${SIGNS[+s]}`,`พลังชีวิตรวมอยู่ที่เรื่อง${HOUSE_TH[a[0].h-1]} เป็นศูนย์กลางชีวิต ทั้งได้ดีและเหนื่อยที่สุดก็เรื่องนี้`,a.map(p=>th(p.k)).join(", ")+` อยู่เรือน ${a[0].h}`); }); }
+    Object.entries(g).forEach(([s,a])=>{ if(a.length>=3) add(1.5+.4*(a.length-3),`ดาวกุมกัน ${a.length} ดวงที่ราศี${SIGNS[+s]}`,`พลังชีวิตรวมอยู่ที่เรื่อง${HOUSE_TH[a[0].h-1]} เป็นศูนย์กลางชีวิต ทั้งได้ดีและเหนื่อยที่สุดก็เรื่องนี้`,a.map(p=>th(p.k)).join(", ")+` อยู่เรือน ${a[0].h}`,undefined,()=>yvConj(N0,a.map(p=>p.k))); }); }
   // Grand trine / T-square from aspects
   { const A=N0.asp, has=(a,b,ang)=>A.some(x=>x.ang===ang&&((x.a===a&&x.b===b)||(x.a===b&&x.b===a))); const ks=[...new Set(A.flatMap(x=>[x.a,x.b]))]; let gt=null, ts=null;
     for(let i=0;i<ks.length;i++) for(let j=i+1;j<ks.length;j++) for(let k=j+1;k<ks.length;k++){ const [a,b,c]=[ks[i],ks[j],ks[k]];
       if(!gt&&has(a,b,120)&&has(b,c,120)&&has(a,c,120)) gt=[a,b,c];
       if(!ts){ [[a,b,c],[a,c,b],[b,c,a]].forEach(([x,y,z])=>{ if(!ts&&has(x,y,180)&&has(x,z,90)&&has(y,z,90)) ts=[x,y,z]; }); } }
-    if(gt) add(2,"แกรนด์ไทรน์ (ตรีโกณใหญ่)","มีพรสวรรค์ติดตัว ทำเรื่องยากให้ดูง่าย ข้อควรระวังคือสบายจนไม่ผลักตัวเอง",`ดาว${gt.map(th).join(", ")} ทำมุมตรีโกณ 120° ครบสามเหลี่ยม`);
-    if(ts) add(1.6,"ทีสแควร์ (T-square)","มีแรงกดดันในชีวิตสูงแต่เป็นแรงขับให้สำเร็จ คนดวงนี้มักทำงานหนักและไปได้ไกล",`ดาว${th(ts[0])}เล็งดาว${th(ts[1])} โดยมีดาว${th(ts[2])}ทำมุมฉากกับทั้งคู่`,"รูปแบบเข้ม"); }
+    if(gt) add(2,"แกรนด์ไทรน์ (ตรีโกณใหญ่)","มีพรสวรรค์ติดตัว ทำเรื่องยากให้ดูง่าย ข้อควรระวังคือสบายจนไม่ผลักตัวเอง",`ดาว${gt.map(th).join(", ")} ทำมุมตรีโกณ 120° ครบสามเหลี่ยม`,undefined,W({pts:gt,poly:gt,pc:GRN,num:false,pr:12,cap:"สามเหลี่ยม 120°"}));
+    if(ts) add(1.6,"ทีสแควร์ (T-square)","มีแรงกดดันในชีวิตสูงแต่เป็นแรงขับให้สำเร็จ คนดวงนี้มักทำงานหนักและไปได้ไกล",`ดาว${th(ts[0])}เล็งดาว${th(ts[1])} โดยมีดาว${th(ts[2])}ทำมุมฉากกับทั้งคู่`,"รูปแบบเข้ม",W({pts:ts,poly:ts,pc:RED,num:false,pr:12,cap:"ตัว T: 180° และ 90°"})); }
   // dignities
   const ex=DP_C7.filter(k=>EXALT[k]===sg(P(k).z)), own=DP_C7.filter(k=>RULER[sg(P(k).z)]===k), deb=DP_C7.filter(k=>(EXALT[k]+6)%12===sg(P(k).z));
-  if(ex.length) add(1.4+.3*ex.length,`ดาวอุจจ์ ${ex.length} ดวง (${ex.map(th).join(", ")})`,`ด้าน${ex.map(k=>PL_KW[k]).join(" / ")} ทำได้ดีเกินมาตรฐาน เป็นพรสวรรค์ที่ติดตัวมา`,ex.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "));
-  if(own.length) add(1.1+.3*own.length,`ดาวเกษตร ${own.length} ดวง (${own.map(th).join(", ")})`,`ด้าน${own.map(k=>PL_KW[k]).join(" / ")} มั่นคง พึ่งตัวเองได้`,own.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "));
-  if(deb.length) add(1+.2*deb.length,`ดาวนิจ ${deb.length} ดวง (${deb.map(th).join(", ")})`,`ด้าน${deb.map(k=>PL_KW[k]).join(" / ")} ต้องฝึกมากกว่าคนอื่น แต่ถ้าฝึกได้จะกลายเป็นจุดแข็ง (ตำราเรียกนิจภังค์)`,deb.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "),"ต้องฝึก");
-  { const d=Math.abs(wrap180(P("Moon").lon-P("Sun").lon)); if(d<12) add(1,"เกิดใกล้วันเดือนดับ","เป็นคนเริ่มต้นสิ่งใหม่ มีพลังภายในแรง ทำตามใจตัวเองมากกว่าตามคนอื่น",`ดวงจันทร์ห่างดวงอาทิตย์ ${d.toFixed(0)}°`); else if(d>168) add(1,"เกิดใกล้วันเพ็ญ","อารมณ์และเหตุผลดึงกันสองทาง ความสัมพันธ์กับคนอื่นสำคัญมากในชีวิต",`ดวงจันทร์เล็งดวงอาทิตย์ (ห่าง ${d.toFixed(0)}°)`); }
-  { const rx=N0.P.filter(p=>p.sp<0&&!["Rahu","Ketu","Sun","Moon"].includes(p.k)&&!DP_OUTER.includes(p.k)); if(rx.length>=2) add(.9+.2*rx.length,`ดาวพักร์ (ถอยหลัง) ${rx.length} ดวง`,`ด้าน${rx.map(p=>PL_KW[p.k]).join(" / ")} คิดลึก ทำซ้ำจนเก่ง ได้ผลช้าแต่แน่น ตำราว่าดาวพักร์มีกำลังมากขึ้น`,rx.map(p=>th(p.k)).join(", ")); }
+  if(ex.length) add(1.4+.3*ex.length,`ดาวอุจจ์ ${ex.length} ดวง (${ex.map(th).join(", ")})`,`ด้าน${ex.map(k=>PL_KW[k]).join(" / ")} ทำได้ดีเกินมาตรฐาน เป็นพรสวรรค์ที่ติดตัวมา`,ex.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "),undefined,()=>yvHome(N0,ex,"ex","ขึ้นถึงจุดสูงสุด"));
+  if(own.length) add(1.1+.3*own.length,`ดาวเกษตร ${own.length} ดวง (${own.map(th).join(", ")})`,`ด้าน${own.map(k=>PL_KW[k]).join(" / ")} มั่นคง พึ่งตัวเองได้`,own.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "),undefined,()=>yvHome(N0,own,"own","อยู่บ้านของตัวเอง"));
+  if(deb.length) add(1+.2*deb.length,`ดาวนิจ ${deb.length} ดวง (${deb.map(th).join(", ")})`,`ด้าน${deb.map(k=>PL_KW[k]).join(" / ")} ต้องฝึกมากกว่าคนอื่น แต่ถ้าฝึกได้จะกลายเป็นจุดแข็ง (ตำราเรียกนิจภังค์)`,deb.map(k=>`ดาว${th(k)}ราศี${SIGNS[sg(P(k).z)]}`).join(", "),"ต้องฝึก",()=>yvHome(N0,deb,"deb","อยู่จุดต่ำสุด รอวันขึ้น"));
+  { const d=Math.abs(wrap180(P("Moon").lon-P("Sun").lon)); if(d<12) add(1,"เกิดใกล้วันเดือนดับ","เป็นคนเริ่มต้นสิ่งใหม่ มีพลังภายในแรง ทำตามใจตัวเองมากกว่าตามคนอื่น",`ดวงจันทร์ห่างดวงอาทิตย์ ${d.toFixed(0)}°`,undefined,()=>yvPhase(N0)); else if(d>168) add(1,"เกิดใกล้วันเพ็ญ","อารมณ์และเหตุผลดึงกันสองทาง ความสัมพันธ์กับคนอื่นสำคัญมากในชีวิต",`ดวงจันทร์เล็งดวงอาทิตย์ (ห่าง ${d.toFixed(0)}°)`,undefined,()=>yvPhase(N0)); }
+  { const rx=N0.P.filter(p=>p.sp<0&&!["Rahu","Ketu","Sun","Moon"].includes(p.k)&&!DP_OUTER.includes(p.k)); if(rx.length>=2) add(.9+.2*rx.length,`ดาวพักร์ (ถอยหลัง) ${rx.length} ดวง`,`ด้าน${rx.map(p=>PL_KW[p.k]).join(" / ")} คิดลึก ทำซ้ำจนเก่ง ได้ผลช้าแต่แน่น ตำราว่าดาวพักร์มีกำลังมากขึ้น`,rx.map(p=>th(p.k)).join(", "),undefined,()=>yvRetro(rx.map(p=>p.k))); }
   it.sort((a,b)=>b.w-a.w);
   // body marks (Kalapurusha: house -> body part; houses 2-6 right side, 8-12 left side)
   const mk=[]; N0.P.forEach(p=>{ if(!DP_MARK[p.k]) return; const f={1:1.5,6:1.3,8:1.3}[p.h]||1; const base={Rahu:1,Mars:1,Saturn:.9,Ketu:.8,Sun:.6}[p.k]*f; const sd=p.h>=2&&p.h<=6?1:p.h>=8?-1:0; const side=["ด้านซ้าย","แนวกลางลำตัว","ด้านขวา"][sd+1];
@@ -3574,8 +3661,9 @@ function natalSpecial(N0){
   { const r=P("Rahu"), rs=sg(r.z); mk.push({w:.7,t:`ไฝหรือปานบริเวณ${DP_SIGN_BODY[rs].split(" ").slice(0,2).join(" ")}${BM_SIGN[rs][1]===2?" (ข้างใดข้างหนึ่ง)":""}`,why:`ราหูอยู่ราศี${SIGNS[rs]}`,typ:"mole",pin:{reg:BM_SIGN[rs][0],s:BM_SIGN[rs][1]}}); }
   mk.sort((a,b)=>b.w-a.w); const marks=mk.slice(0,4);
   const lg=sg(N0.ref);
-  const items=it.slice(0,9).map((x,i)=>`<li><b>${x.t}</b>${x.tag?` <span class="evl ${x.tag==="โยคเตือน"||x.tag==="ต้องฝึก"||x.tag==="รูปแบบเข้ม"?"down":"up"}">${x.tag}</span>`:""}${x.w>=2.5?" "+fantong():""}<br>${x.d}</li>`).join("");
-  const html=`<div class="ntdeep">${DP_CERT?`<p class="dpcert">⚠️ ${DP_CERT}</p>`:""}<b class="dph">ดาวเรียงตัวพิเศษตามตำรา</b>${items?`<ul class="dplist">${items}</ul>`:`<p>ดวงนี้ไม่มีโยคใหญ่เด่นชัด เป็นดวงเรียบ ๆ ที่ได้ผลตามแรงที่ลงไป ข้อดีคือไม่มีโยคร้ายหนักเช่นกัน</p>`}</div>`;
+  const vz=x=>{ try{ return x.viz?x.viz():""; }catch(e){ console.error(e); return ""; } };
+  const items=it.slice(0,9).map(x=>`<div class="ygi"><div class="ygpic">${vz(x)}</div><div class="ygtx"><b>${x.t}</b>${x.tag?` <span class="evl ${x.tag==="โยคเตือน"||x.tag==="ต้องฝึก"||x.tag==="รูปแบบเข้ม"?"down":"up"}">${x.tag}</span>`:""}${x.w>=2.5?" "+fantong():""}<p>${x.d}</p></div></div>`).join("");
+  const html=`<div class="ntdeep">${DP_CERT?`<p class="dpcert">⚠️ ${DP_CERT}</p>`:""}<b class="dph">ดาวเรียงตัวพิเศษตามตำรา</b>${items?`<div class="ygrid">${items}</div><p class="muted dpnote">ภาพวาดจากตำแหน่งดาวจริงตอนเกิด${hasT?" ตัวเลขในวงกลมคือเรือน 1–12":""} ขนาดดาวและระยะห่างบนจอปรับให้มองง่าย</p>`:`<p>ดวงนี้ไม่มีโยคใหญ่เด่นชัด เป็นดวงเรียบ ๆ ที่ได้ผลตามแรงที่ลงไป ข้อดีคือไม่มีโยคร้ายหนักเช่นกัน</p>`}</div>`;
   const bodyHtml=`<div class="ntdeep ntbody">${(()=>{ const LGT=["จุดเด่นอยู่ที่ศีรษะและหน้าผาก มักมีรอยหรือไฝแถวคิ้วหรือไรผม","จุดเด่นอยู่ที่ลำคอและใบหน้า เสียงเป็นเอกลักษณ์","จุดเด่นอยู่ที่แขนและมือ ท่าทางมือเยอะเวลาพูด","จุดเด่นอยู่ที่ใบหน้ากลมและหน้าอก","จุดเด่นอยู่ที่ผมและแผ่นหลัง ยืนตัวตรง","จุดเด่นอยู่ที่มือและช่วงท้อง ดูเรียบร้อย","จุดเด่นอยู่ที่รอยยิ้มและเอว อาจมีลักยิ้ม","จุดเด่นอยู่ที่ดวงตาคม ตำราว่ามักมีไฝในที่ร่มผ้า","จุดเด่นอยู่ที่ต้นขาและสะโพก ช่วงขายาว","จุดเด่นอยู่ที่หัวเข่าและโครงกระดูกชัด","จุดเด่นอยู่ที่น่องและข้อเท้า","จุดเด่นอยู่ที่เท้าและดวงตา"]; const all=[...marks,{t:`ลัคนาราศี${SIGNS[lg]}: ${LGT[lg]}`,typ:"lg",pin:{reg:BM_LG[lg][0],s:BM_LG[lg][1]}}];
       const tys=[...new Set(all.map(m=>m.typ))];
       return `<div class="bmwrap">${bodyMapSvg(all)}<div><div class="bmleg">${tys.map(t=>`<span><i style="background:${BM_TYP[t][0]}"></i>${BM_TYP[t][1]}</span>`).join("")}</div><ol class="bmlist">${all.map((m,i)=>`<li><span class="bmn" style="background:${BM_TYP[m.typ][0]}">${m.typ==="lg"?"★":i+1}</span><span>${m.t}</span></li>`).join("")}</ol><div class="bmside">ซ้าย/ขวา คือข้างของเจ้าของดวงเอง (รูปด้านหน้าเหมือนยืนหันหน้าเข้าหาเรา ข้างขวาของเจ้าของดวงจึงอยู่ทางซ้ายของภาพ)</div></div></div>`; })()}
@@ -3932,7 +4020,7 @@ function ntArtSvg(c,iconPath,o){ o=o||{}; const id="na"+(ntArtSvg.n=(ntArtSvg.n|
   (o.badges||[]).forEach((b,i)=>{ const x=i?318:162, y=78; s+=`<circle cx="${x}" cy="${y}" r="17" fill="${b[0]}" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.6"/><g transform="translate(${x} ${y}) scale(1.05) translate(-12 -12)" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${b[1]}</g>`; });
   return s+`</g></svg>`; }
 function ntArtize(card){ if(card.querySelector(":scope>.ntart")) return; const h=card.querySelector(":scope>h3"); if(!h) return; const k=card.dataset.sec||"";
-  if(["asp","tr"].includes(k)) return;
+  if(["asp","tr"].includes(k)||card.querySelector(".ygrid")) return;
   const ic=h.querySelector(".ntic"), c0=ic&&ic.style.background? getComputedStyle(ic).backgroundColor:"", hex=(()=>{ const m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c0||""); return m?"#"+[m[1],m[2],m[3]].map(v=>(+v).toString(16).padStart(2,"0")).join(""):(NT_IC[k]||NT_IC.asp)[0]; })();
   const path=ic&&ic.querySelector("svg")?ic.querySelector("svg").innerHTML:(NT_IC[k]||NT_IC.asp)[1];
   const o={seed:[...k].reduce((a,ch)=>a*31+ch.charCodeAt(0),17)};
@@ -3999,9 +4087,13 @@ function pdfSevSplit(html){ // พระเคราะห์เสวยอา�
   const d=document.createElement("div"); d.innerHTML=html; const L=d.querySelector(".sevlist"); if(!L) return [html];
   const rows=[...L.querySelectorAll(":scope>.sevrow")].map(r=>`<div class="rd ntcard pdfcard" style="${ntStyle("sevayu")};padding-top:6px;padding-bottom:6px"><div class="sevlist">${r.outerHTML}</div></div>`);
   L.remove(); return [d.innerHTML,...rows]; }
+function pdfYogaSplit(html){ // picture tiles: header + first row, then one block per row, so a page break never cuts a picture
+  const d=document.createElement("div"); d.innerHTML=html; const G=d.querySelector(".ygrid"); if(!G) return [html]; const T=[...G.children], rows=[]; if(T.length%2) rows.push([T.shift()]); while(T.length) rows.push(T.splice(0,2));
+  const note=d.querySelector(".dpnote"), nt=note?note.outerHTML:""; if(note) note.remove(); const grid=(r,i)=>`<div class="ygrid">${r.map(t=>t.outerHTML).join("")}</div>${i===rows.length-1?nt:""}`; const rest=rows.slice(1).map((r,i)=>`<div class="rd ntcard pdfcard" style="${ntStyle("spec")};padding-top:6px;padding-bottom:6px"><div class="ntdeep">${grid(r,i+1)}</div></div>`);
+  const g0=document.createElement("div"); g0.innerHTML=grid(rows[0],0); G.replaceWith(...g0.childNodes); return [d.innerHTML,...rest]; }
 function pdfBlocks(N0, full, extra){
   const B=[]; const out=$("natalOut"); const inp=N0.inp; const nowDay=Date.now()/DAY;
-  const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot,.noexp").forEach(d=>d.remove()); const bs=el.querySelector("svg.bodymap"), bc=c.querySelector("svg.bodymap"); if(bs&&bc){ const t=document.createElement("div"); t.innerHTML=pdfImg(bs,260); bc.replaceWith(t.firstChild); } c.classList.add("pdfcard"); return c.outerHTML; };
+  const card=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`); if(!el) return ""; const c=el.cloneNode(true); c.querySelectorAll("details,.ntsnap,.ntown,.ntfoot,.noexp").forEach(d=>d.remove()); const bs=el.querySelector("svg.bodymap"), bc=c.querySelector("svg.bodymap"); if(bs&&bc){ const t=document.createElement("div"); t.innerHTML=pdfImg(bs,260); bc.replaceWith(t.firstChild); } const yg=[...el.querySelectorAll("svg.ygsvg")]; [...c.querySelectorAll("svg.ygsvg")].forEach((v,i)=>{ const t=document.createElement("div"); t.innerHTML=pdfImg(yg[i],320); v.replaceWith(t.firstChild); }); c.classList.add("pdfcard"); return c.outerHTML; };
   const det=k=>{ const el=out.querySelector(`.rd[data-sec="${k}"]`)||document.querySelector(`#natalTech .rd[data-sec="${k}"]`); const d=el&&el.querySelector("details.stardet>:not(summary)"); return d?`<div class="pdfap"><b>${esc(el.querySelector(".ntmain")?el.querySelector(".ntmain").textContent:el.querySelector("h3").textContent)}</b>${d.outerHTML}</div>`:""; };
   const place=inp.place==="custom"?`ละติจูด ${inp.lat.toFixed(2)} ลองจิจูด ${inp.lon.toFixed(2)}`:esc(inp.place);
   // ---- cover: dark banner + natal wheel + legend + quick overview
@@ -4020,7 +4112,7 @@ function pdfBlocks(N0, full, extra){
   const pers=["asc","notime","sun","moon","elem"].map(card).filter(Boolean);
   for(let i=0;i<pers.length;i+=2) B.push({br:i===0, html:(i===0?pdfBanner("pers"):"")+`<div class="pdf2c">${pers[i]}${pers[i+1]||"<div></div>"}</div>`});
   NT_DEF.forEach((T,i)=>{ const h=card(T.k); if(h) B.push({br:i===0, html:(i===0?pdfBanner("areas"):"")+h}); });
-  { const sp=card("spec"); if(sp) B.push({html:sp}); const bd=card("body"); if(bd) B.push({html:bd}); }
+  { const sp=card("spec"); if(sp) pdfYogaSplit(sp).forEach(h=>B.push({html:h})); const bd=card("body"); if(bd) B.push({html:bd}); }
   const lk=card("lucky"); if(lk) B.push({html:lk});
   }
   // ---- life chart, highlights, next 10 years
