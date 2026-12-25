@@ -2343,8 +2343,13 @@ function monthTopics(evs, N0, retroDays, midT, S){
   return EV_TOPICS.map(([k,name])=>{ const w=why[k].sort((p,q)=>Math.abs(q.v)-Math.abs(p.v)); const L=lvl(sc[k]); const main=w.filter(x=>(L<=1?x.v>0:L>=3?x.v<0:true)).slice(0,2).map(x=>x.txt); return {k,name,L,txt:TOPIC_TXT[k][L],why:main}; });
 }
 const EV_CACHE={};
-function buildMonths(nMonths, N0){
-  const st=new Date(curDay*DAY); const m0=st.getUTCFullYear()*12+st.getUTCMonth();
+const monthOfDay=d=>{ const x=new Date(d*DAY); return x.getUTCFullYear()*12+x.getUTCMonth(); };
+// "ahead" forecasts never start in the past: the selected date is remembered between visits, so it can be long gone
+const todayTH=()=>Math.floor(Date.now()/DAY+TZ_TH);
+const aheadDay=()=>Math.max(todayTH(),curDay);
+// 12-month outlook: starts this month in its first half, next month after that, or the month of a selected date further ahead
+const aheadMonth=()=>Math.max(monthOfDay(todayTH()+15),monthOfDay(curDay));
+function buildMonths(nMonths, N0, m0=monthOfDay(curDay)){
   const a=Math.floor(Date.UTC(Math.floor(m0/12),m0%12,1)/DAY), b=Math.floor(Date.UTC(Math.floor((m0+nMonths)/12),(m0+nMonths)%12,1)/DAY);
   const key=[a,b,zMode(),N0?JSON.stringify(N0.inp):"mkt"].join("|"); if(EV_CACHE[key]) return EV_CACHE[key];
   const S=skyEvents(a,b);
@@ -4248,7 +4253,7 @@ function nfDayText(D){
 
 /* ---------- 1) 30-day heads-up ---------- */
 function nfAlert(N0){
-  const a=curDay, b=curDay+30; const S=skyEvents(a,b+1); let ev=S.ev.concat(natalHits(S,N0)).filter(e=>e.t>=a&&e.t<b+1);
+  const a=aheadDay(), b=a+30; const S=skyEvents(a,b+1); let ev=S.ev.concat(natalHits(S,N0)).filter(e=>e.t>=a&&e.t<b+1);
   ev=ev.filter(e=>e.type==="eclipse"||(e.type==="station"&&e.k!=="Moon")||(e.type==="transit"&&["Mars","Jupiter","Saturn","Venus"].includes(e.tr))||(e.type==="ingress"&&["Venus","Mars","Jupiter","Saturn"].includes(e.k)));
   const pri=e=>e.type==="eclipse"?0:e.type==="station"?(["Mercury","Venus","Mars"].includes(e.k)?1:3):e.type==="transit"?(["Jupiter","Saturn"].includes(e.tr)?1:2):4;
   ev=ev.sort((p,q)=>pri(p)-pri(q)||p.t-q.t).slice(0,10).sort((p,q)=>p.t-q.t);
@@ -4261,7 +4266,7 @@ function nfAlert(N0){
   const D=nfDays(N0,a,30); const good=D.filter(x=>x.cls>0).sort((p,q)=>q.tot-p.tot).slice(0,4).sort((p,q)=>p.d-q.d), bad=D.filter(x=>x.cls<0).sort((p,q)=>p.tot-q.tot).slice(0,4).sort((p,q)=>p.d-q.d);
   const nG=ev.filter(e=>(natalResult(e,N0)||[0])[0]>0.3).length, nB=ev.filter(e=>(natalResult(e,N0)||[0])[0]<-0.3).length;
   const mood=nG>nB+1?"เดือนนี้แรงหนุนมากกว่าแรงกดดัน เหมาะเดินหน้าเรื่องที่ตั้งใจไว้":nB>nG+1?"เดือนนี้มีแรงกดดันหลายจุด ค่อย ๆ ทำ เผื่อเวลาและเงินสำรองไว้":"เดือนนี้มีทั้งช่วงหนุนและช่วงที่ต้องระวังพอ ๆ กัน เลือกจังหวะให้ดี";
-  return nfHead("alert","เตือนล่วงหน้า 30 วัน",`${thDate(a)} ถึง ${thDate(b)} · เปลี่ยนวันเริ่มได้จากแถบวันที่ด้านบน`)
+  return nfHead("alert","เตือนล่วงหน้า 30 วัน",`${thDate(a)} ถึง ${thDate(b)} · เลือกวันข้างหน้าได้จากแถบวันที่ด้านบน`)
     +`<p class="nflead"><b>${mood}</b></p><div class="nfsum"><div><span class="up">วันที่ดวงหนุน</span> ${good.map(x=>`<b>${nfDay(x.d)}</b>`).join(" · ")||"-"}</div><div><span class="down">วันที่ควรระวัง</span> ${bad.map(x=>`<b>${nfDay(x.d)}</b>`).join(" · ")||"-"}</div></div>`
     +`<ul class="nfalist">${run}${items||'<li class="muted">ไม่มีเหตุการณ์ดาวสำคัญกับดวงของคุณใน 30 วันนี้</li>'}</ul>`;
 }
@@ -4269,25 +4274,25 @@ function nfAlert(N0){
 /* ---------- 2) daily good days calendar ---------- */
 let NF_SELDAY=null;
 function nfDaysHtml(N0,forPdf){
-  const st=curDay-((new Date(curDay*DAY).getUTCDay()+6)%7); const n=35; const D=nfDays(N0,st,n);
+  const d0=aheadDay(), st=d0-((new Date(d0*DAY).getUTCDay()+6)%7); const n=35; const D=nfDays(N0,st,n);
   const cells=D.map(x=>{ const pg=x.good.map(k=>PUR.find(p=>p[0]===k)[1]).join(""); const today=x.d===Math.floor(Date.now()/DAY+TZ_TH);
-    return `<button type="button" class="nfcell c${x.cls}${x.d===NF_SELDAY?" on":""}${x.d<curDay?" past":""}" data-d="${x.d}"><span class="dn">${new Date(x.d*DAY).getUTCDate()}${today?' <i>วันนี้</i>':""}</span><span class="pi">${pg}${x.bad.length||x.ecl?'<span class="wa">⚠︎</span>':""}</span></button>`; }).join("");
+    return `<button type="button" class="nfcell c${x.cls}${x.d===NF_SELDAY?" on":""}${x.d<d0?" past":""}" data-d="${x.d}"><span class="dn">${new Date(x.d*DAY).getUTCDate()}${today?' <i>วันนี้</i>':""}</span><span class="pi">${pg}${x.bad.length||x.ecl?'<span class="wa">⚠︎</span>':""}</span></button>`; }).join("");
   const head=["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."].map(w=>`<div class="nfwd">${w}</div>`).join("");
-  const top=k=>D.filter(x=>x.d>=curDay&&x.good.includes(k)).sort((p,q)=>q.pur[k]-p.pur[k]).slice(0,3).sort((p,q)=>p.d-q.d).map(x=>nfDay(x.d)).join(", ");
+  const top=k=>D.filter(x=>x.d>=d0&&x.good.includes(k)).sort((p,q)=>q.pur[k]-p.pur[k]).slice(0,3).sort((p,q)=>p.d-q.d).map(x=>nfDay(x.d)).join(", ");
   const best=`<div class="nfbest">${PUR.map(([k,ic,nm])=>`<div><span class="pic">${ic}</span><b>${nm}</b><br>${top(k)||'<span class="muted">ยังไม่มีวันเด่นในช่วงนี้</span>'}</div>`).join("")}</div>`;
   return nfHead("days","ฤกษ์ดีรายวัน",`5 สัปดาห์ เริ่ม ${thDate(st)} · กดที่วันเพื่ออ่านคำแนะนำ`)
     +best+`<div class="nfcal">${head}${cells}</div><div class="nfleg"><span class="sw c1"></span>วันดี <span class="sw c0"></span>วันปกติ <span class="sw c-1"></span>วันควรระวัง · ${PUR.map(p=>p[1]+" "+p[2]).join(" · ")} · ⚠︎ มีเรื่องที่ควรเลี่ยง</div>`
     +(forPdf?"":`<div id="nfDayDet" class="nfdaydet"></div>`);
 }
 function nfShowDay(N0,d){
-  const st=curDay-((new Date(curDay*DAY).getUTCDay()+6)%7); const D=nfDays(N0,st,35).find(x=>x.d===d); const box=$("nfDayDet"); if(!D||!box) return; NF_SELDAY=d;
+  const d0=aheadDay(), st=d0-((new Date(d0*DAY).getUTCDay()+6)%7); const D=nfDays(N0,st,35).find(x=>x.d===d); const box=$("nfDayDet"); if(!D||!box) return; NF_SELDAY=d;
   document.querySelectorAll(".nfcell").forEach(c=>c.classList.toggle("on",+c.dataset.d===d)); const T=nfDayText(D);
   box.innerHTML=`<h4>${nfWd(d)} ${thDate(d)} <span class="evl ${D.cls>0?"up":D.cls<0?"down":"muted"}">${D.cls>0?"วันดี":D.cls<0?"ควรระวัง":"ปกติ"}</span></h4><p>${T.t}</p>${T.g.length?`<p><span class="up">เหมาะกับ:</span> ${T.g.map(p=>p[1]+" "+p[2]).join(" · ")}</p>`:""}${T.b.length?`<p><span class="down">ควรเลี่ยง:</span> ${T.b.map(p=>p[1]+" "+p[2]).join(" · ")}</p>`:""}${nfDet("day",`<p>${D.tech.map(esc).join(" · ")}</p>`)}`;
 }
 
 /* ---------- 3) 12 months ---------- */
 function nfMonths(N0){
-  const M=buildMonths(12,N0); const lv=t=>M.topics?0:0;
+  const M=buildMonths(12,N0,aheadMonth());
   const rows=M.map(m=>{ const T={}; m.topics.forEach(t=>T[t.k]=t); const avg=m.topics.reduce((s,t)=>s+(2-t.L),0)/5; const L=avg>=.8?0:avg>=.3?1:avg>-.3?2:avg>-.8?3:4;
     const merc=(m.retroDays.Mercury||0)>=10; const fit=[];
     if(T.money.L<=1&&T.luck.L<=2) fit.push(["💰","ลงทุน"]); if(T.work.L<=1&&!merc) fit.push(["💼","เปลี่ยนงาน เริ่มงานใหม่"]); if((T.luck.L<=1||T.health.L<=1)&&!merc) fit.push(["✈️","เดินทาง"]); if(T.love.L<=1) fit.push(["💞","ความรัก"]);
@@ -4300,7 +4305,7 @@ function nfMonths(N0){
       ${nfDet("m"+m.m,`<ul class="tight">${m.topics.map(t=>t.why.length?`<li><b>${t.name}:</b> ${t.why.map(esc).join(" · ")}</li>`:"").join("")}</ul>`)}</div>`}; });
   const pick=(f,n=3)=>rows.filter(f).slice(0,n).map(r=>r.label).join(", ")||"-";
   const sum=`<div class="nfbest"><div><span class="pic">💰</span><b>ลงทุน</b><br>${pick(r=>r.fit.some(f=>f[1]==="ลงทุน"))}</div><div><span class="pic">💼</span><b>เปลี่ยนงาน</b><br>${pick(r=>r.fit.some(f=>f[0]==="💼"))}</div><div><span class="pic">✈️</span><b>เดินทาง</b><br>${pick(r=>r.fit.some(f=>f[0]==="✈️"))}</div><div><span class="pic">🛌</span><b>ควรพัก</b><br>${pick(r=>r.rest)}</div></div>`;
-  return {rows, html:nfHead("months","ดวง 12 เดือนข้างหน้า",`เริ่มจากเดือนของวันที่เลือก · เดือนไหนเหมาะลงทุน เปลี่ยนงาน เดินทาง หรือควรพัก`)+sum+`<div class="nfmgrid">${rows.map(r=>r.html).join("")}</div>`};
+  return {rows, html:nfHead("months","ดวง 12 เดือนข้างหน้า",`${rows[0].label} ถึง ${rows[rows.length-1].label} · เดือนไหนเหมาะลงทุน เปลี่ยนงาน เดินทาง หรือควรพัก`)+sum+`<div class="nfmgrid">${rows.map(r=>r.html).join("")}</div>`};
 }
 
 /* ---------- 4) personal money chart vs markets (honest backtest) ---------- */
@@ -4311,16 +4316,20 @@ function nfInvest(N0, done){
   // money score on each trading day, slow-ish planets only (Moon too fast to matter over days)
   const s=new Float64Array(N);
   for(let i=0;i<N;i++){ const D=nfDayScore(N0,DAYS[i],TG,{noMoon:true,fast:true}); s[i]=D.sc.money+.5*D.sc.luck; }
-  const h=5; const srt=[...s].sort((p,q)=>p-q); let hi=srt[Math.floor(.7*N)], lo=srt[Math.floor(.3*N)]; hi=Math.max(hi,.15); lo=Math.min(lo,-.15); const R0={hi,lo};
+  const h=5; const srt=[...s].sort((p,q)=>p-q); let hi=srt[Math.floor(.7*N)], lo=srt[Math.floor(.3*N)]; hi=Math.max(hi,.15); lo=Math.min(lo,-.15);
   const res=ASSETS.map(A=>{ const r=new Float64Array(N).fill(NaN); for(let i=0;i+h<N;i++){ const v=A.L[i+h]-A.L[i]; if(isFinite(v)) r[i]=v; }
     const stat=(sh,a0,a1)=>{ let g=0,gn=0,b=0,bn=0; for(let i=a0;i<a1;i++){ const v=r[i]; if(!isFinite(v)) continue; const x=s[(i+sh)%N]; if(x>hi){ g+=v; gn++; } else if(x<lo){ b+=v; bn++; } } return {g:gn?g/gn:NaN,b:bn?b/bn:NaN,gn,bn}; };
     const st=stat(0,0,N); if(!(st.gn>30&&st.bn>30)) return null; const diff=st.g-st.b;
     let ge=0, tries=200, seed=7; for(let k=0;k<tries;k++){ seed=(seed*1103515245+12345)&0x7fffffff; const sh=60+seed%(N-120); const x=stat(sh,0,N); if(Math.abs(x.g-x.b)>=Math.abs(diff)) ge++; }
     const p=(ge+1)/(tries+1); const h1=stat(0,0,N>>1), h2=stat(0,N>>1,N); const same=Math.sign(h1.g-h1.b)===Math.sign(h2.g-h2.b);
     return {A, g:(Math.exp(st.g)-1)*100, b:(Math.exp(st.b)-1)*100, diff:(Math.exp(diff)-1)*100, p, same, ok:p<0.05&&same, gn:st.gn, bn:st.bn}; }).filter(Boolean);
-  // next 30 days
-  const fut=[]; for(let d=curDay; d<curDay+30; d++){ const D=nfDayScore(N0,d,TG,{noMoon:true,fast:true}); const v=D.sc.money+.5*D.sc.luck; fut.push({d,v,c:v>R0.hi?1:v<R0.lo?-1:0}); }
-  return NF_INV[key]={res,fut,hi,lo,h};
+  return NF_INV[key]={res,hi,lo,h};
+}
+// next 30 days, kept out of the NF_INV cache because it moves with the date
+function nfInvestAhead(N0,R){
+  const TG=nfTargets(N0).filter(t=>["Sun","Moon","Venus","Jupiter","ASC","MC"].includes(t.k)); const a=aheadDay(), fut=[];
+  for(let d=a; d<a+30; d++){ const D=nfDayScore(N0,d,TG,{noMoon:true,fast:true}); const v=D.sc.money+.5*D.sc.luck; fut.push({d,v,c:v>R.hi?1:v<R.lo?-1:0}); }
+  return fut;
 }
 function nfRuns(fut,c){ const out=[]; let i=0; while(i<fut.length){ if(fut[i].c===c){ let j=i; while(j+1<fut.length&&fut[j+1].c===c) j++; out.push([fut[i].d,fut[j].d]); i=j+1; } else i++; } return out; }
 function nfInvestHtml(N0){
@@ -4328,8 +4337,9 @@ function nfInvestHtml(N0){
   const head=nfHead("invest","ดวงการลงทุนส่วนตัว","เทียบดวงการเงินของคุณกับราคาจริงของแต่ละสินทรัพย์ย้อนหลังตั้งแต่ปี "+YR(2010));
   if(!R) return head+`<p class="note" id="nfInvWait">กำลังคำนวณดวงการเงินของคุณทุกวันย้อนหลัง 16 ปี (ใช้เวลาไม่กี่วินาที)…</p>`;
   const rng=r=>r[0]===r[1]?nfDay(r[0]):`${nfDay(r[0])}–${nfDay(r[1])}`;
-  const gr=nfRuns(R.fut,1), br=nfRuns(R.fut,-1);
-  const strip=`<div class="nfstrip">${R.fut.map(x=>`<span class="c${x.c}" title="${nfDay(x.d)}"></span>`).join("")}</div><div class="nfstripax"><span>${nfDay(R.fut[0].d)}</span><span>${nfDay(R.fut[R.fut.length-1].d)}</span></div>`;
+  const fut=nfInvestAhead(N0,R);
+  const gr=nfRuns(fut,1), br=nfRuns(fut,-1);
+  const strip=`<div class="nfstrip">${fut.map(x=>`<span class="c${x.c}" title="${nfDay(x.d)}"></span>`).join("")}</div><div class="nfstripax"><span>${nfDay(fut[0].d)}</span><span>${nfDay(fut[fut.length-1].d)}</span></div>`;
   const anyOk=R.res.some(x=>x.ok);
   const rows=R.res.map(x=>{ const up=x.diff>0; return `<tr><td><b>${esc(fcName(x.A))}</b></td><td class="num ${x.g>=0?"up":"down"}">${x.g>=0?"+":""}${x.g.toFixed(2)}%</td><td class="num ${x.b>=0?"up":"down"}">${x.b>=0?"+":""}${x.b.toFixed(2)}%</td><td>${x.ok?`<span class="evl up">มีแนวโน้มจริงในอดีต</span> วันดวงดี${up?"มักให้ผลดีกว่า":"กลับให้ผลแย่กว่า"}`:`<span class="evl muted">ยังไม่ต่างจากการสุ่ม</span>`}</td></tr>`; }).join("");
   return head+`<p class="nflead"><b>30 วันข้างหน้า ดวงการเงินของคุณ</b> ${gr.length?`<span class="up">เปิด</span> ช่วง ${gr.map(rng).join(", ")}`:"ไม่มีช่วงเปิดเด่น"}${br.length?` · <span class="down">ปิด</span> ช่วง ${br.map(rng).join(", ")}`:""}</p>${strip}
@@ -4386,7 +4396,7 @@ function nfCoupleHtml(N0,forPdf){
   const area=[["love","ความรัก","love"],["work","การงาน","work"],["money","การเงิน","money"]].map(([k,n,ic])=>{ const L=lvl(R.sc[k]*1.1); return `<div class="nfarea" style="border-color:${NT_IC[ic][0]}">${icDot(ic,30)}<div><b>${n}</b> <span class="evl ${LVL_CLS[L]}">${LVL_WORD[L]}</span><p>${COUPLE_TXT[k][L]}</p></div></div>`; }).join("");
   // together / apart months
   let when="";
-  try{ const A=buildMonths(12,N0), B=buildMonths(12,N1); const ms=A.map((m,i)=>{ const ta={}, tb={}; m.topics.forEach(t=>ta[t.k]=t.L); B[i].topics.forEach(t=>tb[t.k]=t.L); const y=Math.floor(m.m/12), mo=m.m%12; return {lab:`${TH_MS[mo]} ${YR(y)}`, love:(2-ta.love)+(2-tb.love), money:(2-ta.money)+(2-tb.money), all:m.topics.reduce((s,t)=>s+2-t.L,0)+B[i].topics.reduce((s,t)=>s+2-t.L,0)}; });
+  try{ const m0=aheadMonth(), A=buildMonths(12,N0,m0), B=buildMonths(12,N1,m0); const ms=A.map((m,i)=>{ const ta={}, tb={}; m.topics.forEach(t=>ta[t.k]=t.L); B[i].topics.forEach(t=>tb[t.k]=t.L); const y=Math.floor(m.m/12), mo=m.m%12; return {lab:`${TH_MS[mo]} ${YR(y)}`, love:(2-ta.love)+(2-tb.love), money:(2-ta.money)+(2-tb.money), all:m.topics.reduce((s,t)=>s+2-t.L,0)+B[i].topics.reduce((s,t)=>s+2-t.L,0)}; });
     const top=(k,n)=>[...ms].sort((p,q)=>q[k]-p[k]).slice(0,n).filter(x=>x[k]>0).map(x=>x.lab); const low=(k,n)=>[...ms].sort((p,q)=>p[k]-q[k]).slice(0,n).filter(x=>x[k]<0).map(x=>x.lab);
     when=`<div class="nfbest"><div><span class="pic">💞</span><b>ไปเที่ยว คุยเรื่องอนาคตด้วยกัน</b><br>${top("love",3).join(", ")||"-"}</div><div><span class="pic">💰</span><b>วางแผนเงินหรือลงทุนร่วมกัน</b><br>${top("money",2).join(", ")||"-"}</div><div><span class="pic">🌙</span><b>ให้พื้นที่กัน ใจเย็นเป็นพิเศษ</b><br>${low("all",2).concat(low("love",2)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3).join(", ")||"-"}</div></div>`; }catch(e){}
   return head+form+`<div class="nfcouple"><div class="nfpct"><div class="ring" style="--p:${R.pct}"><span>${R.pct}%</span></div><div><b>${nm0} กับ ${nm1}</b><p>${R.pct>=75?"เป็นคู่ที่เข้ากันได้ดีมาก มีแรงส่งให้กันหลายด้าน":R.pct>=60?"เข้ากันได้ดี มีบางเรื่องที่ต้องปรับเข้าหากัน":R.pct>=45?"เข้ากันได้ปานกลาง ความสัมพันธ์ดีได้ถ้าคุยกันบ่อย":"มีจุดที่ต่างกันมาก ต้องใช้ความเข้าใจเป็นพิเศษ"}</p></div></div>
@@ -4403,7 +4413,7 @@ function drawNF(){
     if(tab==="alert") html=nfAlert(N0); else if(tab==="days") html=nfDaysHtml(N0); else if(tab==="months") html=nfMonths(N0).html; else if(tab==="invest") html=nfInvestHtml(N0); else if(tab==="phone") html=nfPhoneHtml(N0); else if(tab==="gcode") html=nfGcodeHtml(N0); else html=nfCoupleHtml(N0);
   }catch(e){ console.error(e); html=`<p class="note">คำนวณไม่สำเร็จ: ${esc(e.message)}</p>`; }
   stableScroll(()=>{ box.innerHTML=html; box.style.minHeight=""; });
-  if(tab==="days") nfShowDay(N0, NF_SELDAY!=null&&$("nfDayDet")&&document.querySelector(`.nfcell[data-d="${NF_SELDAY}"]`)?NF_SELDAY:Math.max(curDay, +((document.querySelector(".nfcell")||{dataset:{d:curDay}}).dataset.d)));
+  if(tab==="days") nfShowDay(N0, NF_SELDAY!=null&&$("nfDayDet")&&document.querySelector(`.nfcell[data-d="${NF_SELDAY}"]`)?NF_SELDAY:Math.max(aheadDay(), +((document.querySelector(".nfcell")||{dataset:{d:curDay}}).dataset.d)));
   if(tab==="invest"&&!NF_INV[JSON.stringify(N0.inp)+zMode()]) setTimeout(()=>{ try{ nfInvest(N0); if(LAST_N0===N0&&nfTab()==="invest") drawNF(); }catch(e){ console.error(e); } },30);
 }
 function nfInit(){
@@ -4632,8 +4642,8 @@ window.PDF_PHONE=N0=>{ const sel=phoneSel(N0); if(!sel||!sel.R) return []; const
 window.PDF_EXTRA=[N0=>{
   const B=[]; const ban=(k,t,sub)=>`<div class="pdfban" style="background:linear-gradient(90deg,${NT_IC[k][0]},${hexRgba(NT_IC[k][0],.75)})"><span class="pdfbic">${icSvg(k,22,1.9)}</span><span><b>${t}</b>${sub?`<small>${sub}</small>`:""}</span></div>`;
   const strip=h=>nfNoDet(h).replace(/<div class="nfhead">[\s\S]*?<\/div><\/div><\/div>/,"");
-  try{ B.push({br:true, html:ban("alert","เตือนล่วงหน้า 30 วัน",`${thDate(curDay)} ถึง ${thDate(curDay+30)}`)+`<div class="nfpdf">${strip(nfAlert(N0))}</div>`}); }catch(e){ console.error(e); }
-  try{ B.push({br:true, html:ban("days","ฤกษ์ดีรายวัน","5 สัปดาห์ เริ่มจากสัปดาห์ของวันที่เลือก")+`<div class="nfpdf">${strip(nfDaysHtml(N0,true))}</div>`}); }catch(e){ console.error(e); }
+  try{ B.push({br:true, html:ban("alert","เตือนล่วงหน้า 30 วัน",`${thDate(aheadDay())} ถึง ${thDate(aheadDay()+30)}`)+`<div class="nfpdf">${strip(nfAlert(N0))}</div>`}); }catch(e){ console.error(e); }
+  try{ B.push({br:true, html:ban("days","ฤกษ์ดีรายวัน","5 สัปดาห์ เริ่มจากสัปดาห์นี้หรือสัปดาห์ของวันข้างหน้าที่เลือก")+`<div class="nfpdf">${strip(nfDaysHtml(N0,true))}</div>`}); }catch(e){ console.error(e); }
   try{ const M=nfMonths(N0); const sum=strip(M.html).split('<div class="nfmgrid">')[0]; B.push({br:true, html:ban("months","ดวง 12 เดือนข้างหน้า","เดือนไหนเหมาะลงทุน เปลี่ยนงาน เดินทาง หรือควรพัก")+`<div class="nfpdf">${sum}</div>`});
     for(let i=0;i<M.rows.length;i+=3) B.push({html:`<div class="nfpdf"><div class="nfmgrid p3">${M.rows.slice(i,i+3).map(r=>nfNoDet(r.html)).join("")}</div></div>`}); }catch(e){ console.error(e); }
   try{ nfInvest(N0); B.push({br:true, html:ban("invest","ดวงการลงทุนส่วนตัว","ดวงการเงินของคุณเทียบกับราคาจริงย้อนหลัง")+`<div class="nfpdf">${strip(nfInvestHtml(N0))}</div>`}); }catch(e){ console.error(e); }
@@ -4690,7 +4700,7 @@ function gcAnalyze(N0,raw,area){
 function gcNeeds(N0){
   const nat={}; let topics=[]; try{ topics=natalTopics(N0); topics.forEach(t=>nat[t.k]=t.L); }catch(e){}
   const avg={money:0,work:0,love:0,health:0,luck:0}; let days=[];
-  try{ days=nfDays(N0,curDay,30); days.forEach(D=>{ for(const k in avg) avg[k]+=D.sc[k]/days.length; }); }catch(e){ console.error(e); }
+  try{ days=nfDays(N0,aheadDay(),30); days.forEach(D=>{ for(const k in avg) avg[k]+=D.sc[k]/days.length; }); }catch(e){ console.error(e); }
   return Object.keys(GC_AREA).map(k=>{ const L=nat[k]??2, tr=avg[k]; const need=L+Math.max(-1.5,Math.min(1.5,-tr*2.5));
     let best=null; days.slice(0,14).forEach(D=>{ if(!best||D.sc[k]>best.sc[k]) best=D; });
     const why=[`ดวงเดิมด้านนี้${["เด่นมาก","ดี","กลาง ๆ","ต้องระวัง","อ่อน"][L]}`, tr<=-.15?"ดาวจร 30 วันข้างหน้ากดด้านนี้":tr>=.15?"ดาวจร 30 วันข้างหน้าหนุนด้านนี้":"ดาวจร 30 วันข้างหน้าค่อนข้างกลาง ๆ"];
