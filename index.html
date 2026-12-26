@@ -493,6 +493,37 @@ footer p{margin:4px 0}
 .cs-nar p{margin:0 0 3px}.cs-nar.long p:first-child{font-weight:600;color:var(--gold2)}
 .cs-st .cs-nar{font-size:15px}
 /* end v62 city */
+/* v72 city pictures + extra sections */
+.casvg{display:block;width:100%;height:auto}
+.cygrid{display:grid;gap:14px;margin:10px 0 6px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.cygrid.cy4{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.cygrid.cy5{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.cygrid.cy3{grid-template-columns:repeat(3,minmax(0,1fr))}.cygrid.cy2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cyt{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);min-width:0;display:flex;flex-direction:column}
+.cyt.on{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.cyev{cursor:pointer;transition:transform .15s,border-color .15s}.cyev:hover{border-color:var(--brass);transform:translateY(-2px)}.cyev:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.cyev{transition:none}.cyev:hover{transform:none}}
+.cypic{position:relative;line-height:0}.cypic>svg{display:block;width:100%;height:auto}
+.cyyr{position:absolute;left:10px;top:10px;background:rgba(8,11,28,.74);color:#ffe3a0;font-size:.82rem;font-weight:700;line-height:1.5;padding:1px 11px;border-radius:999px}
+.cytx{padding:9px 13px 12px;font-size:.9rem;line-height:1.55}.cytx p{margin:4px 0 0}
+.cyh{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;justify-content:space-between;font-size:.98rem;line-height:1.4}.cyh .evl{margin-left:0}
+.evl.warn{color:var(--brass)}
+.cysub{color:var(--muted);font-size:.8rem}.cyr{color:var(--muted);font-size:.84rem}.cyr b{color:var(--ink);font-weight:600}
+.cyhd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-top:26px;scroll-margin-top:76px}.cyhd h3{font-size:1.12rem}
+.cybar{display:inline-flex;gap:6px;align-items:center}.cybar b{min-width:5.6em;text-align:center}
+.cylead{margin:6px 0 0;font-size:.98rem}
+.cynav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 2px}.cynav .btn{font-size:.84rem;border-radius:999px;padding:4px 13px}
+.cyrain{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin-top:6px;font-size:.84rem}.cyrain i{height:9px;border-radius:5px;background:var(--surface2);overflow:hidden}.cyrain u{display:block;height:100%;background:#3f9fc4;border-radius:5px}.cyrain b{font-family:var(--f-mono);text-align:right}
+.cym{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:8px}.cym i{height:26px;border-radius:4px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-style:normal;border:1px solid var(--line)}.cym small{font-size:.62rem;color:var(--muted);line-height:1}
+.cym .m2{background:#e0a53c;border-color:#e0a53c}.cym .m3{background:#c93d48;border-color:#c93d48}.cym .m2 small{color:#231803}.cym .m3 small{color:#fff}
+.cyset{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:6px;overflow-x:auto}.cyset svg{display:block;width:100%;min-width:640px;height:auto}
+.cypast{margin-top:6px;font-size:.88rem}.cypast summary{cursor:pointer;color:var(--brass)}
+.nfmon .cypic{margin:-8px -10px 8px;border-radius:6px 6px 0 0;overflow:hidden}
+.cydetpic{float:right;width:min(300px,42%);margin:0 0 8px 16px;border-radius:12px;overflow:hidden}
+#cityDet::after{content:"";display:block;clear:both}
+.cygrid.cy12{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:1500px){.cygrid.cy12{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:900px){.cygrid.cy12{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cyfoot{padding-top:6px;border-top:1px dashed var(--line)}.cyev .cytx{flex:1;display:flex;flex-direction:column}.cyev .cyfoot{margin-top:auto}.cyev .cytx>p:nth-child(2){margin-bottom:8px}
+@media(max-width:820px){.cygrid.cy3,.cygrid.cy2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cyhd{scroll-margin-top:172px}.cygrid,.cygrid.cy12,.cygrid.cy4,.cygrid.cy5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.cygrid.cy3,.cygrid.cy2{grid-template-columns:minmax(0,1fr)}.cytx{padding:8px 9px 10px;font-size:.84rem}.cyh{font-size:.9rem}.cyyr{left:6px;top:6px;font-size:.74rem;padding:0 8px}.cydetpic{float:none;width:100%;margin:0 0 8px}.cym small{display:none}.cym i{height:14px}}
+/* end v72 */
 /* v63 NASA ทำนาย */
 .nsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
 .nscard h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -4777,13 +4808,13 @@ function cityCompute(key){
   if(CITY_CACHE[key]) return CITY_CACHE[key];
   const C=CITY_CHARTS[key]; const N0=citySidCompute(C); const ayB=ayanamsa(N0.date);
   const TG=Object.keys(CITY_TG).map(k=>({k, lon: k==="ASC"?wrap360(N0.asc+ayB): k==="MC"?wrap360(N0.mc+ayB): N0.P.find(p=>p.k===k).lon}));
-  const y0=N0.date.getUTCFullYear(), y1=new Date().getUTCFullYear()+15; const Y=[];
+  const y0=N0.date.getUTCFullYear(), y1=new Date().getUTCFullYear()+15; const Y=[], POS={};
   const ASPS=[[0,"กุมกัน"],[60,"เล็งหก"],[90,"ฉาก"],[120,"ตรีโกณ"],[180,"เล็ง"]];
-  for(let y=y0;y<=y1;y++){
+  for(let y=y0;y<=y1;y++){ POS[y]=[];
     const sc={econ:0,gov:0,people:0,sec:0}; const why={}; let tot=0;
     const add=(t,v,tops)=>{ why[t]=(why[t]||0)+v; tot+=v; tops.forEach(tp=>sc[tp]+=v/tops.length); };
-    for(let m=0;m<12;m++){ const d=new Date(Date.UTC(y,m,15)); const ay=ayanamsa(d);
-      for(const tk in CITY_TR){ const lon=tk==="Rahu"?trueNode(d):geoLon(tk,d); const [tw,tth]=CITY_TR[tk]; const fx=CITY_FX[tk];
+    for(let m=0;m<12;m++){ const d=new Date(Date.UTC(y,m,15)); const ay=ayanamsa(d), pm=POS[y][m]={};
+      for(const tk in CITY_TR){ const lon=pm[tk]=tk==="Rahu"?trueNode(d):geoLon(tk,d); const [tw,tth]=CITY_TR[tk]; const fx=CITY_FX[tk];
         TG.forEach(g=>{ const sep=Math.abs(wrap180(lon-g.lon)); const a=ASPS.find(x=>Math.abs(sep-x[0])<=3); if(!a) return;
           const tone = a[0]===0? fx[2] : (a[0]===60||a[0]===120)? 1 : -1; const str=(tone>0?1:-1)*(a[0]===60?.5:a[0]===0?1:.8);
           const [gw,gth,gmean,tops]=CITY_TG[g.k];
@@ -4802,7 +4833,7 @@ function cityCompute(key){
   // events check: average level in event years vs other years (honest calibration)
   const evY=new Set(CITY_EV.map(e=>e[0]-543)); const inE=Y.filter(x=>evY.has(x.y)&&x.y<=new Date().getUTCFullYear()), outE=Y.filter(x=>!evY.has(x.y)&&x.y<=new Date().getUTCFullYear());
   const avg=a=>a.reduce((s,x)=>s+x.tot,0)/Math.max(1,a.length);
-  const R={key, C, N0, Y, y0, y1, evIn:inE, evAvg:avg(inE), othAvg:avg(outE), evLow:inE.filter(x=>x.L>=3).length, baseLow:outE.filter(x=>x.L>=3).length/Math.max(1,outE.length)};
+  const R={key, C, N0, Y, y0, y1, pos:POS, evIn:inE, evAvg:avg(inE), othAvg:avg(outE), evLow:inE.filter(x=>x.L>=3).length, baseLow:outE.filter(x=>x.L>=3).length/Math.max(1,outE.length)};
   CITY_CACHE[key]=R; return R;
 }
 function cityTx(t){ const i=t.indexOf("): "); const eff=t.slice(i+3); if(t.includes("จรเรือน")) return eff; const m=/\(([^)]*)\)$/.exec(t.slice(0,i+1)); return `${m?m[1]+": ":""}${eff}`; }
@@ -4813,7 +4844,7 @@ function cityYearHtml(R,x){
   const nowY=new Date().getUTCFullYear(); const evs=CITY_EV.filter(e=>e[0]-543===x.y);
   const g=cityWhy(x,1,3), b=cityWhy(x,-1,3);
   const tops=CITY_TOP.map(([k,n,ic])=>`<span class="nffit"><span style="border-color:${x["L_"+k]<=1?"var(--up)":x["L_"+k]>=3?"var(--down)":"var(--line)"}">${n}: ${LVL_WORD[x["L_"+k]]}</span></span>`).join(" ");
-  return `<h4 style="margin:0 0 4px">${ERA()} ${YR(x.y)} ${x.y===nowY?'<span class="nowtag">ปีนี้</span>':x.y>nowY?'<span class="up" style="font-size:.8rem">อนาคต</span>':""} · <span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span> ${CITY_SUM[x.L]}</h4>
+  return `${evs.length&&CA_ART[evs[0][0]]?`<div class="cydetpic">${caArt(evs[0][0],evs[0][1])}</div>`:""}<h4 style="margin:0 0 4px">${ERA()} ${YR(x.y)} ${x.y===nowY?'<span class="nowtag">ปีนี้</span>':x.y>nowY?'<span class="up" style="font-size:.8rem">อนาคต</span>':""} · <span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span> ${CITY_SUM[x.L]}</h4>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin:4px 0">${tops}</div>
     ${evs.length?`<p>📌 <b>เหตุการณ์จริงปีนี้:</b> ${evs.map(e=>e[1]).join(" · ")}</p>`:""}
     ${g.length?`<p><span class="up">เรื่องที่ส่งเสริม:</span> ${g.map(cityTx).join(" · ")}</p>`:""}
@@ -4839,7 +4870,8 @@ function drawCity(){
       <div class="ovcols"><div><b class="up">ช่วงดีที่จะมาถึง</b><ul>${gSp.map(s=>`<li>${ERA()} ${sp(s)}</li>`).join("")||"<li class='muted'>ไม่มีช่วงเด่นใน 15 ปีข้างหน้า</li>"}</ul></div><div><b class="down">ช่วงที่ต้องระวัง</b><ul>${bSp.map(s=>`<li>${ERA()} ${sp(s)}</li>`).join("")||"<li class='muted'>ไม่มีช่วงหนักชัดเจนใน 15 ปีข้างหน้า</li>"}</ul></div></div></div>`;
     // ---- next 10 years cards
     const cards=next.map(x=>{ const g=cityWhy(x,1,1)[0], b=cityWhy(x,-1,1)[0]; const best=CITY_TOP.map(([k,n])=>({n,L:x["L_"+k]})).sort((a,c)=>a.L-c.L);
-      return `<div class="nfmon lv${x.L}" data-cy="${x.y}" style="cursor:pointer"><div class="nfmh"><b>${ERA()} ${YR(x.y)}</b><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></div><p>${CITY_SUM[x.L]}</p><p><span class="up">เด่น:</span> ${best[0].n}${best[best.length-1].L>=3?` · <span class="down">ระวัง:</span> ${best[best.length-1].n}`:""}</p>${g?`<p><span class="up">+</span> ${cityTx(g)}</p>`:""}${b?`<p><span class="down">−</span> ${cityTx(b)}</p>`:""}</div>`; }).join("");
+      const pk=CITY_TOP.find(t=>t[1]===(x.L>=3?best[best.length-1]:best[0]).n)[0];
+      return `<div class="nfmon lv${x.L}" data-cy="${x.y}" role="button" tabindex="0" style="cursor:pointer"><div class="cypic">${caArt(pk,"")}</div><div class="nfmh"><b>${ERA()} ${YR(x.y)}</b><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></div><p>${CITY_SUM[x.L]}</p><p><span class="up">เด่น:</span> ${best[0].n}${best[best.length-1].L>=3?` · <span class="down">ระวัง:</span> ${best[best.length-1].n}`:""}</p>${g?`<p><span class="up">+</span> ${cityTx(g)}</p>`:""}${b?`<p><span class="down">−</span> ${cityTx(b)}</p>`:""}</div>`; }).join("");
     // ---- timeline SVG
     const W=1000,H=210,pad=30,n=Y.length,bw=(W-pad*2)/n,mid=110,mx=Math.max(...Y.map(x=>Math.abs(x.tot)),.1),amp=80;
     let sv=`<line x1="${pad}" y1="${mid}" x2="${W-pad}" y2="${mid}" stroke="var(--line)"/>`;
@@ -4855,14 +4887,278 @@ function drawCity(){
     const basics=`<p>${esc(C.name)} · ${C.note}</p><p>ลัคนาเมืองราศี<b>${SIGNS[ascS]}</b> (แบบไทย) บ้านเมืองมีลักษณะ${SIGN_TRAIT[ascS]} ดาวเจ้าเมือง (ดาว${nbody(lord).th}) อยู่เรือน ${lp.h} คือเรื่อง${HOUSE_TH[lp.h-1]} เป็นเรื่องที่บ้านเมืองให้น้ำหนักตลอดมา</p>
       <details class="stardet" data-k="city-tbl"${starDetOpen().includes("city-tbl")?" open":""}><summary>ดูข้อมูลดาว</summary><p class="muted">ลัคนา ${fmtDeg(N0.asc)} · ${N0.P.map(p=>`${nbody(p.k).th} ${fmtDeg(p.z)} เรือน ${p.h}`).join(" · ")}</p></details>`;
     const cal=`<p class="note">เทียบกับเหตุการณ์จริง ${R.evIn.length} ปี (จุดสีทองใต้กราฟ): ${R.evLow} ปีตกอยู่ในระดับ "ระวัง" หรือ "หนัก" (${Math.round(R.evLow/Math.max(1,R.evIn.length)*100)}%) เทียบกับปีทั่วไปที่เป็นแบบนี้ ${Math.round(R.baseLow*100)}% ${R.evLow/Math.max(1,R.evIn.length)>R.baseLow+.15?"ปีที่มีเหตุการณ์ใหญ่มีแนวโน้มตรงกับปีที่ดวงเมืองหนักมากกว่าปกติ":"ยังไม่ต่างจากปีทั่วไปชัดเจน ใช้เป็นแนวทางตามตำรา ไม่ใช่การพยากรณ์ที่พิสูจน์ได้"}</p>`;
-    stableScroll(()=>{ box.innerHTML=`<div class="reading">${sumHtml}<div class="rd ntcard ntwide" style="${ntStyle("asc")}">${ntHead("ลักษณะดวงเมือง (พื้นดวง)","asc")}${basics}</div></div>${csHtml(R)}
-      <h3 style="margin:16px 0 4px">10 ปีข้างหน้า</h3><div class="nfmgrid">${cards}</div>
-      <h3 style="margin:16px 0 4px">ไทม์ไลน์ดวงเมือง ${ERA()} ${YR(R.y0)}–${YR(R.y1)}</h3><p class="note" style="margin-top:0">แท่งขึ้น = ดาวจรส่งเสริม · แท่งลง = กดดัน · จุดสีทอง = เหตุการณ์สำคัญในประวัติศาสตร์ · คลิกที่ปีไหนก็ได้เพื่ออ่านปีนั้น</p>
+    stableScroll(()=>{ box.innerHTML=`<div class="reading">${sumHtml}<div class="rd ntcard ntwide" style="${ntStyle("asc")}">${ntHead("ลักษณะดวงเมือง (พื้นดวง)","asc")}${basics}</div></div>${cyNav()}${csHtml(R)}${cyMoreHtml()}
+      <div class="cyhd" id="cy-next"><h3>10 ปีข้างหน้า</h3></div><p class="note" style="margin-top:2px">ภาพคือด้านที่เด่นของปี ถ้าเป็นปีที่ต้องระวังจะเป็นภาพด้านที่ต้องระวังที่สุด</p><div class="nfmgrid">${cards}</div>
+      <div class="cyhd" id="cy-time"><h3>ไทม์ไลน์ดวงเมือง ${ERA()} ${YR(R.y0)}–${YR(R.y1)}</h3></div><p class="note" style="margin-top:0">แท่งขึ้น = ดาวจรส่งเสริม · แท่งลง = กดดัน · จุดสีทอง = เหตุการณ์สำคัญในประวัติศาสตร์ · คลิกที่ปีไหนก็ได้เพื่ออ่านปีนั้น</p>
       <div style="border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px"><svg id="citySvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;cursor:pointer">${sv}</svg></div>
       <div class="nfdaydet" id="cityDet">${cityYearHtml(R,Y.find(x=>x.y===CITY_SEL))}</div>${cal}
-      <h3 style="margin:16px 0 4px">เหตุการณ์สำคัญที่ผ่านมา เทียบกับดวงเมือง</h3><div class="tblwrap"><table class="nftbl"><thead><tr><th>${ERA()}</th><th>เหตุการณ์</th><th>ดวงเมืองปีนั้น</th><th>เรื่องเด่นในดวง</th></tr></thead><tbody>${CITY_EV.filter(e=>e[0]-543>=R.y0&&e[0]-543<=nowY).map(([be,t])=>{ const x=Y.find(q=>q.y===be-543); const b=cityWhy(x,-1,1)[0]||cityWhy(x,1,1)[0]; return `<tr data-cy="${x.y}" style="cursor:pointer"><td class="mono">${YR(x.y)}</td><td>${t}</td><td><span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span></td><td class="muted">${b?cityTx(b):"-"}</td></tr>`; }).join("")}</tbody></table></div>`; csRender(); });
+      <div class="cyhd" id="cy-ev"><h3>เหตุการณ์สำคัญที่ผ่านมา เทียบกับดวงเมือง</h3></div><p class="note" style="margin-top:2px">ป้ายสีคือระดับดวงเมืองของปีนั้น กดที่ภาพเพื่ออ่านดวงเมืองปีนั้นเต็ม ๆ</p><div class="cygrid">${CITY_EV.filter(e=>e[0]-543>=R.y0&&e[0]-543<=nowY).map(([be,t])=>cityEvTile(R,be,t)).join("")}</div>`; csRender(); cyRender(true); });
   }catch(e){ console.error(e); box.innerHTML=`<p class="note">คำนวณไม่สำเร็จ: ${esc(e.message)}</p>`; } },20);
 }
+/* ===== v72 ดวงเมือง: ภาพประกอบเหตุการณ์ + ด้านอื่นของดวงเมือง (Keng: "ทำเป็นรูปประกอบเลย แล้วดวงเมืองดูอะไรได้อีกบ้าง ก็เพิ่มมาเลย") =====
+   caArt(key,label) draws a 320x190 scene. Literal colours only, so screen, snapshot and light/dark match. */
+const CA_SKY={night:["#0b1030","#1f2358","#43306e"],dawn:["#2b2f6b","#c0607a","#ffc27a"],day:["#3f86c9","#8cc3e8","#e6f2f3"],dusk:["#2a1f55","#a3456a","#f2925a"],storm:["#1a2333","#3a4a5e","#6d7f8c"],smoke:["#2a1b26","#6d3a35","#c97a48"],sea:["#0f3b66","#2f7fa8","#a6dbe0"],gold:["#3a2410","#a36a1c","#f6d27a"],green:["#14523f","#4fa072","#dcefc0"],mourn:["#14141f","#33324a","#6e6780"],teal:["#0b2f38","#1b6470","#8fd0c6"]};
+const caP=(d,f,o)=>`<path d="${d}" fill="${f}"${o||""}/>`;
+const caR=(x,y,w,h,f,r,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${r?` rx="${r}"`:""}${o||""}/>`;
+const caC=(x,y,r,f,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"${o||""}/>`;
+const caE=(x,y,a,b,f,o)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${o||""}/>`;
+const caL=(d,s,w,o)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${o||""}/>`;
+const caAt=(x,y,s,g)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;   // motifs stand on y=0
+const caRep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const CA={
+  sun:(x,y,r,c)=>caC(x,y,r*2.4,c||"#ffe9a8",' opacity=".18"')+caC(x,y,r*1.6,c||"#ffe9a8",' opacity=".28"')+caC(x,y,r,c||"#fff1c4"),
+  moon:(x,y,r)=>caC(x,y,r*1.8,"#dfe6ff",' opacity=".14"')+caC(x,y,r,"#eef1fb")+caC(x-r*.3,y-r*.2,r*.18,"#b9c1da")+caC(x+r*.3,y+r*.3,r*.24,"#b9c1da"),
+  cloud:(x,y,s,c,o)=>caAt(x,y,s,`<g fill="${c||"#ffffff"}" opacity="${o||.85}"><ellipse cx="0" cy="0" rx="26" ry="9"/><circle cx="-9" cy="-7" r="9"/><circle cx="6" cy="-10" r="12"/><circle cx="18" cy="-4" r="7"/></g>`),
+  rain:(x0,x1,y0,y1,n,c)=>caRep(n,i=>{ const x=x0+(x1-x0)*((i*.7549)%1), y=y0+(y1-y0)*((i*.5698)%1); return caL(`M${yvN(x)} ${yvN(y)}l-3 10`,c||"#cfe8ff",1.4,' opacity=".7"'); }),
+  hills:(c,y,h)=>caP(`M0 190V${y}Q40 ${y-h} 85 ${y-h*.3}T170 ${y-h*.5}T250 ${y-h*.2}T320 ${y-h*.7}V190Z`,c),
+  ground:(y,c)=>caR(0,y,320,190-y,c),
+  waves:(y,c1,c2)=>caR(0,y,320,190-y,c1)+caRep(3,r=>caL("M-10 "+(y+7+r*11)+caRep(12,()=>"q7 -5 14 0t14 0"),c2,1.6,` opacity="${.7-r*.15}"`)),
+  chedi:(x,y,s,c,c2)=>caAt(x,y,s,caP("M-20 0h40v-5h-4v-5h-4v-5h-24v5h-4v5h-4z",c2||"#b9791c")+caP("M-13 -15q0 -20 13 -24q13 4 13 24z",c||"#f2bd4a")+caR(-5,-44,10,5,c2||"#b9791c")+caP("M-4 -44L0 -82L4 -44Z",c||"#f2bd4a")+caL("M-3 -52h6M-2.5 -59h5M-2 -66h4","#b9791c",1.2)+caP("M-8 -20q1 -12 6 -16q-3 8 -2 16z","#ffffff",' opacity=".35"')),
+  prang:(x,y,s,c)=>caAt(x,y,s,caP("M-18 0h36l-3 -10h-3l-2 -10h-20l-2 10h-3z",c||"#d9c9a4")+caP("M-9 -20q-1 -30 9 -48q10 18 9 48z",c||"#d9c9a4")+caL("M-8 -28h16M-8 -36h16M-7 -44h14M-5 -52h10","#8d7a52",1.3)+caL("M0 -68v-9","#f2bd4a",2)),
+  temple:(x,y,s,c,r)=>caAt(x,y,s,caR(-30,-22,60,22,c||"#f6ecd4")+caRep(5,i=>caR(-27+i*12,-20,4,20,"#d2ab58"))+caR(-6,-17,12,17,"#7a2a1c")+caP("M-40 -20L0 -58L40 -20Z",r||"#c4472e")+caP("M-28 -26L0 -52L28 -26Z","#2e8a5b")+caP("M-14 -25L0 -40L14 -25Z","#f2bd4a")+caL("M-40 -20q-6 -2 -6 -8M40 -20q6 -2 6 -8M0 -58q-1 -6 4 -10","#f2bd4a",2.4)),
+  shrine:(x,y,s)=>caAt(x,y,s,caR(-24,-4,48,4,"#efe4c8")+caR(-17,-26,34,22,"#fdf6e3")+caR(-6,-22,12,18,"#7a2a1c")+caR(-2,-22,4,18,"#f2bd4a")+caP("M-24 -26L0 -40L24 -26Z","#c4472e")+caP("M-7 -37q0 -20 7 -32q7 12 7 32z","#fdf6e3")+caL("M0 -69v-9","#f2bd4a",2)+caL("M-6 -46h12M-5 -53h10","#c9a24a",1)),
+  chatra:(x,y,s,c)=>caAt(x,y,s,caL("M0 0V-84","#d9a93a",2.4)+caRep(7,i=>{ const w=22-i*2.7,h=-30-i*7.4; return caP(`M${-w} ${h}Q0 ${h-13} ${w} ${h}Q0 ${h+4} ${-w} ${h}Z`,c||"#fffaf0")+caL(`M${-w} ${h}Q0 ${h+4} ${w} ${h}`,"#e0ad4c",1.4); })+caP("M-2 -84L0 -96L2 -84Z","#f2bd4a")),
+  demo:(x,y,s,c)=>caAt(x,y,s,caRep(4,i=>{ const X=[-44,-24,24,44][i], h=[62,70,70,62][i], k=X<0?1:-1; return caP(`M${X-5*k} 0L${X-3*k} ${-h}Q${X+7*k} ${-h*.5} ${X+7*k} 0Z`,c||"#f3ead6")+caL(`M${X-1*k} -6L${X} ${-h*.72}`,"#b9a67c",1.2); })+caR(-13,-18,26,18,c||"#f3ead6")+caR(-10,-23,20,5,"#d9c9a4")+caP("M-9 -23q9 -13 18 0z","#c98a2c")+caR(-3,-34,6,7,"#f2bd4a",2)+caR(-60,-3,120,3,"#d9c9a4")),
+  city:(x,y,s,c,lit)=>caAt(x,y,s,[[0,40,16],[18,62,13],[33,34,18],[53,78,12],[67,48,17],[86,58,14],[102,30,18]].map(([a,h,w],j)=>caR(a,-h,w,h,c||"#27325a")+(lit===0?"":caRep(Math.floor(h/10)*2,i=>(i*7+j*3)%4?caR(a+3+(i%2)*(w-9),-h+4+Math.floor(i/2)*9,3,4,lit||"#ffd98a",0,' opacity=".85"'):""))).join("")),
+  house:(x,y,s,r)=>caAt(x,y,s,caR(-13,-15,26,15,"#e9d3a7")+caP("M-18 -14L0 -30L18 -14Z",r||"#a8472e")+caR(-4,-10,8,10,"#6b3d22")),
+  palm:(x,y,s,c)=>caAt(x,y,s,caL("M0 0Q4 -24 -2 -44","#5d4126",3.4)+["M-2 -44q-18 -8 -24 6q12 -6 24 -6","M-2 -44q18 -8 24 6q-12 -6 -24 -6","M-2 -44q-10 -18 -20 -10q12 0 20 10","M-2 -44q10 -18 20 -10q-12 0 -20 10","M-2 -44q-2 14 -10 18q2 -10 10 -18"].map(d=>caP(d,c||"#1f7a4d")).join("")),
+  tree:(x,y,s,c)=>caAt(x,y,s,caR(-2.5,-14,5,14,"#5d4126")+caC(0,-25,14,c||"#2d7a4a")+caC(-9,-19,9,c||"#2d7a4a")+caC(9,-19,9,c||"#2d7a4a")+caC(-3,-29,6,"#ffffff",' opacity=".12"')),
+  crowd:(y,c,n,seed)=>caRep(n||26,i=>{ const x=(i+.5)*320/(n||26)+((i*7+(seed||0))%5-2), h=((i*13+(seed||0))%9); return caC(yvN(x),y-h,5.2,c)+caP(`M${yvN(x-8)} 190V${y-h+12}q0 -7 8 -7t8 7V190Z`,c); }),
+  arms:(y,c,n)=>caRep(n||9,i=>{ const x=20+i*(280/(n||9)); return caL(`M${yvN(x)} ${y+8}l${i%2?5:-4} -20`,c,3.6)+caC(yvN(x+(i%2?5:-4)),y-13,3,c); }),
+  flag:(x,y,s)=>caAt(x,y,s,caL("M0 0V-52","#e6dcc4",2)+["#c8283c","#ffffff","#2b3a86","#ffffff","#c8283c"].map((c,i)=>{ const h=[4,4,8,4,4],o=[0,4,8,16,20][i]; return caP(`M1 ${-52+o}q9 -4 18 0t18 0v${h[i]}q-9 4 -18 0t-18 0z`,c); }).join("")),
+  candle:(x,y,s)=>caAt(x,y,s,caC(0,-29,15,"#ffcf6b",' opacity=".22"')+caR(-3.4,-20,6.8,20,"#fff3d6",1.5)+caP("M0 -38q7 9 0 17q-7 -8 0 -17z","#ffb52e")+caP("M0 -32q3 6 0 10q-3 -4 0 -10z","#fff6cf")),
+  lotus:(x,y,s,c)=>caAt(x,y,s,["M0 0q-24 -2 -22 -16q12 2 22 16","M0 0q24 -2 22 -16q-12 2 -22 16","M0 0q-16 -10 -11 -24q10 7 11 24","M0 0q16 -10 11 -24q-10 7 -11 24","M0 0q-10 -14 0 -30q10 16 0 30"].map((d,i)=>caP(d,i<4?(c||"#f29bbd"):"#ffd3e2")).join("")),
+  dove:(x,y,s,f)=>caAt(x,y,s,`<g transform="scale(${f||1} 1)">`+caP("M-14 2q8 -6 14 -2q-2 -14 8 -18q0 10 -2 17q6 0 9 3l-5 2q-4 6 -13 5q-6 0 -11 -7z","#ffffff")+`</g>`),
+  tank:(x,y,s,c)=>caAt(x,y,s,caR(-34,-13,68,13,"#2b3324",6)+caRep(6,i=>caC(-26+i*10.4,-6,4.2,"#56624a"))+caP("M-31 -13L-24 -23H24L33 -13Z",c||"#59693f")+caP("M-14 -23L-9 -34H11L15 -23Z",c||"#67794a")+caL("M12 -29L46 -34",c||"#67794a",3.6)+caL("M0 -34V-46","#8a9a6c",1.2)),
+  ship:(x,y,s,f,c)=>caAt(x,y,s,`<g transform="scale(${f||1} 1)">`+caP("M-44 -12H46L36 4H-34Z",c||"#33384c")+caR(-22,-22,38,10,"#e8e2d2")+caR(-10,-40,8,18,"#9b4334")+caR(5,-38,8,16,"#9b4334")+caL("M-32 -12V-50M28 -12V-52","#2a2230",2)+caL("M28 -20L46 -24","#1f2230",3)+caC(-6,-47,7,"#d8d8e0",' opacity=".55"')+caC(-16,-54,10,"#d8d8e0",' opacity=".4"')+caC(9,-46,7,"#d8d8e0",' opacity=".5"')+`</g>`),
+  junk:(x,y,s)=>caAt(x,y,s,caP("M-32 -8Q0 2 34 -12L26 6H-24Z","#6e3f22")+caL("M-2 -6V-54M16 -8V-42","#4c2c18",2)+caP("M-2 -52Q-26 -34 -22 -10L-3 -10Z","#f0e0b8")+caP("M16 -40Q32 -28 30 -12L17 -12Z","#e2cd9c")+caL("M-15 -36L-2 -38M-20 -24L-2 -26M21 -30L17 -31","#b89a62",1.2)),
+  boat:(x,y,s,c)=>caAt(x,y,s,caP("M-26 -8Q0 0 26 -8L18 4H-18Z",c||"#7a4a26")+caC(-6,-18,4,"#f1cfa0")+caP("M-11 -6q0 -9 5 -9t5 9z","#e0533b")+caP("M-12 -19L-6 -25L0 -19Z","#e6c67a")+caL("M2 -16L14 6","#d9b57a",2)),
+  plane:(x,y,s,f)=>caAt(x,y,s,`<g transform="scale(${f||1} 1)">`+caP("M-20 0q20 -7 36 0q-14 6 -36 0z","#3a4058")+caP("M-4 0L-14 12H-6L8 1Z","#2a2f44")+caP("M-20 -1L-25 -9H-19L-13 -1Z","#2a2f44")+`</g>`),
+  elephant:(x,y,s,f,c)=>caAt(x,y,s,`<g transform="scale(${f||1} 1)">`+caE(0,-24,23,15,c||"#7b8096")+caR(-19,-18,9,18,c||"#7b8096",3)+caR(-6,-16,8,16,"#6a6f85",3)+caR(9,-18,9,18,c||"#7b8096",3)+caC(24,-32,12,c||"#7b8096")+caL("M33 -29q9 8 4 22q-2 5 3 6",c||"#7b8096",6)+caP("M17 -42q-13 4 -8 20q10 2 14 -8z","#6a6f85")+caL("M31 -22q7 3 11 -2","#fff8e4",2.6)+caC(28,-35,1.4,"#1b1d2a")+caR(-14,-41,26,5,"#c4283c",2)+caP("M-11 -41L-8 -52H7L10 -41Z","#f2bd4a")+`</g>`),
+  swords:(x,y,s)=>caAt(x,y,s,caL("M-22 0Q-4 -22 20 -40","#eef2fa",3.6)+caL("M22 0Q4 -22 -20 -40","#eef2fa",3.6)+caL("M-28 5l8 -7M28 5l-8 -7","#b9791c",5)),
+  fire:(x,y,s)=>caAt(x,y,s,caP("M0 0q-17 -4 -13 -20q3 -8 7 -10q-1 7 3 9q0 -16 9 -24q-1 11 6 19q9 12 -2 23q-4 3 -10 3z","#f0642c")+caP("M1 -1q-9 -3 -6 -12q4 -3 4 -8q9 7 8 13q-1 6 -6 7z","#ffd257")),
+  smoke:(x,y,s,c)=>caAt(x,y,s,`<g fill="${c||"#2b2730"}">`+[[0,0,12,.6],[8,-16,15,.5],[-3,-32,18,.42],[13,-50,22,.32],[0,-72,26,.22]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" opacity="${a[3]}"/>`).join("")+`</g>`),
+  coin:(x,y,r)=>caC(x,y,r,"#d99a22")+caC(x,y,r*.8,"#ffd66b")+`<text x="${x}" y="${y+r*.42}" text-anchor="middle" font-size="${yvN(r*1.15)}" font-weight="700" fill="#9a6a12" ${YV_F}>฿</text>`,
+  coins:(x,y,s,n)=>caAt(x,y,s,caRep(n||4,i=>caE(0,-3-i*6,14,5,"#a8741a")+caE(0,-5-i*6,14,5,"#ffd66b"))),
+  note:(x,y,r,s)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s||1})">${caR(-17,-9,34,18,"#9fd0b0",2)}${caR(-14,-6,28,12,"#d9f0de",1)}${caC(0,0,4.6,"#5a9f78")}</g>`,
+  graph:(d,c)=>caL(d,"#0b1030",7,' opacity=".35"')+caL(d,c,4),
+  pot:(x,y,s)=>caAt(x,y,s,caE(0,-30,31,8,"#a9b2c2")+caP("M-31 -30Q-30 0 0 0T31 -30Z","#8792a6")+caE(0,-30,26,6,"#e8562a")+caL("M-31 -26q-9 2 -7 9M31 -26q9 2 7 9","#8792a6",4)+caL("M-10 -33q9 -15 18 -5q3 8 -6 8","#ff9a6e",6)+caL("M8 -37l8 -8M8 -38l3 -10","#ff9a6e",1.6)+caE(-16,-31,5,2.4,"#4fa04a")+caE(14,-29,4,2,"#ffd9b0")+caL("M-14 -44q-6 -8 0 -15M2 -52q-6 -8 0 -15M17 -46q-6 -8 0 -15","#ffffff",2.4,' opacity=".6"')),
+  scroll:(x,y,s)=>caAt(x,y,s,caR(-22,-46,44,46,"#fbf0d2",2)+caR(-27,-51,54,8,"#d9b878",4)+caR(-27,-3,54,8,"#d9b878",4)+caL("M-15 -36h30M-15 -29h30M-15 -22h22M-15 -15h26","#8c7650",1.8)+caC(13,-9,5,"#c4283c")),
+  tray:(x,y,s)=>caAt(x,y,s,caP("M-13 0H13L7 -10H-7Z","#c98a2c")+caP("M-26 -24H26L15 -10H-15Z","#f2bd4a")+caP("M-36 -24H36L30 -30H-30Z","#d99a22")+caR(-20,-40,40,10,"#fbf0d2",2)+caL("M-20 -35h40","#c4283c",2.4)),
+  virus:(x,y,r,c)=>caRep(10,i=>{ const a=i*Math.PI/5; return caL(`M${yvN(x+Math.cos(a)*r)} ${yvN(y+Math.sin(a)*r)}L${yvN(x+Math.cos(a)*r*1.38)} ${yvN(y+Math.sin(a)*r*1.38)}`,c||"#e0533b",r*.12)+caC(yvN(x+Math.cos(a)*r*1.45),yvN(y+Math.sin(a)*r*1.45),yvN(r*.14),c||"#e0533b"); })+caC(x,y,r,c||"#e0533b")+caC(x-r*.3,y-r*.3,r*.22,"#ffffff",' opacity=".35"')+caC(x+r*.3,y+r*.15,r*.16,"#7a1c12",' opacity=".6"')+caC(x-r*.2,y+r*.4,r*.12,"#7a1c12",' opacity=".6"'),
+  mask:(x,y,s)=>caAt(x,y,s,caC(0,-26,24,"#f1cfa0")+caP("M-24 -30q0 -24 24 -24t24 24q-10 -10 -24 -10t-24 10z","#2b2233")+caC(-9,-29,2.2,"#2b2233")+caC(9,-29,2.2,"#2b2233")+caP("M-20 -23Q0 -29 20 -23L16 -8Q0 1 -16 -8Z","#e8f6fb")+caL("M-20 -23l-4 -4M20 -23l4 -4M-13 -17h26M-12 -12h24","#8fc3d6",1.4)+caP("M-24 24q0 -24 24 -24t24 24z","#3f86c9")),
+  train:(x,y,s)=>caAt(x,y,s,caR(-60,-24,120,20,"#eef2fa",7)+caR(-60,-13,120,4,"#c8283c")+caRep(8,i=>caR(-52+i*13,-21,9,7,"#3f86c9",1.5))+caR(-74,-4,148,5,"#8d97ad")+caR(-44,1,7,26,"#8d97ad")+caR(36,1,7,26,"#8d97ad")),
+  rice:(x,y,s)=>caAt(x,y,s,caL("M0 0Q-2 -18 3 -32M0 0Q-8 -14 -13 -24M0 0Q8 -14 14 -22","#5f9a3a",2)+[[4,-34],[7,-31],[9,-27],[-15,-25],[-17,-21],[16,-22],[18,-18]].map(a=>caE(a[0],a[1],2,3.6,"#f2c94a")).join("")),
+  book:(x,y,s)=>caAt(x,y,s,caP("M0 -4Q-16 -14 -34 -8V-34Q-16 -40 0 -30Q16 -40 34 -34V-8Q16 -14 0 -4Z","#fbf0d2")+caL("M0 -4V-30M-28 -28q12 -4 22 1M-28 -21q12 -4 22 1M28 -28q-12 -4 -22 1M28 -21q-12 -4 -22 1","#a08a5c",1.6)),
+  scale:(x,y,s)=>caAt(x,y,s,caL("M0 0V-54M-30 -46H30M-12 0H12","#f2bd4a",3.4)+caL("M-30 -46l-10 22M-30 -46l10 22M30 -46l-10 22M30 -46l10 22","#f2bd4a",1.3)+caP("M-42 -24H-18Q-20 -14 -30 -14T-42 -24Z","#d99a22")+caP("M18 -24H42Q40 -14 30 -14T18 -24Z","#d99a22")+caC(0,-56,4,"#ffd66b")),
+  globe:(x,y,r)=>caC(x,y,r,"#2f7fc4")+caP(`M${x-r*.7} ${y-r*.3}q${r*.5} -${r*.6} ${r*.8} -${r*.1}q-${r*.1} ${r*.5} -${r*.5} ${r*.6}z`,"#5fb36a")+caP(`M${x+r*.2} ${y+r*.1}q${r*.5} -${r*.3} ${r*.6} ${r*.1}q-${r*.2} ${r*.5} -${r*.5} ${r*.4}z`,"#5fb36a")+caL(`M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}`,"#ffffff",.8,' opacity=".4"')+`<ellipse cx="${x}" cy="${y}" rx="${r*.5}" ry="${r}" fill="none" stroke="#ffffff" stroke-width=".8" opacity=".4"/>`,
+  hosp:(x,y,s)=>caAt(x,y,s,caR(-34,-46,68,46,"#eef6fa",3)+caRep(8,i=>caR(-28+(i%4)*16,-26+Math.floor(i/4)*13,8,8,"#8cc3e8",1))+caR(-10,-64,20,20,"#ffffff",3)+caR(-2.4,-61,4.8,14,"#e0533b")+caR(-7,-56.4,14,4.8,"#e0533b")),
+  parl:(x,y,s)=>caAt(x,y,s,caR(-56,-20,112,20,"#f3ead6")+caRep(11,i=>caR(-52+i*10,-17,4,17,"#cdbb8f"))+caR(-26,-34,52,14,"#e6d8b4")+caRep(5,i=>caR(-20+i*9.5,-31,4,11,"#a8925c"))+caP("M-20 -34Q0 -58 20 -34Z","#f2bd4a")+caP("M-3 -50L0 -74L3 -50Z","#f2bd4a")+caR(-60,-2,120,4,"#d9c9a4")),
+  naga:(x,y,s,c)=>caAt(x,y,s,caL("M-26 0q2 -13 13 -10t12 -2t9 -14",c||"#2e9a6a",7)+caP("M2 -23q2 -13 13 -13q8 1 9 8l-8 4q-6 5 -14 1z",c||"#2e9a6a")+caP("M8 -35q0 -9 7 -13q-1 7 4 13z","#f2bd4a")+caC(16,-31,1.7,"#ffffff")+caL("M24 -28q5 1 6 4","#e0533b",1.6)+caL("M-22 -4q4 -5 9 -4M-4 -10q6 0 9 -5","#a9ecc6",1.6)),
+  crack:(d)=>caL(d,"#140d0a",6)+caL(d,"#f0642c",1.6),
+  tv:(x,y,s)=>caAt(x,y,s,caR(-34,-50,68,46,"#20263c",5)+caR(-29,-45,58,36,"#5a78a8",2)+caRep(6,i=>caR(-29+i*9.67,-45,9.7,24,["#e8e8e8","#e6c93a","#3ac4c4","#4bb04b","#c44bb0","#c83c3c"][i]))+caR(-29,-21,58,12,"#1b2136")+caL("M-14 -4l-6 6M14 -4l6 6","#20263c",4)),
+  sandbag:(x,y,s)=>caAt(x,y,s,[[0,0],[17,0],[34,0],[51,0],[8,-9],[25,-9],[42,-9],[17,-18],[34,-18]].map(a=>caE(a[0],a[1]-4,9.6,5.2,"#d2b487",' stroke="#8f7347" stroke-width="1"')).join("")),
+  gear:(x,y,r,c)=>caRep(8,i=>`<rect x="${yvN(x-r*.18)}" y="${yvN(y-r*1.25)}" width="${yvN(r*.36)}" height="${yvN(r*.5)}" fill="${c}" transform="rotate(${i*45} ${x} ${y})"/>`)+caC(x,y,r,c)+caC(x,y,r*.42,"#1b2136"),
+  bolt:(x,y,s)=>caAt(x,y,s,caP("M4 0L-10 24H-1L-7 46L13 16H3L12 0Z","#ffe27a")),
+  star4:(x,y,r,c)=>yvStar(x,y,r,c||"#fff1c4",.95)
+};
+const CA_ART={
+  // --- events -------------------------------------------------------------
+  2325:["dawn",0,()=>CA.sun(232,96,19)+CA.cloud(60,42,.9,"#ffe0c0",.6)+CA.hills("#7a4a68",132,14)+CA.temple(82,146,.95)+CA.chedi(142,146,.95)+CA.prang(272,146,.85,"#c99a86")+CA.ground(146,"#5b3b3a")+CA.shrine(200,150,.98)+CA.waves(156,"#d98a6a","#ffe3b8")+CA.boat(60,176,.8)+CA.boat(268,180,.7)],
+  2328:["dusk",0,()=>CA.sun(160,82,24,"#ffd08a")+CA.hills("#4a2447",128,34)+CA.hills("#33183a",146,20)+CA.swords(160,104,1.2)+CA.ground(156,"#22112a")+CA.elephant(70,166,1.12,1,"#6d7086")+CA.elephant(250,166,1.12,-1,"#54506a")+caRep(5,i=>caAt(124+i*18,166,.8,caL("M0 0V-34","#d9b57a",2)+caP("M1 -34h13l-4 5l4 5h-13z",i<3?"#c4283c":"#e6b93a")))+CA.fire(18,170,.6)+CA.fire(304,170,.6)],
+  2398:["day",0,()=>CA.sun(268,38,14)+CA.cloud(70,38,1,"#ffffff",.9)+CA.hills("#6fa7a0",122,10)+CA.prang(38,130,.75,"#e6d8b4")+CA.chedi(76,130,.6)+CA.waves(128,"#2f7fa8","#cdeef2")+CA.ship(206,146,1.05,-1)+CA.junk(66,158,.9)+CA.scroll(140,172,.86)],
+  2411:["gold",0,()=>caRep(14,i=>`<path d="M160 104L${yvN(160+Math.cos(i*Math.PI/7)*240)} ${yvN(104+Math.sin(i*Math.PI/7)*240)}L${yvN(160+Math.cos(i*Math.PI/7+.2)*240)} ${yvN(104+Math.sin(i*Math.PI/7+.2)*240)}Z" fill="#fff1c4" opacity=".16"/>`)+CA.temple(66,156,.95)+CA.chedi(256,156,1)+CA.ground(156,"#6e4416")+CA.chatra(160,160,1.42)+CA.lotus(118,176,.8)+CA.lotus(202,176,.8)+CA.lotus(160,182,.9)],
+  2436:["storm",0,()=>CA.cloud(70,34,1.3,"#8fa0b0",.7)+CA.cloud(236,28,1.5,"#8fa0b0",.6)+CA.waves(126,"#2c4a5e","#9fc0cc")+CA.ship(196,140,1.02,-1,"#2a3044")+CA.ship(268,132,.66,-1,"#39405a")+caP("M0 190V130H44V122H52V130H62V122H70V130H82V190Z","#7a6a52")+caL("M66 140L98 132","#1f2230",7)+CA.smoke(108,130,.42,"#f0ece4")+caC(128,122,2.4,"#1f2230")+CA.flag(26,132,.0001)+caL("M150 168q6 -24 10 0M232 172q6 -18 10 0","#e6f4f8",2.4)],
+  2475:["dawn",0,()=>CA.sun(160,108,30,"#ffe0a0")+CA.temple(56,150,.8,"#e9d3c0","#8a3a3a")+CA.city(214,150,.72,"#5b3a5c",0)+CA.ground(150,"#4a2f4a")+CA.tray(160,150,1.42)+CA.crowd(178,"#241a36",24,3)+CA.star4(160,66,10,"#fff1c4")],
+  2484:["storm",0,()=>CA.cloud(240,34,1.4,"#8fa0b0",.55)+CA.plane(70,38,1.1)+CA.plane(128,54,.8)+CA.plane(40,68,.7)+CA.waves(110,"#335a70","#a8c8d2")+CA.ship(250,122,.7,-1,"#2a3044")+CA.ship(176,116,.5,-1,"#39405a")+caP("M0 190V156Q90 138 200 158T320 168V190Z","#c9ad7a")+CA.palm(36,166,1.2,"#23533c")+CA.palm(66,170,.9,"#23533c")+caRep(4,i=>caAt(140+i*36,160+i*4,.9,caP("M-15 -10H15L11 3H-11Z","#4a4f40")+caRep(3,j=>caC(-7+j*7,-14,3.4,"#2f3428"))))],
+  2489:["mourn",1,()=>caP("M0 190V80Q160 150 320 80V190Z","#ffcf8a",' opacity=".16"')+CA.temple(62,152,.85,"#8c86a0","#4a4560")+CA.chedi(264,152,.95,"#b7a06a","#7d6a40")+CA.ground(152,"#1d1b2c")+CA.chatra(160,156,1.3)+caRep(9,i=>i===4?"":CA.candle(24+i*34,180,.62))+CA.lotus(160,182,.85)],
+  2516:["day",0,()=>CA.cloud(48,36,.9,"#ffffff",.9)+CA.cloud(268,46,.8,"#ffffff",.8)+CA.ground(142,"#b9a67c")+CA.demo(160,142,1.25)+CA.flag(52,160,1.15)+CA.flag(246,160,1.15)+CA.crowd(158,"#3b4a72",22,1)+CA.arms(162,"#2a3558",9)+CA.crowd(176,"#232c4c",20,4)],
+  2519:["mourn",1,()=>CA.moon(262,40,14)+CA.tree(40,154,1.9,"#26303a")+CA.tree(286,154,1.6,"#26303a")+caR(110,112,100,42,"#4a4866")+caP("M100 112L160 74L220 112Z","#3a3852")+caR(153,60,14,30,"#4a4866")+caP("M153 60L160 38L167 60Z","#b7a06a")+CA.ground(154,"#191826")+CA.dove(100,66,1,1)+CA.dove(206,50,.8,-1)+caRep(7,i=>CA.candle(76+i*28,172,.62))+CA.lotus(48,182,.8,"#e8e4f0")+CA.lotus(272,182,.8,"#e8e4f0")],
+  2535:["night",1,()=>CA.moon(48,36,11)+CA.city(196,142,1,"#1c2348")+CA.smoke(284,128,.8)+CA.ground(142,"#2a2546")+CA.demo(136,142,1.15,"#e6cfa0")+CA.fire(284,150,.8)+caRep(4,i=>caAt(222+i*17,156,.8,caL("M-8 0L8 -16M8 0L-8 -16M-14 -8H14","#c9c2d8",2.4)))+CA.crowd(166,"#171632",22,2)+CA.arms(170,"#171632",7)+CA.crowd(180,"#0d0d22",20,5)],
+  2540:["dusk",0,()=>CA.city(6,136,1,"#3a2450")+CA.city(200,136,1.05,"#3a2450")+CA.ground(136,"#2a1838")+CA.graph("M14 44L56 38L92 58L122 50L158 92L190 84L240 142L296 158","#ff5a62")+caP("M306 164L286 164L298 146Z","#ff5a62")+CA.note(204,46,-18,.95)+CA.note(262,68,24,.85)+CA.note(236,104,-8,.7)+CA.pot(84,184,1.12)+CA.coin(166,170,9)+CA.coin(186,176,7)],
+  2547:["sea",0,()=>CA.sun(270,34,12)+caP("M0 190V70Q28 28 82 34Q132 42 134 78Q116 62 98 74Q84 88 104 116Q150 160 320 158V190Z","#1f6f9c")+caP("M0 190V104Q34 62 74 74Q88 116 128 142Q200 168 320 168V190Z","#2f95bd")+caL("M4 72Q30 32 82 36Q128 44 134 78Q118 62 100 74","#ffffff",6)+caL("M20 100Q38 74 62 78M40 128Q60 116 84 130","#d6f3f6",3)+caRep(12,i=>caC(96+(i*17)%52,30+(i*11)%34,1.6+(i%3),"#ffffff",' opacity=".85"'))+CA.palm(226,164,1.25)+CA.palm(284,166,1)+CA.house(256,166,.95)+CA.boat(182,162,.7)],
+  2549:["night",1,()=>CA.moon(270,34,12)+CA.parl(160,140,1.35)+CA.ground(140,"#22284a")+CA.tank(92,172,1.15)+CA.tank(238,172,1.15)+caL("M66 142q18 9 34 -1M212 142q18 9 34 -1","#ffd84a",3)+caRep(3,i=>caC(120+i*5,136-i,2.6,["#f29bbd","#ffffff","#ffd84a"][i]))+CA.lotus(160,182,.75)],
+  2553:["smoke",0,()=>CA.city(10,142,1.15,"#3a2230","#ff9a5a")+CA.city(180,142,1.1,"#3a2230","#ff9a5a")+CA.smoke(222,118,1.05,"#1d161c")+CA.smoke(84,124,.8,"#1d161c")+CA.ground(142,"#2f1c24")+CA.fire(222,146,1)+CA.fire(84,146,.7)+caRep(11,i=>caE(30+i*26,157-(i%2)*7,13,7,"#17131a",' stroke="#54464e" stroke-width="2"'))+CA.crowd(176,"#1c0f18",22,3)+caRep(5,i=>caL(`M${40+i*58} 176v-32`,"#d9b57a",1.6)+caP(`M${41+i*58} 144h15v10h-15z`,"#d8363f"))],
+  2554:["storm",0,()=>CA.cloud(66,28,1.5,"#97a6b4",.85)+CA.cloud(180,22,1.6,"#8696a6",.8)+CA.cloud(276,34,1.2,"#97a6b4",.8)+CA.rain(0,320,36,118,46)+CA.city(196,146,.95,"#33475e")+CA.house(64,150,1.7)+CA.house(136,148,1.3,"#3f7a8c")+CA.waves(132,"#8a7350","#d2bc92")+caP("M206 142q4 -13 16 -13h18q10 0 16 13z","#c8283c")+caR(222,132,15,7,"#bfe0ea",1)+CA.boat(110,172,1.15,"#3f86c9")+CA.sandbag(238,184,.95)],
+  2557:["night",1,()=>CA.moon(160,46,22)+caL("M160 46V31M160 46l10 6","#5a6488",2.6)+CA.city(4,142,1,"#1a2146",0)+CA.city(206,142,1,"#1a2146",0)+CA.ground(142,"#20264a")+CA.tv(160,152,1.15)+CA.tank(62,176,1.05)+CA.tank(258,176,1.05)],
+  2559:["mourn",1,()=>caP("M0 190V96Q160 160 320 96V190Z","#ffcf6b",' opacity=".2"')+CA.temple(56,146,.85,"#c9a86a","#7a5a2a")+CA.chedi(112,146,.8)+CA.prang(262,146,.9,"#b7a06a")+CA.ground(146,"#191722")+CA.chatra(178,150,1.25)+caRep(16,i=>caE(16+(i*53)%300,20+(i*37)%104,3,1.8,"#ffd84a",` transform="rotate(${i*40} ${16+(i*53)%300} ${20+(i*37)%104})" opacity=".9"`))+CA.crowd(174,"#0c0b13",24,2)+caRep(12,i=>CA.candle(16+i*26,170-(i%2)*4,.42))],
+  2563:["teal",0,()=>CA.city(0,150,1.1,"#134852",0)+CA.city(206,150,1.05,"#134852",0)+CA.ground(150,"#0d363e")+CA.mask(160,164,1.75)+CA.virus(54,56,17)+CA.virus(268,48,21,"#d9484e")+CA.virus(232,106,10,"#f07a4a")+CA.virus(86,108,9,"#f07a4a")+CA.virus(110,30,7,"#f07a4a")],
+  // --- the 12 houses ------------------------------------------------------
+  h1:["dawn",0,()=>CA.sun(160,92,26)+CA.city(4,150,.95,"#5b3a6a")+CA.city(206,150,.98,"#5b3a6a")+CA.ground(150,"#4a2f4a")+CA.temple(104,154,.95)+CA.chedi(214,154,.95)+CA.shrine(160,158,1.1)+CA.waves(162,"#c9785e","#ffe3b8")],
+  h2:["gold",0,()=>CA.city(200,148,1,"#7a4e14","#fff1c4")+CA.ground(148,"#5c390e")+CA.coins(70,170,1.35,8)+CA.coins(112,174,1.35,5)+CA.coins(34,176,1.2,4)+CA.graph("M126 142L160 118L186 126L228 84L280 50","#4fd39b")+caP("M290 42L270 48L284 62Z","#4fd39b")+CA.coin(168,58,15)+CA.note(84,48,-12,1)],
+  h3:["day",0,()=>CA.cloud(70,36,1,"#ffffff",.9)+CA.plane(230,40,1.4)+CA.city(8,136,.95,"#6d93b8","#ffffff")+CA.city(206,136,.9,"#6d93b8","#ffffff")+CA.ground(136,"#7fae7a")+CA.train(160,136,1.2)+caP("M96 190L140 166H190L240 190Z","#4b5366")+caL("M165 170V174M166 179V186","#ffd66b",2.4)+caL("M286 136V86M276 136L286 92L296 136","#4b5366",2)+caL("M278 84q8 -9 16 0M272 78q14 -15 28 0","#e0533b",2)],
+  h4:["green",0,()=>CA.sun(58,40,14)+CA.hills("#3a7d58",116,28)+CA.ground(124,"#8dbb55")+caRep(4,i=>caL(`M0 ${134+i*15}Q160 ${126+i*15} 320 ${136+i*15}`,"#6b9a3e",2))+CA.house(236,132,1.35)+CA.tree(284,136,1.3)+caRep(8,i=>CA.rice(22+i*40,182-(i%2)*10,.95))+CA.elephant(118,140,.62,-1,"#5d6072")],
+  h5:["dusk",1,()=>caRep(5,i=>caP(`M${60+i*50} 0L${20+i*60} 190H${66+i*60}Z`,["#ff7f9a","#ffd66b","#8f94ff","#5fd0c0","#ff9a5a"][i],' opacity=".18"'))+CA.graph("M12 118L60 96L96 108L150 62L196 80L262 34L306 26","#ffd66b")+CA.ground(150,"#2a1838")+caR(118,134,84,16,"#6a3a7a",3)+caC(160,100,8,"#f1cfa0")+caP("M146 134q0 -25 14 -25t14 25z","#ffd66b")+caL("M172 116l12 -10","#f1cfa0",4)+CA.crowd(174,"#160c24",22,1)+CA.arms(178,"#160c24",9)],
+  h6:["teal",0,()=>CA.cloud(56,34,.9,"#ffffff",.6)+CA.ground(152,"#10434c")+CA.hosp(212,152,1.45)+CA.gear(76,82,25,"#f2bd4a")+CA.gear(118,114,16,"#e0913a")+caRep(3,i=>caAt(48+i*36,174,1.15,caC(0,-24,6,"#f1cfa0")+caP("M-8 -25q0 -9 8 -9t8 9z",["#ffd66b","#ffffff","#e0533b"][i])+caP("M-10 0q0 -17 10 -17t10 17z",["#3f86c9","#e8f6fb","#4fa072"][i])))],
+  h7:["sea",0,()=>CA.globe(160,82,50)+caL("M92 104Q160 16 236 70","#ffd66b",2,' stroke-dasharray="4 5"')+CA.plane(236,68,.9)+CA.ground(150,"#173f5c")+CA.flag(56,166,1.4)+caAt(262,166,1.4,caL("M0 0V-52","#e6dcc4",2)+caP("M-1 -52q-9 -4 -18 0t-18 0v24q9 4 18 0t18 0z","#58bcd8"))+caL("M106 172L148 158","#3f5fa8",15)+caL("M214 172L172 158","#8a4f3a",15)+caL("M146 159L166 164M174 159L156 165","#f1cfa0",11)],
+  h8:["storm",0,()=>CA.city(6,144,1,"#232c3c",0)+CA.city(206,144,1,"#232c3c",0)+CA.ground(144,"#1a2230")+CA.bolt(256,20,1.1)+CA.bolt(52,26,.8)+CA.graph("M10 50L70 62L110 54L170 100L214 94L300 140","#ff5a62")+caC(160,146,29,"#1d2232")+caC(152,136,5,"#ffffff",' opacity=".25"')+`<text x="160" y="155" text-anchor="middle" font-size="22" font-weight="700" fill="#ffd66b" ${YV_F}>หนี้</text>`+caL("M184 128q12 -6 16 -16","#8d97ad",5)+CA.crack("M40 190L66 172L58 162L88 150M240 190L252 174L272 170L282 152")],
+  h9:["gold",0,()=>CA.sun(160,56,22)+CA.temple(76,152,1.15)+CA.chedi(250,152,1.15)+CA.ground(152,"#6e4416")+CA.scale(160,136,1.05)+CA.book(160,184,1.2)],
+  h10:["dusk",0,()=>CA.sun(160,70,30,"#ffcf8a")+CA.parl(160,148,1.75)+CA.ground(148,"#3a2140")+CA.flag(42,168,1.45)+CA.flag(240,168,1.45)+CA.crowd(182,"#1f1230",24,2)],
+  h11:["night",1,()=>caP("M160 0L20 190H300Z","#ffd98a",' opacity=".1"')+CA.parl(160,86,.95)+caRep(3,r=>caRep(7+r*2,i=>{ const n=7+r*2, a=Math.PI*(.12+.76*i/(n-1)), R=60+r*32; const x=160+Math.cos(a)*R*1.12, y=92+Math.sin(a)*R*.72; return caC(yvN(x),yvN(y-7),4.6,"#f1cfa0")+caP(`M${yvN(x-7)} ${yvN(y+6)}q0 -9 7 -9t7 9z`,["#3f5fa8","#c8283c","#e0913a","#4fa072"][(i*3+r)%4]); }))+caR(140,104,40,17,"#7a4a26",3)],
+  h12:["night",1,()=>CA.moon(262,40,15)+CA.city(8,142,.95,"#141a38",0)+CA.ground(142,"#12162e")+caP("M112 190Q108 92 160 84Q212 92 208 190Z","#0a0d1e")+caP("M130 118Q132 78 160 74Q188 78 190 118Q160 138 130 118Z","#0a0d1e")+caE(149,110,5,3,"#ff6b74")+caE(171,110,5,3,"#ff6b74")+caL("M224 128V112a12 12 0 0 1 24 0V128","#c9c2d8",5)+caR(216,126,40,30,"#f2bd4a",4)+caC(236,138,4,"#6e4416")+caR(234.4,138,3.2,9,"#6e4416")+caRep(6,i=>`<text x="${30+i*13}" y="${40+(i*23)%60}" font-size="13" fill="#6fe0a8" opacity=".6" font-family="monospace">${"0110".charAt(i%4)}</text>`)],
+  // --- elements -----------------------------------------------------------
+  flood:["storm",0,()=>CA.cloud(80,30,1.6,"#97a6b4",.85)+CA.cloud(220,26,1.7,"#8696a6",.85)+CA.rain(0,320,40,120,50)+CA.palm(276,152,1.2,"#2c5a44")+CA.house(120,146,2)+CA.house(206,144,1.4,"#3f7a8c")+CA.waves(128,"#3f7f9c","#cfeef4")+CA.boat(66,170,1.2)],
+  dry:["smoke",0,()=>CA.sun(236,46,24,"#ffd98a")+CA.hills("#7a3f2c",128,30)+CA.ground(138,"#b9824a")+caL("M0 160L46 152L70 166L122 154L160 170L214 156L262 172L320 160M46 152L36 138M122 154L134 138M214 156L206 138M70 166L62 190M160 170L170 190M262 172L254 190","#6b4322",2.4)+caAt(78,150,1.5,caL("M0 0V-34M0 -18L-14 -32M0 -24L13 -38M-8 -26l-9 -1M7 -31l8 1","#4a2c1a",4))+CA.fire(166,140,.9)+CA.fire(194,142,1.25)+CA.fire(222,140,.8)+CA.smoke(196,96,.7,"#3a2a28")],
+  wind:["storm",0,()=>CA.cloud(100,32,1.7,"#5f7080",.95)+CA.cloud(230,34,1.6,"#6d7f8c",.95)+CA.bolt(210,44,1.2)+caL("M20 82H150a14 14 0 1 0 -14 -14M10 100H200a13 13 0 1 1 -13 13M40 118H128a10 10 0 1 1 -10 10","#e6f0f5",3.4,' opacity=".85"')+CA.ground(156,"#3a4a44")+`<g transform="rotate(16 262 158)">${CA.palm(262,158,1.5,"#2c6a4a")}</g>`+CA.house(88,160,1.3)+caP("M142 144l14 -7l4 9z","#a8472e")+caP("M174 130l10 3l-6 7z","#a8472e")],
+  quake:["dusk",0,()=>`<g transform="rotate(-7 60 140)">${CA.city(4,142,.95,"#4a2c50")}</g><g transform="rotate(6 262 140)">${CA.city(200,142,1,"#4a2c50")}</g>`+CA.hills("#3a2140",146,10)+CA.ground(146,"#5b3b2a")+CA.crack("M160 146L150 158L170 166L154 178L164 190M170 166L206 172L226 186M150 158L112 164L88 180")+caL("M118 40L134 26L142 58L152 14L164 66L172 30L182 44H206","#ffd66b",3)+caP("M196 142l12 -9l10 9z","#8d7a72")+caP("M100 144l9 -7l9 7z","#8d7a72")],
+  germ:["teal",0,()=>CA.ground(152,"#10434c")+CA.hosp(160,152,1.55)+CA.virus(54,64,21)+CA.virus(270,58,17,"#f07a4a")+CA.virus(250,122,10)+CA.virus(82,122,9,"#f07a4a")+CA.virus(112,30,7,"#f07a4a")],
+  // --- eclipses -----------------------------------------------------------
+  esun:["night",1,()=>caC(160,74,62,"#ffe9b0",' opacity=".12"')+caC(160,74,50,"#ffe9b0",' opacity=".22"')+caRep(18,i=>`<path d="M160 74L${yvN(160+Math.cos(i*.349)*(66+(i%3)*12))} ${yvN(74+Math.sin(i*.349)*(66+(i%3)*12))}L${yvN(160+Math.cos(i*.349+.16)*40)} ${yvN(74+Math.sin(i*.349+.16)*40)}Z" fill="#fff1c4" opacity=".28"/>`)+caC(160,74,37,"#fff6d8")+caC(160,74,34.5,"#070a1c")+caC(187,50,5,"#ffffff")+CA.temple(66,170,.8,"#2a2c50","#1c1e3c")+CA.chedi(258,170,.85,"#2a2c50","#1c1e3c")+CA.ground(168,"#0a0c1e")],
+  emoon:["night",1,()=>caC(160,74,60,"#e0533b",' opacity=".14"')+caC(160,74,38,"#b8432c")+caC(149,62,9,"#8a2c1c",' opacity=".7"')+caC(174,84,12,"#8a2c1c",' opacity=".6"')+caC(168,54,5,"#8a2c1c",' opacity=".6"')+caP("M160 36a38 38 0 0 1 36 26a46 46 0 0 0 -36 -26z","#ffd9b0",' opacity=".8"')+CA.temple(66,170,.8,"#2a2c50","#1c1e3c")+CA.chedi(258,170,.85,"#2a2c50","#1c1e3c")+CA.ground(168,"#0a0c1e")]
+};
+const caNightTown=()=>CA.temple(66,170,.8,"#2a2c50","#1c1e3c")+CA.chedi(258,170,.85,"#2a2c50","#1c1e3c")+CA.ground(168,"#0a0c1e");
+CA_ART.ering=["dusk",0,()=>caC(160,74,60,"#ffd08a",' opacity=".2"')+caC(160,74,40,"#ffb52e")+caC(160,74,38,"#ffe9a8")+caC(160,74,30,"#1a1230")+caNightTown()];
+CA_ART.espart=["dusk",0,()=>caC(160,74,60,"#ffd08a",' opacity=".2"')+caC(160,74,38,"#ffe9a8")+caC(182,58,34,"#4a2350")+caNightTown()];
+CA_ART.empart=["night",1,()=>caC(160,74,56,"#dfe6ff",' opacity=".12"')+CA.moon(160,74,38)+`<clipPath id="caem"><circle cx="160" cy="74" r="38"/></clipPath><g clip-path="url(#caem)">${caC(190,46,38,"#5a1f1c",' opacity=".9"')}</g>`+caNightTown()];
+CA_ART.econ=CA_ART.h2; CA_ART.gov=CA_ART.h10; CA_ART.sec=["dusk",0,()=>CA.sun(160,78,26,"#ffb070")+CA.hills("#4a2447",130,30)+CA.ground(148,"#2a1630")+CA.tank(86,172,1.25)+caP("M160 176q-44 -18 -44 -66l44 -14l44 14q0 48 -44 66z","#3f5fa8",' transform="translate(76 0)"')+caL("M214 132l15 16l30 -34","#ffffff",7)];
+CA_ART.people=["day",0,()=>CA.sun(262,40,15)+CA.cloud(76,38,1,"#ffffff",.9)+CA.hills("#7fb49a",126,14)+CA.ground(138,"#8dbb74")+CA.house(56,142,1.4)+CA.tree(276,144,1.4)+caRep(6,i=>caAt(78+i*34,182,[1.35,1.2,.95,1.3,1,1.3][i],caC(0,-38,7,"#f1cfa0")+caP("M-7 -38q0 -10 7 -10t7 10q-7 -5 -14 0z","#2b2233")+caP("M-10 0V-20q0 -9 10 -9t10 9V0Z",["#e0533b","#ffd66b","#3f86c9","#ec86b4","#4fa072","#8f94ff"][i])))];
+function caArt(key,label){ const a=CA_ART[key]; if(!a) return ""; const id="ca"+(caArt.n=(caArt.n||0)+1), s=CA_SKY[a[0]];
+  return `<svg class="casvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="${esc(label||"")}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset=".55" stop-color="${s[1]}"/><stop offset=".95" stop-color="${s[2]}"/></linearGradient></defs><rect width="320" height="190" fill="url(#${id})"/>${a[1]?caRep(40,i=>caC(yvN((i*97.3)%320),yvN((i*41.7)%110),(.5+(i%4)*.25).toFixed(2),"#ffffff",` opacity="${(.3+(i%5)*.12).toFixed(2)}"`)):""}${a[2]()}</svg>`; }
+/* one plain sentence per event (well-known facts only), shown under its picture */
+const CITY_EVD={2325:"ย้ายเมืองหลวงจากธนบุรีมาฝั่งพระนคร ยกเสาหลักเมือง 21 เม.ย.",2328:"พม่ายกทัพใหญ่ 9 ทัพเข้ามาหลายทาง สยามตั้งรับไว้ได้",2398:"เปิดการค้าเสรีกับอังกฤษ เก็บภาษีขาเข้าร้อยละ 3 เศรษฐกิจสยามเปลี่ยนโฉม",2411:"เริ่มรัชสมัยแห่งการปฏิรูปประเทศครั้งใหญ่",2436:"เรือรบฝรั่งเศสฝ่าปากน้ำเจ้าพระยา สยามเสียดินแดนฝั่งซ้ายแม่น้ำโขง",2475:"24 มิ.ย. เปลี่ยนเป็นการปกครองที่มีรัฐธรรมนูญ",2484:"8 ธ.ค. กองทัพญี่ปุ่นขึ้นบกหลายจังหวัดชายฝั่งอ่าวไทย",2489:"9 มิ.ย. การเปลี่ยนรัชกาลในปีแรกหลังสงครามโลก",2516:"นักศึกษาและประชาชนชุมนุมใหญ่เรียกร้องรัฐธรรมนูญ รัฐบาลทหารพ้นอำนาจ",2519:"ความรุนแรงที่มหาวิทยาลัยธรรมศาสตร์ มีผู้เสียชีวิตจำนวนมาก",2535:"ประชาชนชุมนุมบนถนนราชดำเนิน จบด้วยการสูญเสียและเลือกตั้งใหม่",2540:"2 ก.ค. ลอยตัวค่าเงินบาท สถาบันการเงินปิดตัว คนตกงานจำนวนมาก",2547:"26 ธ.ค. คลื่นยักษ์ซัดหกจังหวัดฝั่งอันดามัน มีผู้เสียชีวิตหลายพันคน",2549:"ทหารยึดอำนาจในคืนวันที่ 19 ก.ย.",2553:"การชุมนุมยืดเยื้อหลายเดือนในกรุงเทพฯ มีผู้เสียชีวิตและเกิดเพลิงไหม้หลายจุด",2554:"น้ำท่วมใหญ่หลายสิบจังหวัด นิคมอุตสาหกรรมและกรุงเทพฯ บางส่วนจมน้ำ",2557:"ทหารยึดอำนาจ ประกาศเคอร์ฟิว ทีวีหยุดรายการปกติ",2559:"13 ต.ค. คนไทยทั้งประเทศร่วมไว้อาลัย",2563:"ปิดเมือง ปิดประเทศ การท่องเที่ยวหยุดชะงัก"};
+/* the 12 houses of a country chart: [name, what it covers, good, neutral, bad] */
+const CY_H=[["ภาพรวมบ้านเมือง","ขวัญกำลังใจและภาพลักษณ์ประเทศ","บ้านเมืองคึกคัก คนมีความหวัง ภาพลักษณ์ประเทศดีขึ้น","บรรยากาศทั่วไปทรงตัว","คนเหนื่อยใจ บ้านเมืองอึมครึม ต้องช่วยกันประคอง"],
+["การคลังและเงินในกระเป๋า","รายได้รัฐ ธนาคาร ค่าเงิน ปากท้อง","เงินหมุนคล่อง รายได้รัฐและค้าขายดีขึ้น","เงินเข้าออกพอสมดุล","เงินฝืด ค่าครองชีพกดดัน ต้องรัดเข็มขัด"],
+["คมนาคมและสื่อสาร","ถนน รถไฟ อินเทอร์เน็ต สื่อ เพื่อนบ้านใกล้","โครงการขนส่งและเทคโนโลยีเดินหน้า ข่าวสารไหลลื่น","ระบบขนส่งและสื่อเดินตามปกติ","ข่าวลือมาก การเดินทางติดขัด ระวังอุบัติเหตุ"],
+["ที่ดินและเกษตร","ไร่นา ราคาพืชผล บ้านและที่ดิน","พืชผลดี ที่ดินและการเกษตรมีแรงหนุน","ผลผลิตพอใช้ ราคาทรงตัว","เกษตรกรลำบาก ที่ดินซบเซา ระวังน้ำและดินฟ้าอากาศ"],
+["ลงทุนและบันเทิง","ตลาดหุ้น ท่องเที่ยว กีฬา เยาวชน","การลงทุนคึกคัก งานบันเทิง กีฬา และท่องเที่ยวเด่น","ตลาดและความบันเทิงไปเรื่อย ๆ","นักลงทุนระวังตัว เก็งกำไรเจ็บง่าย"],
+["แรงงานและสาธารณสุข","ข้าราชการ คนทำงาน โรงพยาบาล โรคภัย","งานบริการรัฐดีขึ้น คุมโรคภัยได้ คนมีงานทำ","แรงงานและสุขภาพทรงตัว","แรงงานเดือดร้อน โรคภัยรบกวน งานราชการล่าช้า"],
+["การต่างประเทศ","มิตรประเทศ คู่ค้า ชายแดน คู่ขัดแย้ง","เจรจาได้ผล มีมิตรและคู่ค้าใหม่","ความสัมพันธ์กับเพื่อนบ้านทรงตัว","มีเรื่องกระทบกระทั่งกับต่างชาติ การค้าต่อรองยาก"],
+["หนี้สินและวิกฤต","หนี้สาธารณะ ภาษี เหตุไม่คาดฝัน","แก้หนี้และเรื่องค้างเก่าได้ วิกฤตคลี่คลาย","ภาระหนี้ยังอยู่ แต่คุมได้","หนี้กดดัน ระวังเหตุไม่คาดฝันและความสูญเสีย"],
+["ศาสนา กฎหมาย การศึกษา","ศาล วัด โรงเรียน ต่างแดนไกล","กฎหมายและการศึกษาก้าวหน้า ศรัทธากลับมา","เรื่องศาลและการศึกษาเดินตามปกติ","มีคดีใหญ่ ศรัทธาสั่นคลอน การศึกษาสะดุด"],
+["รัฐบาลและผู้นำ","นายกฯ คณะรัฐมนตรี ชื่อเสียงประเทศ","รัฐบาลมั่นคง ผลงานชัด ได้รับการยอมรับ","รัฐบาลประคองตัวไปได้","ผู้นำถูกกดดัน เสี่ยงเปลี่ยนแปลงหรือปรับใหญ่"],
+["รัฐสภาและพันธมิตร","สภา พรรคร่วม องค์กรระหว่างประเทศ","สภาร่วมมือกันได้ กฎหมายผ่าน มีพันธมิตรช่วย","การเมืองในสภาต่อรองกันตามปกติ","เสียงแตก พันธมิตรคลอนแคลน งานสภาสะดุด"],
+["ภัยแฝงและเรื่องลับ","มิจฉาชีพ คอร์รัปชัน ภัยไซเบอร์","เรื่องลับถูกเปิดและแก้ไข ปราบมิจฉาชีพได้ผล","ภัยแฝงมีบ้าง ไม่รุนแรง","ระวังมิจฉาชีพ ข้อมูลรั่ว และเรื่องที่ถูกปิดไว้"]];
+/* natural hazards by element: signs of that element, months are read from slow planets + Mars */
+const CY_EL=[["flood","น้ำท่วม ฝนหนัก",3,"ธาตุน้ำ",[2554,"มหาอุทกภัย"]],["dry","แล้ง ร้อน ไฟป่า",0,"ธาตุไฟ",[2559,"ภัยแล้งหนัก"]],["wind","พายุ ลมแรง ฝุ่นควัน",2,"ธาตุลม",[2532,"พายุไต้ฝุ่นเกย์"]],["quake","แผ่นดินไหว ดินถล่ม",1,"ธาตุดิน",[2568,"แผ่นดินไหว ตึกถล่มในกรุงเทพฯ"]],["germ","โรคระบาด สุขภาพ",-1,"เรือนโรคภัย",[2563,"โควิด-19"]]];
+const CY_ELW={Saturn:1,Mars:.8,Rahu:.8,Uranus:.6,Pluto:.4,Neptune:.3,Jupiter:-.4};
+const CY_ELL=[["เบากว่าปกติ","up"],["ปกติ","muted"],["เฝ้าระวัง","warn"],["สูงกว่าปกติ","down"]];
+/* นางสงกรานต์ by weekday of วันมหาสงกรานต์ (0=Sun): name, flower, gem, food, right hand, left hand, vehicle, colours, prophecy */
+const CY_NANG=[["ทุงสะเทวี","ทับทิม","ปัทมราค","ผลมะเดื่อ",["จักร","☸️"],["สังข์","🐚"],["ครุฑ","🦅"],["#d8363f","#8f1d2b"],"พืชผลไร่นาไม่งอกงามนัก"],["โคราคะเทวี","ปีบ","มุกดาหาร","น้ำมัน",["ขรรค์","🗡️"],["ไม้เท้า","🦯"],["เสือ","🐅"],["#f2c94a","#b8861c"],"ผู้ใหญ่ในราชการมีอำนาจ แต่ระวังโรคภัย เกลือแพง"],["รากษสเทวี","บัวหลวง","โมรา","โลหิต",["ตรีศูล","🔱"],["ธนู","🏹"],["หมู","🐖"],["#ec86b4","#a83a6c"],"ระวังโจรผู้ร้ายและการเจ็บไข้"],["มณฑาเทวี","จำปา","ไพฑูรย์","นมเนย",["เหล็กแหลม","📍"],["ไม้เท้า","🦯"],["ลา","🫏"],["#4fb36a","#1f6e3c"],"ผู้ใหญ่ได้รับการยกย่องจากต่างประเทศ ข้าวปลาอาจแพง"],["กิริณีเทวี","มณฑา","มรกต","ถั่วงา",["ขอช้าง","🪝"],["ปืน","🔫"],["ช้าง","🐘"],["#f2913d","#a8541a"],"ผู้น้อยแพ้ผู้ใหญ่ ผลไม้อาจแพง"],["กิมิทาเทวี","จงกลนี","บุษราคัม","กล้วยน้ำ",["ขรรค์","🗡️"],["พิณ","🪕"],["ควาย","🐃"],["#58a8e0","#1f5f9c"],"พืชพันธุ์อุดมสมบูรณ์ ฝนชุก ระวังโรคตา"],["มโหธรเทวี","สามหาว","นิลรัตน์","เนื้อทราย",["จักร","☸️"],["ตรีศูล","🔱"],["นกยูง","🦚"],["#9a6fd0","#54308a"],"ระวังโจรผู้ร้าย โรคภัย และเหตุไม่สงบ"]];
+const CY_POSE=[["นอนหลับตา","ผู้นำและสถาบันหลักเจริญรุ่งเรือง"],["ยืน","ระวังความเดือดร้อนและเจ็บไข้"],["นั่ง","ระวังการเจ็บไข้และเหตุภัยต่าง ๆ"],["นอนลืมตา","ประชาชนอยู่เย็นเป็นสุข"]];
+const CY_RAIN=[400,500,300,600,500,600,400];
+/* 108-year planet periods read for a country */
+const CY_DASA={Sun:"ช่วงอำนาจรวมศูนย์ ผู้นำเด่น ชื่อเสียงประเทศดัง แต่ขัดแย้งกับผู้มีอำนาจง่าย",Moon:"ช่วงประชาชนมีบทบาท อารมณ์สังคมเปลี่ยนเร็ว มีการเคลื่อนย้ายและเปิดประเทศ",Mars:"ช่วงต่อสู้แข่งขัน ทหารและความมั่นคงเด่น ตัดสินใจเร็ว ระวังความรุนแรง",Mercury:"ช่วงค้าขาย การศึกษา และการเจรจา เศรษฐกิจเดินด้วยการค้าและสื่อ",Saturn:"ช่วงหนัก งานใหญ่ล่าช้า ต้องอดทนวางรากฐานใหม่ ผลอยู่ได้นาน",Jupiter:"ช่วงกฎหมาย ศาสนา และความรู้นำทาง มีผู้ใหญ่ช่วยประคอง ค่อย ๆ มั่นคง",Rahu:"ช่วงผันผวน เรื่องใหม่และเรื่องไม่คาดคิดมาก ของแปลกใหม่ได้ดี ระวังการหลอกลวง",Venus:"ช่วงเศรษฐกิจ ศิลปะ และความรื่นรมย์ การเงินและการท่องเที่ยวเด่น ระวังฟุ่มเฟือย"};
+const CITY_EVHARD=new Set([2328,2436,2484,2489,2516,2519,2535,2540,2547,2549,2553,2554,2557,2559,2563]);   // hard years: a good chart level there is a miss, and the tile says so
+function cityEvTile(R,be,t){ const x=R.Y.find(q=>q.y===be-543), b=cityWhy(x,-1,1)[0]||cityWhy(x,1,1)[0];
+  return `<div class="cyt cyev" data-cy="${x.y}" role="button" tabindex="0"><div class="cypic">${caArt(be,t)}<span class="cyyr">${ERA()} ${YR(x.y)}</span></div><div class="cytx"><div class="cyh"><b>${t}</b></div><p>${CITY_EVD[be]||""}</p><p class="cyr cyfoot"><b>ดวงเมืองปีนั้น</b> <span class="evl ${LVL_CLS[x.L]}">${LVL_WORD[x.L]}</span>${CITY_EVHARD.has(be)&&x.L<=1?' <span class="cysub">ดวงไม่ตรงกับเหตุการณ์จริง</span>':""}${b?`<br>${cityTx(b)}`:""}</p></div></div>`; }
+/* ---- per-house and per-hazard index for every year of the chart (kept on R) ---- */
+function cyIndex(R){ if(R.cy) return R.cy; const N0=R.N0, aS=Math.floor(N0.asc/30);
+  const H=Array.from({length:12},(_,h)=>{ const s=(aS+h)%12, L=RULER[s]; return {s, tg:[[L,1],...N0.P.filter(p=>p.h===h+1&&p.k!==L&&p.k!=="Ketu").map(p=>[p.k,.6])].map(([k,w])=>({k,w,z:N0.P.find(p=>p.k===k).z}))}; });
+  const occ=(tk,h)=>tk==="Jupiter"?([6,8,12].includes(h)?.15:.5):tk==="Saturn"?([3,6,11].includes(h)?.3:-.5):tk==="Rahu"?([3,6,11].includes(h)?.3:-.4):-.12;
+  const Y=[];
+  for(let y=R.y0;y<=R.y1;y++){ const hs=Array(12).fill(0), why=Array.from({length:12},()=>({})), el=CY_EL.map(()=>Array(12).fill(0));
+    for(let m=0;m<12;m++){ const d=new Date(Date.UTC(y,m,15)), ay=ayanamsa(d), pos=R.pos[y][m];
+      const add=(h,v,t)=>{ hs[h]+=v/12; why[h][t]=(why[h][t]||0)+v/12; };
+      for(const tk in CITY_TR){ const z=wrap360(pos[tk]-ay), s=Math.floor(z/30), h=(s-aS+12)%12, th=CITY_TR[tk][1], [tw]=CITY_TR[tk];
+        add(h,occ(tk,h+1),`${th}จรอยู่ในเรือนนี้`);
+        if(tk==="Jupiter") [4,6,8].forEach(k=>add((h+k)%12,.2,"พฤหัสจรส่งแสงถึงเรือนนี้")); if(tk==="Saturn") [2,6,9].forEach(k=>add((h+k)%12,-.2,"เสาร์จรส่งแสงถึงเรือนนี้"));
+        H.forEach((q,i)=>q.tg.forEach(g=>{ const sep=Math.abs(wrap180(z-g.z)); const a=[0,60,90,120,180].find(x=>Math.abs(sep-x)<=3); if(a===undefined) return; const tone=a===0?CITY_FX[tk][2]:a===60||a===120?1:-1;
+          add(i,tone*(a===60?.5:a===0?1:.8)*tw*g.w*(tk==="Jupiter"&&tone<0?.3:1)*(tk!=="Jupiter"&&tone>0?.6:1),`${th}จร${{0:"กุม",60:"โยค",90:"ฉาก",120:"ตรีโกณ",180:"เล็ง"}[a]}${nbody(g.k).th}ของดวงเมือง`); })); }
+      const zM=wrap360(geoLon("Mars",d)-ay);
+      for(const tk in CY_ELW){ const z=tk==="Mars"?zM:wrap360(pos[tk]-ay), s=Math.floor(z/30), h=(s-aS+12)%12+1, w=CY_ELW[tk];
+        CY_EL.forEach((e,i)=>{ if(e[2]>=0? s%4===e[2] : [6,8,12].includes(h)) el[i][m]+=w; }); }
+      if(Math.abs(wrap180(zM-wrap360(pos.Saturn-ay)))<=10){ const e=Math.floor(zM/30)%4; CY_EL.forEach((q,i)=>{ if(q[2]===e) el[i][m]+=.5; }); } }
+    Y.push({y,hs,why,el,em:el.map(a=>a.reduce((p,c)=>p+c,0)/12)}); }
+  const cuts=(v,qs)=>{ const s=[...v].sort((a,b)=>a-b); return qs.map(q=>s[Math.min(s.length-1,Math.floor(s.length*q))]); };
+  const hc=Array.from({length:12},(_,h)=>cuts(Y.map(x=>x.hs[h]),[.2,.4,.6,.8]));
+  const ec=CY_EL.map((_,i)=>cuts(Y.map(x=>x.em[i]),[.3,.65,.88])), mc=CY_EL.map((_,i)=>cuts(Y.flatMap(x=>x.el[i]),[.3,.7,.92]));
+  const pct=(i,y)=>{ const x=Y.find(q=>q.y===y); return x?Math.round(Y.filter(q=>q.em[i]<x.em[i]).length/Y.length*100):null; };
+  const up=(v,c)=>c.filter(q=>v>=q).length;
+  return R.cy={H,Y,at:y=>Y.find(q=>q.y===y),hl:(x,h)=>4-up(x.hs[h],hc[h]),el:(x,i)=>up(x.em[i],ec[i]),ml:(v,i)=>v<=0?0:up(v,mc[i]),pct}; }
+const cyYrBar=()=>`<span class="cybar"><button type="button" class="btn" data-cystep="-1" aria-label="ปีก่อน">‹</button><b>${ERA()} ${YR(CITY_SEL)}</b><button type="button" class="btn" data-cystep="1" aria-label="ปีถัดไป">›</button>${CITY_SEL!==new Date().getUTCFullYear()?'<button type="button" class="btn" data-cynow="1">ปีนี้</button>':""}</span>`;
+const cyHead=(id,t,sub,bar)=>`<div class="cyhd" id="cy-${id}"><h3>${t}</h3>${bar?cyYrBar():""}</div>${sub?`<p class="note" style="margin-top:2px">${sub}</p>`:""}`;
+function cyHouses(R){ const I=cyIndex(R), x=I.at(CITY_SEL), rk=CY_H.map((_,h)=>h).sort((a,b)=>I.hl(x,a)-I.hl(x,b)||x.hs[b]-x.hs[a]);
+  const L=h=>I.hl(x,h), top=rk.filter(h=>L(h)<=1).slice(0,2), low=rk.filter(h=>L(h)>=3).slice(-2).reverse();
+  return cyHead("house","บ้านเมือง 12 ด้าน","แบ่งเรื่องของประเทศเป็น 12 เรือนตามตำราโหราศาสตร์บ้านเมือง แต่ละด้านเทียบกับประวัติของตัวเองทุกปีตั้งแต่ก่อตั้ง",1)
+  +`<p class="cylead">${ERA()} ${YR(CITY_SEL)} ${top.length?`ด้านที่ได้แรงหนุนคือ <b class="up">${top.map(h=>CY_H[h][0]).join(" และ ")}</b>`:"ไม่มีด้านไหนโดดเด่นเป็นพิเศษ"} ${low.length?`ด้านที่ต้องระวังคือ <b class="down">${low.map(h=>CY_H[h][0]).join(" และ ")}</b>`:""}</p>
+  <div class="cygrid cy12">${CY_H.map((c,h)=>{ const l=L(h); return `<div class="cyt lv${l}"><div class="cypic">${caArt("h"+(h+1),c[0])}</div><div class="cytx"><div class="cyh"><b>${c[0]}</b><span class="evl ${LVL_CLS[l]}">${LVL_WORD[l]}</span></div><p class="cysub">${c[1]}</p><p>${c[l<=1?2:l===2?3:4]}</p></div></div>`; }).join("")}</div>
+  <details class="stardet" data-k="city-h"${starDetOpen().includes("city-h")?" open":""}><summary>ดูข้อมูลดาว</summary><ul class="nlist">${CY_H.map((c,h)=>`<li><b>เรือน ${h+1} ${c[0]}</b> ราศี${SIGNS[I.H[h].s]} · ${Object.entries(x.why[h]).filter(e=>Math.abs(e[1])>.015).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(([t,v])=>`<span class="${v>0?"up":"down"}">${t}</span>`).join(" · ")||"ไม่มีดาวจรดวงใหญ่กระทบ"}</li>`).join("")}</ul></details>`; }
+/* Songkran of a civil year: เถลิงศก from the สุริยยาตร์ formula, มหาสงกรานต์ about 2 d 4 h before it (checked against the 2562-2569 proclamations) */
+function cySongkran(y){ const cs=y-638, n=cs*292207+373, tl=rkTlsDay(cs)+(n%800)/800, ms=tl-2.168, f=ms-Math.floor(ms), hr=f*24;
+  const wd=((Math.floor(ms-.25)+4)%7+7)%7;   // the Thai day starts at 06:00
+  const g=(cs+2)%7;                          // weekday that rules the rain, 0=Sun
+  return {cs,wd,day:Math.floor(ms),hr,tl:Math.floor(tl),pose:hr<6?0:hr<12?1:hr<18?2:3,near:[0,6,12,18,24].some(q=>Math.abs(hr-q)<.5),g,rain:CY_RAIN[g],naga:[4,2,7,5,3,1,6][g]}; }
+function cyNangSvg(S){ const N=CY_NANG[S.wd], [c1,c2]=N[7], id="cn"+(cyNangSvg.n=(cyNangSvg.n||0)+1), emo=(x,y,s,t)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${t}</text>`;
+  const disc=(x,y,r,t,s)=>caC(x,y,r+2.5,"#f2bd4a")+caC(x,y,r,"#fff6df")+emo(x,y+s*.36,s,t);
+  const eyes=S.pose===0?caL("M148 74q4 3 8 0M164 74q4 3 8 0","#3a2230",1.8):caE(152,73,3.2,2.2,"#ffffff")+caE(168,73,3.2,2.2,"#ffffff")+caC(152,73,1.8,"#2b1a22")+caC(168,73,1.8,"#2b1a22");
+  return `<svg class="casvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="นาง${N[0]}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient></defs><rect width="320" height="190" fill="url(#${id})"/>`
+  +caRep(16,i=>`<path d="M160 86L${yvN(160+Math.cos(i*Math.PI/8)*250)} ${yvN(86+Math.sin(i*Math.PI/8)*250)}L${yvN(160+Math.cos(i*Math.PI/8+.18)*250)} ${yvN(86+Math.sin(i*Math.PI/8+.18)*250)}Z" fill="#fff1c4" opacity=".13"/>`)+caC(160,72,50,"#fff1c4",' opacity=".28"')+`<circle cx="160" cy="72" r="50" fill="none" stroke="#f2bd4a" stroke-width="2.4"/>`
+  +CA.cloud(40,176,1.7,"#ffffff",.55)+CA.cloud(284,178,1.8,"#ffffff",.55)
+  +caP("M140 70q-6 34 -10 44h60q-4 -10 -10 -44z","#241722")                                              // hair
+  +caL("M134 118Q106 126 98 100","#f3cfa4",10)+caL("M186 118Q214 126 222 100","#f3cfa4",10)+caL("M112 121l4 -7M208 121l-4 -7","#f2bd4a",4)   // arms + bracelets
+  +caP("M128 190q-4 -62 14 -76h36q18 14 14 76z",c1)+caP("M128 190q0 -20 6 -32h52q6 12 6 32z",c2)+caP("M140 113L180 113L192 160L178 164Z","#fff1c4",' opacity=".85"')+caR(130,152,60,7,"#f2bd4a",2)
+  +caR(153,92,14,18,"#e9bd8e")+caP("M136 113q24 18 48 0q-4 16 -24 17t-24 -17z","#f2bd4a")+caC(160,125,3.6,c2)
+  +caE(160,74,18.5,22,"#f7d7ae")+eyes+caL("M147 67q5 -3 9 0M164 67q4 -3 9 0","#4a2c2c",1.6)+caL("M160 75v6","#d9a878",1.6)+caL("M154 86q6 4 12 0","#c8384a",2.6)+caC(147,81,3,"#f29b9b",' opacity=".5"')+caC(173,81,3,"#f29b9b",' opacity=".5"')
+  +caP("M140 62Q160 44 180 62L177 54Q170 48 168 42L160 6L152 42Q150 48 143 54Z","#f2bd4a")+caL("M142 60Q160 46 178 60M148 50h24M152 41h16M154 32h12M156 23h8","#b9791c",1.6)+caC(160,53,3,c1)
+  +caP("M140 62q-8 6 -4 22q5 -6 5 -14zM180 62q8 6 4 22q-5 -6 -5 -14z","#f2bd4a")+CA.lotus(186,64,.42,"#ffffff")
+  +disc(94,84,17,N[4][1],20)+disc(226,84,17,N[5][1],20)+disc(268,146,26,N[6][1],33)+`</svg>`; }
+function cyNagaSvg(S){ const n=S.naga, w=n>4?.8:1; return `<svg class="casvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="นาคให้น้ำ ${n} ตัว"><rect width="320" height="190" fill="#1b4a63"/><rect y="70" width="320" height="120" fill="#2f7f9c"/>`+CA.cloud(70,34,1.5,"#b8c8d4",.9)+CA.cloud(166,28,1.7,"#cfdbe4",.9)+CA.cloud(262,36,1.4,"#b8c8d4",.9)+CA.rain(10,310,46,112,Math.round(S.rain/14))+CA.waves(138,"#256a86","#bfe8f0")+caRep(n,i=>CA.naga(n===1?160:62+i*(186/(n-1)),158+(i%2)*14,(n<=3?1.6:n<=5?1.25:1)*w+.1,["#2e9a6a","#3fae8c","#4f8fd0"][i%3]))+`</svg>`; }
+function cySong(R){ const y=CITY_SEL, S=cySongkran(y), N=CY_NANG[S.wd], P=CY_POSE[S.pose], man=S.rain/10, wdN=RK_WD[S.wd];
+  const wet=S.naga<=2?"นาคน้อย น้ำมาก ฝนดี":S.naga<=4?"น้ำปานกลาง":"นาคมาก แย่งกันให้น้ำ ฝนน้อยหรือตกไม่ทั่วถึง";
+  const part=S.hr<6?"หลังเที่ยงคืนถึงเช้ามืด":S.hr<12?"ช่วงเช้า":S.hr<18?"ช่วงบ่าย":"ช่วงค่ำ";
+  return cyHead("song","นางสงกรานต์ ฝน และนาคให้น้ำ","คำทำนายประจำปีแบบประกาศสงกรานต์ ใช้ร่วมกันทั้งประเทศ ไม่ขึ้นกับว่าเลือกดวงเมืองไหน",1)
+  +`<div class="cygrid cy2"><div class="cyt"><div class="cypic">${cyNangSvg(S)}<span class="cyyr">จ.ศ. ${S.cs}</span></div><div class="cytx"><div class="cyh"><b>นาง${N[0]}</b><span class="muted">วันมหาสงกรานต์ ${wdN}</span></div>
+   <p>เสด็จ${P[0]}มาบนหลัง${N[6][0]} ทัดดอก${N[1]} ประดับ${N[2]} ภักษาหาร${N[3]} มือขวาถือ${N[4][0]} มือซ้ายถือ${N[5][0]}</p>
+   <p><b>ทำนายตามวัน</b> ${N[8]}</p><p><b>ทำนายตามท่า</b> ${P[1]}${S.near?' <span class="muted">(เวลาใกล้รอยต่อ อาจต่างจากประกาศจริง)</span>':""}</p>
+   <p class="cysub">มหาสงกรานต์${part} ${thDate(S.day)} ${S.hr<6?`(นับเป็นวัน${wdN}ตามแบบไทย) `:""}· เปลี่ยนจุลศักราช ${thDate(S.tl)}</p></div></div>
+   <div class="cyt"><div class="cypic">${cyNagaSvg(S)}</div><div class="cytx"><div class="cyh"><b>นาคให้น้ำ ${S.naga} ตัว ฝน ${S.rain} ห่า</b></div><p>${wet}</p>
+   <p>วัน${RK_WD[S.g]}เป็นอธิบดีฝน แบ่งตกดังนี้</p>
+   <div class="cyrain">${[["โลกมนุษย์",1],["มหาสมุทร",2],["ป่าหิมพานต์",3],["เขาจักรวาล",4]].map(([n,k])=>`<span>${n}</span><i><u style="width:${k*25}%"></u></i><b>${man*k}</b>`).join("")}</div>
+   <p class="cysub">ตัวเลขฝนเป็นเกณฑ์ในตำรา ไม่ใช่ปริมาณฝนจริงหน่วยมิลลิเมตร</p></div></div></div>`; }
+function cyRisk(R){ const I=cyIndex(R), x=I.at(CITY_SEL), nowY=new Date().getUTCFullYear();
+  return cyHead("risk","ภัยธรรมชาติตามธาตุ","ดูว่าดาวใหญ่ไปรวมอยู่ธาตุไหน แถบสีคือ 12 เดือน ยิ่งเข้มยิ่งต้องระวังตามตำรา",1)
+  +`<div class="cygrid cy5">${CY_EL.map((e,i)=>{ const l=I.el(x,i), W=CY_ELL[l], hot=x.el[i].map((v,m)=>[m,I.ml(v,i)]).filter(q=>q[1]>=3).map(q=>TH_MS[q[0]]); const [be,ev]=e[4], pc=I.pct(i,be-543);
+    return `<div class="cyt"><div class="cypic">${caArt(e[0],e[1])}</div><div class="cytx"><div class="cyh"><b>${e[1]}</b><span class="evl ${W[1]}">${W[0]}</span></div>
+     <div class="cym">${x.el[i].map((v,m)=>`<i class="m${I.ml(v,i)}" title="${TH_MON[m]}: ${CY_ELL[I.ml(v,i)][0]}"><small>${TH_MS[m].replace(/\./g,"").slice(0,2)}</small></i>`).join("")}</div>
+     <p>${hot.length?`เดือนที่ดัชนีสูง: ${hot.join(" ")}`:"ไม่มีเดือนที่ดัชนีสูงเด่น"}</p>${pc!=null?`<p class="cysub">ย้อนดูปี ${be} ${ev}: ดัชนีสูงกว่า ${pc}% ของทุกปี</p>`:""}</div></div>`; }).join("")}</div>
+  <p class="note">อ่านจาก${CY_EL.slice(0,4).map(e=>e[3]).join(" ")} และเรือนโรคภัยของดวงเมือง เป็นความเชื่อ ไม่ใช่การเตือนภัย เรื่องความปลอดภัยให้ดูประกาศกรมอุตุนิยมวิทยาและ ปภ.</p>`; }
+/* eclipses + Jupiter / Saturn / Rahu changing sign, 2 years from today */
+function cySky(R){ if(R.cySkyH&&R.cySkyE===ERA()) return R.cySkyH; const aS=Math.floor(R.N0.asc/30), t0=Math.floor(Date.now()/DAY), ev=[], ob=new AE.Observer(13.7563,100.5018,0);
+  const hs=z=>(Math.floor(z/30)-aS+12)%12, sid=(k,t)=>{ const d=new Date(t*DAY); return wrap360((k==="Rahu"?trueNode(d):geoLon(k,d))-ayanamsa(d)); };
+  try{ let e=AE.SearchGlobalSolarEclipse(new Date(t0*DAY)); while(e.peak.date.getTime()/DAY<t0+730){ const t=e.peak.date.getTime()/DAY; let vis=0; const l=AE.SearchLocalSolarEclipse(new Date((t-1.2)*DAY),ob); if(Math.abs(l.peak.time.date.getTime()/DAY-t)<.6&&[l.partial_begin,l.peak,l.partial_end].some(q=>q.altitude>0)) vis=1; ev.push({t,k:"esun",kind:e.kind,vis,h:hs(sid("Sun",t))}); e=AE.NextGlobalSolarEclipse(e.peak); }
+    let l=AE.SearchLunarEclipse(new Date(t0*DAY)); while(l.peak.date.getTime()/DAY<t0+730){ const t=l.peak.date.getTime()/DAY; if(l.kind!=="penumbral"){ const alt=q=>{ const w=new Date((t+q/1440)*DAY), eq=AE.Equator("Moon",w,ob,true,true); return AE.Horizon(w,ob,eq.ra,eq.dec,"normal").altitude; }; ev.push({t,k:"emoon",kind:l.kind,vis:[-l.sd_partial,0,l.sd_partial].some(q=>alt(q)>0),h:hs(sid("Moon",t))}); } l=AE.NextLunarEclipse(l.peak); } }catch(err){ console.warn(err); }
+  ["Jupiter","Saturn","Rahu"].forEach(k=>{ let p=Math.floor(sid(k,t0)/30); for(let t=t0+1;t<t0+730;t++){ const s=Math.floor(sid(k,t)/30); if(s!==p){ ev.push({t,k,s,p,back:k!=="Rahu"&&(s-p+12)%12===11,h:(s-aS+12)%12}); p=s; } } });
+  ev.sort((a,b)=>a.t-b.t); const KN={total:"เต็มดวง",annular:"วงแหวน",partial:"บางส่วน"};
+  const PT={Jupiter:h=>`เรื่อง${CY_H[h][0]}ได้แรงหนุนและโอกาสขยายตัว`,Saturn:h=>`เรื่อง${CY_H[h][0]}ต้องใช้ความอดทน มีการจัดระเบียบและปรับโครงสร้าง`,Rahu:h=>`เรื่อง${CY_H[h][0]}ผันผวน มีข่าวและเรื่องไม่คาดคิด`};
+  const tile=e=>{ const ec=e.k==="esun"||e.k==="emoon"; const nm=ec?`${e.k==="esun"?"สุริยุปราคา":"จันทรุปราคา"}${KN[e.kind]||""}`:`${nbody(e.k).th}${e.back?"ถอยกลับ":"ย้าย"}เข้าราศี${SIGNS[e.s]}`;
+    const pic=ec?caArt(e.kind==="annular"?"ering":e.kind==="partial"?(e.k==="esun"?"espart":"empart"):e.k,nm):yvSvg(nm,pl=>yvSign(e.p,62,84,2.6,.45)+yvSign(e.s,258,84,3.4,.95)+caL("M100 84H128M192 84H216M208 76l9 8l-9 8","#ffd66b",3,' opacity=".8"')+pl(e.k,160,84,27)+yvT(62,146,SIGNS[e.p],{s:13,c:"#c9cfe6"})+yvT(258,146,SIGNS[e.s],{s:15,c:"#ffd66b"}));
+    return `<div class="cyt"><div class="cypic">${pic}<span class="cyyr">${thDate(Math.floor(e.t+TZ_TH))}</span></div><div class="cytx"><div class="cyh"><b>${nm}</b>${ec?`<span class="evl ${e.vis?"up":"muted"}">${e.vis?"เห็นได้ที่กรุงเทพฯ":"ไม่เห็นในกรุงเทพฯ"}</span>`:""}</div><p>${ec?`กระทบด้าน${CY_H[e.h][0]} ตำราถือว่าเรื่องนี้จะเปลี่ยนแปลงชัดในราว 6 เดือนหลังคราส`:PT[e.k](e.h)}</p></div></div>`; };
+  R.cySkyE=ERA(); return R.cySkyH=cyHead("sky","คราสและดาวใหญ่ย้ายราศีที่กำลังจะมา","คราสและพฤหัส เสาร์ ราหูย้ายราศีใน 2 ปีข้างหน้า พร้อมด้านของบ้านเมืองที่ถูกกระทบ")
+   +`<div class="cygrid cy4">${ev.map(tile).join("")}</div><p class="note">วันย้ายราศีคำนวณจากตำแหน่งดาวจริงแบบนิรายนะ อาจต่างจากปฏิทินโหรแบบสุริยยาตร์</p>`; }
+function cyDasa(R){ const N0=R.N0, T=thCompute(N0), maha=thMaha(N0,T.bd), age=(Date.now()-N0.date.getTime())/DAY/365.2422, cyc=Math.floor(age/108), a=age-cyc*108, yo=R.y0+cyc*108;
+  const y=v=>yo+Math.floor(v+(N0.date.getTime()-Date.UTC(R.y0,0,1))/DAY/365.2422), i0=maha.findIndex(m=>a>=m.a0&&a<m.a1);
+  const seq=[i0,i0+1,i0+2].map(i=>({...maha[i%8],add:i>=8?108:0,now:i===i0}));
+  const lv=k=>{ const t=thTone(T,k); return [sevHead(t),t>.2?"up":t<-.3?"down":"muted"]; };
+  return cyHead("dasa","ดาวเสวยอายุเมือง",`ตำรามหาทักษาแบ่งอายุเป็นรอบละ 108 ปี แต่ละช่วงมีดาวคุม ${R.C.short} อายุ ${Math.floor(age)} ปี อยู่รอบที่ ${cyc+1}`)
+  +`<div class="thmbar" style="height:52px">${maha.map((m,i)=>`<div class="thmseg${i===i0?" now":""}" style="flex:${m.a1-m.a0};--c:${sevCol(thTone(T,m.k))}" title="${TH_PN[m.k]} ${ERA()} ${YR(y(m.a0))}–${YR(y(m.a1))}"><b style="color:${TH_PCOL[m.k]}">${TH_DIG[m.k]}</b><em>${TH_PN[m.k]}</em><small>${YR(y(m.a0))}</small></div>`).join("")}<i class="thmnow" style="left:${(a/108*100).toFixed(2)}%"></i></div>
+  <div class="cygrid cy3">${seq.map(m=>{ const A=y(m.a0+m.add),B=y(m.a1+m.add),[w,c]=lv(m.k); return `<div class="cyt${m.now?" on":""}"><div class="cypic">${yvSvg(TH_PN[m.k],pl=>`<ellipse cx="160" cy="92" rx="118" ry="40" fill="none" stroke="#ffd66b" stroke-width="1.4" stroke-dasharray="3 5" opacity=".7"/>`+pl(m.k,160,90,40)+CA.chedi(48,188,.6,"#2a2c58","#1c1e44")+CA.temple(262,188,.62,"#2a2c58","#1c1e44"))}<span class="cyyr">${ERA()} ${YR(A)}–${YR(B)}</span></div><div class="cytx"><div class="cyh"><b>${TH_PN[m.k]}เสวยอายุเมือง</b><span class="evl ${c}">${w}</span>${m.now?'<span class="nowtag">ตอนนี้</span>':""}</div><p>${CY_DASA[m.k]}</p></div></div>`; }).join("")}</div>
+  <details class="cypast"><summary>ดูช่วงที่ผ่านมาของรอบนี้ กับเหตุการณ์จริง</summary><ul class="nlist">${maha.slice(0,i0+1).map(m=>{ const A=y(m.a0),B=y(m.a1), es=CITY_EV.filter(e=>e[0]-543>=A&&e[0]-543<B); return `<li><b style="color:${TH_PCOL[m.k]}">${TH_PN[m.k]}</b> ${ERA()} ${YR(A)}–${YR(B)}: ${es.length?es.map(e=>`${e[1]} (${YR(e[0]-543)})`).join(" · "):'<span class="muted">ไม่มีเหตุการณ์ในรายการ</span>'}</li>`; }).join("")}</ul></details>`; }
+/* yearly SET return against the economy score of the chart, with the honest correlation */
+function cySet(R){ const A=ASSETS.find(a=>a.key==="set"); if(!A) return ""; const by={}; let last=null, first=null; DAYS.forEach((d,i)=>{ const v=A.L[i]; if(isNaN(v)) return; const y=new Date(d*DAY).getUTCFullYear(); if(first==null){ first=y; by[y-1]=v; } by[y]=v; last=d; });
+  const rows=Object.keys(by).map(Number).filter(y=>y>=first&&by[y-1]!=null).map(y=>({y,r:(Math.exp(by[y]-by[y-1])-1)*100,x:R.Y.find(q=>q.y===y)})).filter(q=>q.x);
+  const n=rows.length, mx=rows.reduce((s,q)=>s+q.r,0)/n, my=rows.reduce((s,q)=>s+q.x.sc.econ,0)/n; let a=0,b=0,c=0; rows.forEach(q=>{ const u=q.r-mx,v=q.x.sc.econ-my; a+=u*v; b+=u*u; c+=v*v; }); const r=a/Math.sqrt(b*c||1), crit=1.96/Math.sqrt(n);
+  const G=rows.filter(q=>q.x.L_econ<=1), B=rows.filter(q=>q.x.L_econ>=3), av=v=>v.length?`${(v.reduce((s,q)=>s+q.r,0)/v.length).toFixed(1)}%`:"-";
+  const W=1000,H=250,p=44,bw=(W-p*2)/n,M=Math.max(...rows.map(q=>Math.abs(q.r)),10),lo=Math.min(0,...rows.map(q=>q.r)),hi=Math.max(...rows.map(q=>q.r)),k=(H-86)/(hi-lo||1),mid=30+hi*k;
+  const sv=rows.map((q,i)=>{ const X=p+i*bw,h=Math.max(1.5,Math.abs(q.r)*k),up=q.r>=0,col=q.x.L_econ<=1?"var(--up)":q.x.L_econ>=3?"var(--down)":"var(--muted)"; return `<rect x="${(X+4).toFixed(1)}" y="${(up?mid-h:mid).toFixed(1)}" width="${(bw-8).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${col}"><title>${ERA()} ${YR(q.y)} SET ${q.r.toFixed(1)}% ดวงเศรษฐกิจ ${LVL_WORD[q.x.L_econ]}</title></rect><text x="${(X+bw/2).toFixed(1)}" y="${(up?mid-h-6:mid+h+15).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--ink)">${q.r>0?"+":""}${q.r.toFixed(0)}</text><text x="${(X+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--muted)">${YR(q.y)}</text>`; }).join("");
+  return cyHead("set","ดวงเศรษฐกิจของเมือง เทียบกับหุ้นไทย","ความสูงแท่งคือผลตอบแทน SET Index จริงแต่ละปี (%) สีคือดวงด้านเศรษฐกิจของปีนั้น เขียว = ดี แดง = ระวัง เทา = ทรงตัว")
+  +`<div class="cyset"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ผลตอบแทน SET รายปีเทียบดวงเศรษฐกิจ">${`<line x1="${p}" x2="${W-p}" y1="${mid}" y2="${mid}" stroke="var(--line)"/>`}${sv}</svg></div>
+  <p class="cylead">ปีที่ดวงเศรษฐกิจดี (${G.length} ปี) SET เฉลี่ย <b>${av(G)}</b> ปีที่ต้องระวัง (${B.length} ปี) เฉลี่ย <b>${av(B)}</b> ${Math.abs(r)<crit?`ค่าความสัมพันธ์ ${r.toFixed(2)} ยังไม่ต่างจากความบังเอิญ จึงยังใช้ตัดสินใจซื้อขายไม่ได้`:`ค่าความสัมพันธ์ ${r.toFixed(2)} น่าสนใจ แต่มีข้อมูลแค่ ${n} ปี ยังไม่พอจะใช้ซื้อขาย`}</p><p class="note">ปีล่าสุดนับถึง ${thDate(last)} ไม่รวมเงินปันผล</p>`; }
+const CY_NAV=[["house","บ้านเมือง 12 ด้าน"],["song","นางสงกรานต์"],["risk","ภัยธรรมชาติ"],["sky","คราสและดาวย้าย"],["dasa","ดาวเสวยอายุเมือง"],["set","เทียบหุ้นไทย"],["next","10 ปีข้างหน้า"],["time","ไทม์ไลน์"],["ev","เหตุการณ์สำคัญ"]];
+const cyNav=()=>`<div class="cynav" role="navigation" aria-label="หัวข้อดวงเมือง">${CY_NAV.map(([k,t])=>`<button type="button" class="btn" data-cyjump="${k}">${t}</button>`).join("")}</div>`;
+const cyMoreHtml=()=>["house","song","risk","sky","dasa","set"].map(k=>`<div class="cysec" data-cysec="${k}"></div>`).join("");
+let CY_LAST="";
+function cyRender(force){ const box=$("cityOut"), R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R||!box||!box.querySelector("[data-cysec]")) return; const key=[R.key,CITY_SEL,ERA()].join("|"); if(!force&&key===CY_LAST) return; CY_LAST=key;
+  const put=(k,f)=>{ const e=box.querySelector(`[data-cysec="${k}"]`); if(!e) return; try{ e.innerHTML=f(R); }catch(err){ console.error(err); e.innerHTML=`<p class="note">ส่วนนี้คำนวณไม่สำเร็จ: ${esc(err.message)}</p>`; } };
+  put("house",cyHouses); put("song",cySong); put("risk",cyRisk); if(force){ put("sky",cySky); put("dasa",cyDasa); put("set",cySet); } }
+function cyInit(){ const box=$("cityOut");
+  box.addEventListener("click",ev=>{ const s=ev.target.closest("[data-cystep]"), n=ev.target.closest("[data-cynow]"), j=ev.target.closest("[data-cyjump]");
+    if(j){ const e=$("cy-"+j.dataset.cyjump); if(e) e.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+    if(!s&&!n) return; const sec=ev.target.closest("[data-cysec]"), k=sec.dataset.cysec, top=sec.getBoundingClientRect().top;
+    csGo(n?new Date().getUTCFullYear():CITY_SEL+ +s.dataset.cystep,CS_MON);
+    window.scrollBy(0,sec.getBoundingClientRect().top-top); const b=box.querySelector(`[data-cysec="${k}"] ${n?".cybar .btn":`[data-cystep="${s.dataset.cystep}"]`}`); if(b) b.focus({preventScroll:true}); });
+  box.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.matches(".cyev,.nfmon[data-cy]")){ ev.preventDefault(); ev.target.click(); } }); }
+/* ===== end v72 ===== */
 /* ---------- city mode: chart wheel + share card (v62, cs* functions) ---------- */
 const CS_KEY="mo-cityshare-v1";
 const CS_PAL={
@@ -4996,7 +5292,7 @@ function csRender(){ const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R||!
   const w=$("csWheel"); if(w) w.innerHTML=csWheel(R.N0,CITY_SEL,null,{m:CS_MON});
   csNSync();
   if($("csYrSel")) $("csYrSel").value=String(CITY_SEL); if($("csMonSel")) $("csMonSel").value=String(CS_MON);
-  if($("csYrTxt")) $("csYrTxt").textContent=`${CS_MON>=0?"กลางเดือน":"กลางปี"} ${csLabel(CITY_SEL,CS_MON)}`; }
+  if($("csYrTxt")) $("csYrTxt").textContent=`${CS_MON>=0?"กลางเดือน":"กลางปี"} ${csLabel(CITY_SEL,CS_MON)}`; cyRender(); }
 function csNSync(){ const R=CITY_CACHE[$("cityPick").value||"th2475"], ta=$("csNText"); if(!R||!ta) return; const lv=csPrefs().narr; $("csNEdit").hidden=lv==="off"; if(lv==="off") return;
   const MM=CS_MON>=0, xY=R.Y.find(q=>q.y===CITY_SEL); if(!xY) return; const x=MM?csMonth(R,CITY_SEL,CS_MON):xY; const own=csNarrStore()[csNarrKey(R,CITY_SEL,CS_MON,lv)];
   if(document.activeElement!==ta) ta.value=own!=null?own:csNarrAuto(R,x,MM,lv); $("csNState").textContent=own!=null?"ใช้ข้อความที่แก้เอง":"ข้อความอัตโนมัติ"; }
@@ -5029,7 +5325,7 @@ function csInit(){
   window.addEventListener("resize",()=>{ clearTimeout(csInit._t); csInit._t=setTimeout(csFit,120); });
 }
 function cityInit(){
-  csInit();
+  csInit(); cyInit();
   $("cityPick").addEventListener("change",()=>{ CITY_SEL=null; savePrefs(); drawCity(); });
   $("cityOut").addEventListener("click",ev=>{ const t=ev.target.closest("[data-cy]"); if(!t) return; CITY_SEL=+t.dataset.cy; const R=CITY_CACHE[$("cityPick").value||"th2475"]; if(!R) return; const d=$("cityDet"); d.innerHTML=cityYearHtml(R,R.Y.find(x=>x.y===CITY_SEL)); csRender(); if(!t.closest("#citySvg")) d.scrollIntoView({behavior:"smooth",block:"nearest"}); });
 }
